@@ -2,7 +2,7 @@
   "latest_build": 112,
   "latest_version": "2.7.52",
   "min_build": 82,
-  "changelog": "🐛 Minor Bug fixes\n🔔 UI & Stability improvements.",
+  "changelog": "🐛 Minor Bug fixes\n🔔 Voice announcements now speak reminder titles in Silent or vibration mode.",
   "store_url": "https://play.google.com/store/apps/details?id=com.datewise.app",
   "rating_prompt": {
     "enabled": true,
