@@ -3,1577 +3,1344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GrabWise — Plan. Grab. Done. | Smart Household Grocery Planner</title>
-  <meta name="description" content="Visual grocery catalog, store routes, offline-first household planner, and real-time family sync. All free, all offline." />
-  <link rel="icon" type="image/png" href="assets/icons/app_icon.png" />
+  <title>GrabWise — Smarter Groceries. Zero Forgotten Items. | WiselyRise</title>
+  <meta name="description" content="Offline-first household grocery planner with 213+ visual items, English/Tamil/Hindi voice basket, store-by-store Shop &amp; Focus Mode, and 8-char private family sync." />
+  <meta property="og:title" content="GrabWise — Smarter Groceries. Zero Forgotten Items." />
+  <meta property="og:description" content="Plan at home with 213+ illustrated groceries and voice dictation. Shop aisle-by-aisle with zero backtracking — offline-first and ad-free." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wiselyrise.in/grabwise" />
+  <meta property="og:image" content="https://wiselyrise.in/grabwise/assets/screenshots/og_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#076645" />
+  <link rel="canonical" href="https://wiselyrise.in/grabwise" />
+  <!-- Work on HTTP clean URLs (/grabwise) with 0 preload 404s AND direct file:// opens -->
+  <script>
+    if (location.protocol === 'file:') {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var nodes = muts[i].addedNodes;
+          for (var j = 0; j < nodes.length; j++) {
+            var el = nodes[j];
+            if (el.nodeType !== 1) continue;
+            ['src', 'href'].forEach(function (attr) {
+              var v = el.getAttribute(attr);
+              if (v && v.indexOf('/grabwise/') === 0) el.setAttribute(attr, v.slice(10));
+            });
+          }
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/grabwise/assets/icons/app_icon.png" />
+  <link rel="apple-touch-icon" href="/grabwise/assets/icons/app_icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GrabWise",
+    "operatingSystem": "Android, Web",
+    "applicationCategory": "ShoppingApplication",
+    "description": "Offline-first household grocery planning and store-routed shopping app with bilingual Tamil, Hindi & English voice input and anonymous 8-character family sync.",
+    "url": "https://wiselyrise.in/grabwise",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.grabwise.app",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WiselyRise Solutions",
+      "url": "https://wiselyrise.in"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
-       RESET & BASE (EXACT PROPOSAL-C_OLD FOUNDATION)
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Outfit', sans-serif;
-      background-color: #FFFBF5;
-      color: #1a1a1a;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    /* ============================================================
-       CSS VARIABLES
+       GRABWISE DESIGN SYSTEM (AppColors & AppTheme Tokens)
     ============================================================ */
     :root {
-      --cream:        #FFFBF5;
-      --white:        #FFFFFF;
-      --green:        #16A34A;
-      --green-soft:   #DCFCE7;
-      --green-dark:   #14532D;
-      --turmeric:     #F59E0B;
-      --turmeric-soft:#FEF3C7;
-      --red:          #EF4444;
-      --muted:        #6B7280;
-      --text-dark:    #111827;
-      --text-mid:     #374151;
-      --radius-lg:    20px;
-      --radius-xl:    28px;
-      --shadow-card:  0 4px 24px rgba(0,0,0,0.08);
-      --shadow-hover: 0 12px 40px rgba(0,0,0,0.14);
+      --bg:            #F3F8F4;
+      --surface:       #FFFFFF;
+      --surface-muted: #E8F2EB;
+      --ink:           #12301F;
+      --ink-secondary: #5D7063;
+      --ink-muted:     #8F9E94;
+      --divider:       #E0EAE2;
+
+      --leaf:          #1E7B4F;
+      --leaf-hover:    #16633F;
+      --leaf-soft:     rgba(30, 123, 79, 0.10);
+      --bag-grad:      linear-gradient(135deg, #0FBF8B 0%, #076645 52%, #064C33 100%);
+      --deep-band:     linear-gradient(155deg, #12301F 0%, #0A2015 100%);
+
+      --turmeric:      #F2B705;
+      --turmeric-bg:   #FEF6DD;
+      --turmeric-ink:  #78350F;
+      --chilli:        #D6402E;
+      --chilli-bg:     #FCEBE9;
+
+      --shadow-xs:     0 2px 8px rgba(18, 48, 31, 0.05);
+      --shadow-card:   0 12px 32px rgba(18, 48, 31, 0.08), 0 2px 6px rgba(18, 48, 31, 0.04);
+      --shadow-hero:   0 24px 64px rgba(18, 48, 31, 0.14), 0 4px 14px rgba(18, 48, 31, 0.06);
+      --shadow-phone:  0 28px 64px -12px rgba(10, 32, 20, 0.34), 0 8px 24px -6px rgba(30, 123, 79, 0.18);
+      --r-pill:        999px;
+      --nav-bg:        rgba(243, 248, 244, 0.90);
     }
 
-    /* TOP PREVIEW NAV BAR */
-    .concept-top-bar {
-      background: #1C1917;
-      color: #E7E5E4;
-      padding: 10px 16px;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      position: relative;
-      z-index: 1001;
-    }
-    .concept-top-bar span { color: var(--turmeric); font-weight: 800; }
-    .concept-top-bar a {
-      color: #D6D3D1;
-      text-decoration: none;
-      padding: 4px 12px;
-      border-radius: 100px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .concept-top-bar a:hover { background: rgba(255,255,255,0.2); color: #fff; }
-    .concept-top-bar a.active {
-      background: var(--turmeric);
-      color: #1C1917;
-      border-color: var(--turmeric);
-      font-weight: 800;
+    body.night-mode {
+      --bg:            #0F1A14;
+      --surface:       #18261D;
+      --surface-muted: #223529;
+      --ink:           #E6F0E9;
+      --ink-secondary: #9FB5A6;
+      --ink-muted:     #6C8575;
+      --divider:       #273D30;
+      --leaf-soft:     rgba(15, 191, 139, 0.14);
+      --turmeric-bg:   rgba(242, 183, 5, 0.15);
+      --turmeric-ink:  #FCD34D;
+      --chilli-bg:     rgba(214, 64, 46, 0.16);
+      --nav-bg:        rgba(15, 26, 20, 0.90);
+      --shadow-card:   0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-hero:   0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    /* KEYFRAMES */
-    @keyframes bounce-drop {
-      0%   { transform: translateY(-150px); opacity: 0; }
-      55%  { transform: translateY(0px);    opacity: 1; }
-      70%  { transform: translateY(-30px);  opacity: 1; }
-      80%  { transform: translateY(-8px);   opacity: 1; }
-      88%  { transform: translateY(-18px);  opacity: 1; }
-      95%  { transform: translateY(-4px);   opacity: 1; }
-      100% { transform: translateY(0px);    opacity: 1; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: 'Anek Tamil', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: hidden;
+      max-width: 100%;
+      transition: background 0.3s ease, color 0.3s ease;
     }
-    @keyframes gentle-float {
-      0%, 100% { transform: translateY(0px); }
-      50%       { transform: translateY(-8px); }
+    h1, h2, h3, .disp { font-family: 'Outfit', 'Anek Tamil', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    svg.ic { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes cart-pulse {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50%       { transform: scale(1.04) translateY(-6px); }
+    .reveal.vis { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.32); opacity: 0.52; }
+      50%      { transform: scaleY(1); opacity: 1; }
     }
-    @keyframes badge-fade-in {
-      from { opacity: 0; transform: translateY(8px) scale(0.95); }
-      to   { opacity: 1; transform: translateY(0)   scale(1);    }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
-    @keyframes reveal-up {
-      from { opacity: 0; transform: translateY(40px); }
-      to   { opacity: 1; transform: translateY(0);    }
-    }
-    @keyframes elder-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0.4); }
-      50%       { box-shadow: 0 0 0 16px rgba(22,163,74,0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .fb-marquee-track { animation: none !important; }
+      .fb-wave span, .voice-bar { animation: none !important; }
     }
 
     /* ============================================================
-       NAVIGATION
+       NAVIGATION (Single 1:1 Square-Round App Icon)
     ============================================================ */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255,251,245,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(245,158,11,0.15);
-      padding: 0 24px;
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--divider);
     }
     .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-    .nav-logo-icon {
+    .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-app-icon {
       width: 38px;
-      height: 46px;
-      background: linear-gradient(135deg, #16A34A, #14532D);
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px;
-      box-sizing: border-box;
-      box-shadow: 0 4px 14px rgba(22,163,74,0.32);
+      height: 38px;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      object-fit: cover;
       flex-shrink: 0;
-    }
-    .nav-logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      box-shadow: 0 4px 14px rgba(7, 102, 69, 0.26);
       display: block;
     }
-    .nav-logo-text {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-dark);
-      letter-spacing: -0.5px;
+    .nav-wordmark {
+      font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 800;
+      letter-spacing: -0.5px; color: var(--ink);
     }
-    .nav-logo-text span { color: var(--green); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
+    .nav-wordmark span { color: var(--leaf); }
+    body.night-mode .nav-wordmark span { color: #34D399; }
+    .nav-space-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: var(--r-pill);
+      background: var(--surface); border: 1px solid var(--divider);
+      font-size: 12px; font-weight: 700; color: var(--ink-secondary);
+      box-shadow: var(--shadow-xs); white-space: nowrap;
     }
+    .nav-space-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
     .nav-links a {
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-mid);
-      transition: color 0.2s;
+      padding: 7px 13px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      color: var(--ink-secondary); transition: background 0.2s, color 0.2s;
     }
-    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover { background: var(--leaf-soft); color: var(--leaf); }
+    body.night-mode .nav-links a:hover { color: #34D399; }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .theme-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--divider);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink); box-shadow: var(--shadow-xs);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .theme-btn:hover { transform: scale(1.06); border-color: var(--leaf); }
     .nav-cta {
-      background: linear-gradient(135deg, #16A34A, #15803D, #065F46);
-      color: #fff !important;
-      padding: 10px 22px;
-      border-radius: 50px;
-      font-weight: 700 !important;
-      font-size: 14px !important;
-      box-shadow: 0 4px 16px rgba(22,163,74,0.35);
-      transition: transform 0.2s, box-shadow 0.2s !important;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--bag-grad); color: #fff;
+      padding: 9px 20px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(7, 102, 69, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
     }
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(22,163,74,0.45) !important;
-      color: #fff !important;
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(7, 102, 69, 0.38); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 999; padding: 24px 20px;
+      flex-direction: column; gap: 10px; border-top: 1px solid var(--divider);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 14px 18px; border-radius: 14px; font-size: 16px; font-weight: 700;
+      color: var(--ink); background: var(--surface); border: 1px solid var(--divider);
     }
 
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 520px) { .nav-space-chip { display: none; } }
+
     /* ============================================================
-       HERO: PLAN-A HEADLINE + PROPOSAL-C BOUNCING GROCERY RAIN
+       HERO (Clean De-Pilled Welcome Screen Evolution)
     ============================================================ */
     .hero {
       position: relative;
-      min-height: 94vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      padding: 40px 24px 72px;
       overflow: hidden;
-      padding: 100px 24px 80px;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, #FFFDE7 0%, #FFFBF5 60%);
-      text-align: center;
+      background:
+        radial-gradient(ellipse 75% 58% at 50% 0%, rgba(15, 191, 139, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 42% 40% at 88% 22%, rgba(242, 183, 5, 0.08) 0%, transparent 60%),
+        var(--bg);
+    }
+    #gravity-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+    .hero-fade-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+      pointer-events: none; z-index: 2;
+    }
+    .hero-shell { position: relative; z-index: 5; max-width: 1180px; margin: 0 auto; }
+
+    .hero-top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 34px; flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px; border-radius: var(--r-pill);
+      background: var(--surface); border: 1px solid var(--divider);
+      font-size: 13px; font-weight: 700; color: var(--leaf);
+      box-shadow: var(--shadow-xs);
+    }
+    body.night-mode .hero-eyebrow { color: #34D399; }
+    .eyebrow-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: #0FBF8B; box-shadow: 0 0 0 4px rgba(15, 191, 139, 0.20);
+    }
+    .lang-capsule {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: var(--r-pill); box-shadow: var(--shadow-xs);
+    }
+    .lang-btn {
+      padding: 6px 13px; border-radius: var(--r-pill);
+      font-size: 13px; font-weight: 700; color: var(--ink-secondary);
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { background: var(--ink); color: var(--bg); }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1.14fr 0.86fr;
+      gap: 48px; align-items: center;
+    }
+    .hero-grid > *, .tour-stage > *, .ps-grid > *, .sync-card > *, .bento-grid > *, .pricing-grid > *, .footer-top > *, .fb-grid > * {
+      min-width: 0;
     }
 
-    .grocery-rain {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .grocery-item {
-      position: absolute;
-      top: 0;
-      font-size: var(--size, 28px);
-      opacity: var(--op, 0.2);
-      animation:
-        bounce-drop var(--dur, 0.9s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) both,
-        gentle-float 3.5s ease-in-out calc(var(--delay, 0s) + var(--dur, 0.9s)) infinite;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
-    }
-
-    .hero-cart {
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 120px;
-      opacity: 0.14;
-      animation: cart-pulse 3s ease-in-out infinite;
-      pointer-events: none;
-      filter: drop-shadow(0 8px 24px rgba(22,163,74,0.2));
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      max-width: 780px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--white);
-      border: 2px solid var(--turmeric);
-      border-radius: 50px;
-      padding: 8px 20px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #92400E;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 16px rgba(245,158,11,0.2);
-      animation: badge-fade-in 0.4s ease both;
-    }
-    .badge-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--turmeric);
-      animation: elder-pulse 2s infinite;
-    }
-
-    /* Plan-A Headline in Proposal-C Style */
     .hero h1 {
-      font-size: clamp(3.2rem, 6.5vw, 5.2rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      color: var(--green-dark);
-      margin-bottom: 20px;
+      font-size: clamp(2.3rem, 5.2vw, 4.45rem);
+      font-weight: 900; line-height: 1.05; letter-spacing: -0.032em;
+      color: var(--ink); margin-bottom: 18px;
     }
-    .hero h1 .accent-turmeric { color: var(--turmeric); }
-
-    .hero-sub {
-      font-size: clamp(1.1rem, 2.2vw, 1.25rem);
-      color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 36px;
-      line-height: 1.65;
-      font-weight: 500;
+    .hero h1 .leaf-grad {
+      background: linear-gradient(135deg, #0FBF8B 0%, #1E7B4F 65%, #12301F 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
+    body.night-mode .hero h1 .leaf-grad {
+      background: linear-gradient(135deg, #34D399 0%, #0FBF8B 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #16A34A, #15803D);
-      color: #fff;
-      padding: 16px 34px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 16px;
-      text-decoration: none;
-      box-shadow: 0 6px 24px rgba(22,163,74,0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
+    .hero h1 .turmeric-mark { position: relative; display: inline-block; }
+    .hero h1 .turmeric-mark::after {
+      content: ''; position: absolute; left: -2px; right: -2px; bottom: 4px;
+      height: 11px; background: rgba(242, 183, 5, 0.44); border-radius: 6px; z-index: -1;
     }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 36px rgba(22,163,74,0.5);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--white);
-      color: var(--text-dark);
-      padding: 16px 32px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 16px;
-      text-decoration: none;
-      border: 2px solid #e5e7eb;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .btn-secondary:hover {
-      transform: translateY(-3px);
-      border-color: var(--green);
-      box-shadow: 0 8px 24px rgba(22,163,74,0.15);
+    .hero-desc {
+      font-size: clamp(1.04rem, 1.7vw, 1.18rem); color: var(--ink-secondary);
+      max-width: 560px; margin-bottom: 24px; font-weight: 500;
     }
 
-    /* Trust Chips Row */
-    .hero-trust-chips {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-    .trust-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-mid);
-    }
-    .trust-pill .check {
-      color: var(--green);
-      font-weight: 900;
-    }
-
-    /* ============================================================
-       STATS BAND (EXACT PROPOSAL-C_OLD)
-    ============================================================ */
-    .stats-band {
-      background: var(--white);
-      border-top: 1px solid #f3f4f6;
-      border-bottom: 1px solid #f3f4f6;
-      padding: 28px 24px;
-    }
-    .stats-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 15px;
-      white-space: nowrap;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: default;
-    }
-    .stat-pill:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-    }
-    .stat-pill.green    { background: var(--green-soft);   color: var(--green-dark); }
-    .stat-pill.turmeric { background: var(--turmeric-soft); color: #92400E; }
-    .stat-pill.red      { background: #FEE2E2;              color: #991B1B; }
-    .stat-pill.blue     { background: #DBEAFE;              color: #1E40AF; }
-    .stat-pill-icon     { font-size: 20px; }
-
-    /* ============================================================
-       SECTION UTILITIES
-    ============================================================ */
-    section { padding: 96px 24px; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border-radius: 50px;
-      padding: 6px 16px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .section-label.turmeric-label { background: var(--turmeric-soft); color: #92400E; }
-    .section-label.red-label { background: #FEE2E2; color: #991B1B; }
-    .section-title {
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      font-weight: 900;
-      line-height: 1.2;
-      letter-spacing: -0.8px;
-      color: var(--text-dark);
-      margin-bottom: 16px;
-    }
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 580px;
-      line-height: 1.7;
-    }
-
-    /* Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-
-    /* ============================================================
-       TWO-MODE APP SHOWCASE (KITCHEN PLANNING VS IN-STORE SHOPPING)
-    ============================================================ */
-    .showcase-section { background: var(--white); }
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      margin-top: 48px;
-    }
-    .phone-mockup {
-      border-radius: 32px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.10), 0 0 0 6px #e5e7eb;
-      background: var(--white);
-    }
-    .phone-header {
-      padding: 20px 20px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .phone-header.plan { background: linear-gradient(135deg, #16A34A, #15803D); }
-    .phone-header.shop { background: linear-gradient(135deg, #F59E0B, #D97706); }
-    .phone-header-icon {
-      width: 40px; height: 40px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .phone-header-text h3 { color: #fff; font-size: 16px; font-weight: 800; }
-    .phone-header-text p { color: rgba(255,255,255,0.85); font-size: 12px; }
-    .phone-search {
-      margin: 12px 16px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #9CA3AF;
-      font-size: 13px;
-    }
-    .phone-items { padding: 4px 16px 20px; }
-    .phone-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-    .phone-item:last-child { border-bottom: none; }
-    .phone-item-img {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-    .phone-item-info { flex: 1; }
-    .phone-item-name { font-size: 14.5px; font-weight: 800; color: var(--text-dark); }
-    .phone-item-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-    .phone-item-action {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .phone-item-action.add { background: var(--green-soft); color: var(--green-dark); }
-    .phone-item-action.check { background: var(--turmeric-soft); color: #92400E; }
-
-    @media (max-width: 768px) {
-      .showcase-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       PROBLEM / SOLUTION (EXACT PROPOSAL-C_OLD)
-    ============================================================ */
-    .ps-section { background: var(--cream); }
-    .ps-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .ps-card {
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .ps-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
-    .ps-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .ps-before, .ps-after {
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .ps-before { background: #FEF2F2; }
-    .ps-after  { background: #F0FDF4; }
-    .ps-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .ps-label.bad  { color: var(--red); }
-    .ps-label.good { color: var(--green); }
-    .ps-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.5; font-weight: 500; }
-    .ps-card-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    @media (max-width: 640px) {
-      .ps-grid { grid-template-columns: 1fr; }
-      .ps-row { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       6-CHAR PRIVACY CARD (SCREENSHOT 2 FAVORITE)
-    ============================================================ */
-    .privacy-feature-section {
-      background: var(--white);
-      padding: 80px 24px;
-    }
-    .privacy-feature-card {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: #14532D;
-      border-radius: var(--radius-xl);
-      padding: 52px 48px;
-      color: #FFFFFF;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 40px;
-      box-shadow: 0 20px 50px rgba(20,83,45,0.25);
-    }
-    .pf-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 5px 14px;
-      border-radius: 100px;
-      background: rgba(255, 255, 255, 0.15);
-      color: #86EFAC;
-      margin-bottom: 16px;
-    }
-    .pf-title {
-      font-size: clamp(26px, 3.4vw, 40px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      margin-bottom: 16px;
-      color: #FFFFFF;
-    }
-    .pf-desc {
-      font-size: 15.5px;
-      color: #D1E7D7;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-    .pf-bullets {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .pf-bullet {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14.5px;
-      color: #E2ECE5;
-      line-height: 1.5;
-    }
-    .pf-bullet span { font-size: 16px; margin-top: 2px; }
-
-    /* Dotted Code Container */
-    .pf-code-container {
-      background: rgba(255, 255, 255, 0.06);
-      border: 2px dashed #4ADE80;
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .pf-code-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #86EFAC;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 16px;
-    }
-    .pf-digits-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .pf-digit {
-      width: 44px;
-      height: 54px;
-      border-radius: 12px;
-      background: #FFFFFF;
-      color: #14532D;
-      font-size: 24px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-    .pf-code-sync {
-      font-size: 12px;
-      font-weight: 700;
-      color: #86EFAC;
-    }
-
-    @media (max-width: 860px) {
-      .privacy-feature-card { grid-template-columns: 1fr; padding: 36px 24px; }
-    }
-
-    /* ============================================================
-       DUAL-LUGGAGE TRIP PLANNER (SCREENSHOT 3 FAVORITE)
-    ============================================================ */
-    .trips-feature-section {
-      background: var(--cream);
-      padding: 80px 24px;
-    }
-    .trips-feature-card {
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      padding: 48px;
-      border: 2px solid #FDE68A;
-      box-shadow: var(--shadow-card);
-    }
-    .tf-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #FEE2E2;
-      color: #B91C1C;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 5px 14px;
-      border-radius: 100px;
-      margin-bottom: 16px;
-    }
-    .tf-title {
-      font-size: clamp(26px, 3.6vw, 42px);
-      font-weight: 900;
-      color: var(--green-dark);
-      letter-spacing: -1px;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .tf-desc {
-      font-size: 16px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-    .tf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .tf-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      font-size: 15px;
-      color: var(--text-dark);
-      line-height: 1.5;
-    }
-    .tf-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .tf-item strong { color: var(--text-dark); }
-
-    /* ============================================================
-       FEATURES (EXACT PROPOSAL-C_OLD)
-    ============================================================ */
-    .features-section { background: var(--white); }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .feature-card {
-      background: var(--cream);
-      border-radius: var(--radius-xl);
-      padding: 32px 28px;
-      transition: transform 0.25s, box-shadow 0.25s;
-      border: 1px solid transparent;
-      position: relative;
-      overflow: hidden;
-    }
-    .feature-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover);
-    }
-    .feature-icon-wrap {
-      width: 64px; height: 64px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      margin-bottom: 20px;
-    }
-    .feature-icon-wrap.turmeric { background: var(--turmeric-soft); }
-    .feature-icon-wrap.green    { background: var(--green-soft); }
-    .feature-icon-wrap.red      { background: #FEE2E2; }
-    .feature-icon-wrap.blue     { background: #DBEAFE; }
-    .feature-icon-wrap.purple   { background: #EDE9FE; }
-    .feature-icon-wrap.pink     { background: #FCE7F3; }
-    .feature-card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-bottom: 10px;
-    }
-    .feature-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .feature-tag {
-      display: inline-block;
-      margin-top: 14px;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border-radius: 50px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
-
-    /* ============================================================
-       HOW IT WORKS (EXACT PROPOSAL-C_OLD)
-    ============================================================ */
-    .hiw-section { background: var(--cream); }
-    .hiw-steps {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr;
-      gap: 0;
-      align-items: start;
-      margin-top: 56px;
-    }
-    .hiw-step { text-align: center; padding: 0 16px; }
-    .hiw-number {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: var(--white);
-      font-size: 28px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      box-shadow: 0 8px 24px rgba(245,158,11,0.4);
-      transition: transform 0.2s;
-    }
-    .hiw-step:hover .hiw-number { transform: scale(1.1); }
-    .hiw-emoji { font-size: 48px; margin-bottom: 16px; display: block; }
-    .hiw-step h3 { font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
-    .hiw-step p { font-size: 14px; color: var(--muted); line-height: 1.65; }
-    .hiw-arrow {
-      display: flex;
-      align-items: center;
-      padding-top: 28px;
-      color: var(--turmeric);
-      font-size: 28px;
-    }
-
-    @media (max-width: 768px) {
-      .hiw-steps { grid-template-columns: 1fr; }
-      .hiw-arrow { transform: rotate(90deg); justify-content: center; padding: 8px 0; }
-    }
-
-    /* ============================================================
-       ELDER MODE (EXACT PROPOSAL-C_OLD, ENGLISH ONLY)
-    ============================================================ */
-    .elder-section {
-      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 50%, #FEF3C7 100%);
-      border-top: 2px solid var(--green-soft);
-      border-bottom: 2px solid var(--green-soft);
-    }
-    .elder-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .elder-text h2 {
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 900;
-      color: var(--text-dark);
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-    .elder-text h2 .green { color: var(--green); }
-    .elder-text p {
-      font-size: 1.05rem;
-      color: var(--text-mid);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-    .elder-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-    .elder-features li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-mid);
-    }
-    .elder-features li::before {
-      content: '✓';
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .elder-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--green);
-      color: #fff;
-      border-radius: 50px;
-      padding: 8px 20px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* Elder mode UI demo */
-    .elder-demo {
-      background: var(--white);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.12);
-    }
-    .elder-demo-header {
-      background: linear-gradient(135deg, #16A34A, #15803D);
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .elder-demo-header-left h3 { color: #fff; font-size: 20px; font-weight: 800; }
-    .elder-demo-header-left p { color: rgba(255,255,255,0.85); font-size: 13px; }
-    .elder-mode-badge {
-      background: rgba(255,255,255,0.2);
-      color: #fff;
-      border-radius: 50px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.4);
-    }
-    .elder-demo-body { padding: 20px 24px; }
-    .elder-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: #F9FAFB;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 2px solid #e5e7eb;
-      transition: border-color 0.2s;
-    }
-    .elder-item:hover { border-color: var(--green); }
-    .elder-item-emoji { font-size: 40px; }
-    .elder-item-info { flex: 1; }
-    .elder-item-name { font-size: 22px; font-weight: 900; color: var(--text-dark); }
-    .elder-item-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
-    .elder-add-btn {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      border: none;
-      font-size: 26px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(22,163,74,0.3);
-      animation: elder-pulse 2.5s infinite;
-      transition: transform 0.2s;
-    }
-    .elder-add-btn:hover { transform: scale(1.1); }
-
-    @media (max-width: 768px) {
-      .elder-inner { grid-template-columns: 1fr; gap: 32px; }
-    }
-
-    /* ============================================================
-       DOWNLOAD CTA (EXACT PROPOSAL-C_OLD)
-    ============================================================ */
-    .download-section {
-      background: linear-gradient(135deg, #F59E0B 0%, #E8920A 60%, #D97706 100%);
-      padding: 96px 24px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .download-inner {
-      max-width: 700px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .download-section h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
-      color: #1C1917;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      letter-spacing: -0.8px;
-    }
-    .download-section p {
-      font-size: 1.1rem;
-      color: #44403C;
-      margin-bottom: 40px;
-      line-height: 1.65;
-    }
-    .download-btns {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-dl-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #1C1917;
-      color: #fff;
-      padding: 18px 36px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 16px;
-      text-decoration: none;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-dl-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
-    }
-    .btn-dl-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.25);
-      color: #1C1917;
-      padding: 18px 36px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 16px;
-      text-decoration: none;
-      border: 2px solid rgba(255,255,255,0.5);
+    /* Streamlined onboarding capability row (borderless airy items, no boxy pill bloat) */
+    .hero-cap-row {
+      display: flex; flex-wrap: wrap; gap: 10px 18px;
+      margin-bottom: 28px; padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(8px);
-      transition: transform 0.2s, background 0.2s;
+      border: 1px solid var(--divider); border-radius: 18px;
+      max-width: fit-content;
     }
-    .btn-dl-secondary:hover {
-      transform: translateY(-3px);
-      background: rgba(255,255,255,0.4);
+    body.night-mode .hero-cap-row { background: rgba(24, 38, 29, 0.72); }
+    .hero-cap {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 700; color: var(--ink);
     }
-    .download-note {
-      margin-top: 24px;
-      font-size: 13.5px;
-      color: #78716C;
+    .hero-cap img { width: 18px; height: 18px; aspect-ratio: 1 / 1; object-fit: contain; flex-shrink: 0; }
+
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 15px 28px; border-radius: 16px; background: var(--leaf); color: #fff;
+      font-size: 15.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(30, 123, 79, 0.30);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: var(--leaf-hover); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(30, 123, 79, 0.38); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 24px; border-radius: 16px; background: var(--surface);
+      color: var(--ink); border: 1.5px solid var(--divider); font-size: 15px; font-weight: 700;
+      box-shadow: var(--shadow-xs); transition: transform 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--leaf); }
+
+    /* Contrasting Welcome Card */
+    .welcome-card {
+      background: var(--surface); border-radius: 26px;
+      border: 1.5px solid rgba(18, 48, 31, 0.14); padding: 26px 24px;
+      box-shadow: var(--shadow-hero); position: relative; text-align: center;
+    }
+    body.night-mode .welcome-card { border-color: var(--divider); }
+    .wc-header-icon {
+      width: 48px; height: 48px; aspect-ratio: 1 / 1; margin: 0 auto 12px;
+      border-radius: 13px; background: var(--surface-muted);
+      display: flex; align-items: center; justify-content: center; padding: 9px;
+    }
+    .wc-header-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .welcome-card h2 { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .wc-sub { font-size: 13px; color: var(--ink-secondary); margin-bottom: 16px; }
+    .wc-start-btn {
+      width: 100%; padding: 14px 18px; border-radius: 16px; background: var(--leaf); color: #fff;
+      font-size: 15.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(30, 123, 79, 0.28); transition: transform 0.18s, background 0.18s;
+    }
+    .wc-start-btn:hover { background: var(--leaf-hover); transform: translateY(-1px); }
+    .wc-or {
+      display: flex; align-items: center; gap: 10px; margin: 18px 0 14px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--ink-muted);
+    }
+    .wc-or::before, .wc-or::after { content: ''; flex: 1; height: 1px; background: var(--divider); }
+    .wc-join-box {
+      background: var(--bg); border: 1px solid var(--divider); border-radius: 18px; padding: 15px 14px;
+    }
+    .wc-join-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .otp-row { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 10px; }
+    .otp-cell {
+      width: 31px; height: 38px; border-radius: 9px; background: var(--surface);
+      border: 1.5px solid var(--leaf); font-family: 'Outfit', monospace;
+      font-size: 15px; font-weight: 800; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .otp-dash { font-weight: 900; color: var(--ink-muted); padding: 0 2px; }
+    .wc-join-actions { display: flex; gap: 8px; }
+    .wc-demo-btn {
+      flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--surface);
+      border: 1px solid var(--divider); font-size: 12.5px; font-weight: 700; color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .wc-demo-btn:hover { border-color: var(--leaf); background: var(--surface-muted); }
+    .wc-join-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--leaf); min-height: 18px; }
+    body.night-mode .wc-join-status { color: #34D399; }
+
+    /* ============================================================
+       SIGNATURE DEEP-LEAF FEATURE BANNER + PRODUCE MARQUEE (PROPOSAL A)
+    ============================================================ */
+    .feature-banner {
+      position: relative;
+      background: var(--deep-band);
+      color: #F3F8F4;
+      padding: 46px 24px 36px;
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.16);
+      overflow: hidden;
+    }
+    .feature-banner::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 80% at 15% 10%, rgba(15, 191, 139, 0.22), transparent 65%),
+        radial-gradient(ellipse 40% 70% at 88% 90%, rgba(242, 183, 5, 0.10), transparent 60%);
+    }
+    .fb-inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; }
+    .fb-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .fb-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(167, 243, 208, 0.16);
+      border-radius: 22px;
+      padding: 20px;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .fb-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(110, 231, 183, 0.42);
+      background: rgba(255, 255, 255, 0.085);
+    }
+    .fb-wide {
+      flex-direction: row;
       align-items: center;
-      gap: 6px;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(15, 191, 139, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-color: rgba(110, 231, 183, 0.28);
+    }
+    .fb-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      color: #6EE7B7; margin-bottom: 6px;
+    }
+    .fb-card h3 { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.22; margin-bottom: 4px; }
+    .fb-card p { font-size: 13px; color: #B8D4C4; line-height: 1.48; }
+
+    /* Fanned Real Produce Collage inside Banner Card 1 */
+    .fb-produce-fan {
+      display: flex; align-items: center; flex-shrink: 0; padding-left: 8px;
+    }
+    .fb-produce-bubble {
+      width: 56px; height: 56px; aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #0FBF8B;
+      padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      margin-left: -14px;
+      transition: transform 0.25s ease;
+    }
+    .fb-produce-bubble:first-child { margin-left: 0; transform: rotate(-6deg); }
+    .fb-produce-bubble:nth-child(2) { transform: translateY(-4px) rotate(3deg); z-index: 2; }
+    .fb-produce-bubble:nth-child(3) { transform: rotate(7deg); }
+    .fb-card:hover .fb-produce-bubble:first-child { transform: translateX(-3px) rotate(-9deg); }
+    .fb-card:hover .fb-produce-bubble:nth-child(3) { transform: translateX(3px) rotate(10deg); }
+    .fb-produce-bubble img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Voice Visualizer & Privacy Chip inside Feature Banner */
+    .fb-wave {
+      display: flex; align-items: center; gap: 4px; height: 26px;
+    }
+    .fb-wave span {
+      width: 4px; height: 22px; border-radius: 4px; background: #34D399;
+      animation: wavePulse 1.1s ease-in-out infinite;
+    }
+    .fb-wave span:nth-child(2) { animation-delay: 0.12s; background: #F2B705; }
+    .fb-wave span:nth-child(3) { animation-delay: 0.24s; }
+    .fb-wave span:nth-child(4) { animation-delay: 0.36s; background: #6EE7B7; }
+    .fb-wave span:nth-child(5) { animation-delay: 0.18s; }
+    .fb-chip-mini {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 11.5px; font-weight: 700; color: #E6F0E9;
+      font-family: 'Outfit', ui-monospace, monospace;
+    }
+    .fb-icon-pill {
+      width: 34px; height: 34px; aspect-ratio: 1 / 1; border-radius: 10px;
+      background: rgba(15, 191, 139, 0.18); border: 1px solid rgba(110, 231, 183, 0.32);
+      color: #6EE7B7; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Live Produce Marquee Ribbon */
+    .fb-marquee-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    }
+    .fb-marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .fb-marquee-wrap:hover .fb-marquee-track { animation-play-state: paused; }
+    .fb-item-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      white-space: nowrap;
+      font-size: 12.5px; font-weight: 700; color: #E6F0E9;
+    }
+    .fb-item-pill-img {
+      width: 28px; height: 28px; aspect-ratio: 1 / 1; border-radius: 50%;
+      background: #FFFFFF; padding: 3px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fb-item-pill-img img { width: 100%; height: 100%; object-fit: contain; }
+    .fb-item-pill small { color: #86EFAC; font-weight: 600; font-size: 11.5px; }
+
+    @media (max-width: 1040px) {
+      .fb-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .fb-grid { grid-template-columns: 1fr; }
+      .fb-wide { flex-direction: column; align-items: flex-start; }
     }
 
     /* ============================================================
-       FOOTER (EXACT PROPOSAL-C_OLD)
+       SECTIONS
     ============================================================ */
-    footer {
-      background: var(--cream);
-      border-top: 1px solid #e5e7eb;
-      padding: 64px 24px 32px;
+    .sec { padding: 84px 24px; }
+    .sec-alt { background: var(--surface); border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+    .sec-inner { max-width: 1180px; margin: 0 auto; }
+    .sec-hd { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px;
+      border-radius: var(--r-pill); background: var(--leaf-soft); color: var(--leaf);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; margin-bottom: 12px;
     }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-top {
+    body.night-mode .sec-label { color: #34D399; }
+    .sec-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 900; line-height: 1.12;
+      letter-spacing: -0.9px; color: var(--ink); margin-bottom: 12px;
+    }
+    .sec-sub { font-size: 16px; color: var(--ink-secondary); line-height: 1.65; }
+
+    /* ============================================================
+       INTERACTIVE 5-SCREEN APP TOUR
+    ============================================================ */
+    .tour-dock { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+    .tour-tab {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+      border-radius: var(--r-pill); background: var(--bg); border: 1.5px solid var(--divider);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-secondary); transition: all 0.2s ease;
+    }
+    .tour-tab:hover { border-color: var(--leaf); color: var(--ink); }
+    .tour-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .tour-stage {
+      display: grid; grid-template-columns: 1fr 370px; gap: 48px; align-items: center;
+      background: var(--bg); border: 1.5px solid var(--divider); border-radius: 32px;
+      padding: 40px; box-shadow: var(--shadow-card);
+    }
+    @media (max-width: 940px) { .tour-stage { grid-template-columns: 1fr; padding: 28px 20px; } }
+    .tour-copy-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-pill);
+      background: var(--turmeric-bg); color: var(--turmeric-ink); font-size: 11.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px;
+    }
+    .tour-copy h3 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 900; letter-spacing: -0.6px;
+      line-height: 1.15; margin-bottom: 12px; color: var(--ink);
+    }
+    .tour-copy p { font-size: 15.5px; color: var(--ink-secondary); margin-bottom: 22px; line-height: 1.65; }
+    .tour-bullets { display: grid; gap: 12px; margin-bottom: 20px; }
+    .tour-bullet {
+      display: flex; align-items: flex-start; gap: 12px; background: var(--surface);
+      border: 1px solid var(--divider); border-radius: 16px; padding: 13px 15px;
+      font-size: 13.5px; color: var(--ink-secondary);
+    }
+    .tour-bullet strong { color: var(--ink); display: block; font-size: 14px; }
+    .tb-ico {
+      width: 32px; height: 32px; aspect-ratio: 1 / 1; border-radius: 10px; background: var(--leaf-soft);
+      color: var(--leaf); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; flex-shrink: 0;
+    }
+    body.night-mode .tb-ico { color: #34D399; }
+    .tour-interactive-hint {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700;
+      color: var(--leaf); background: var(--leaf-soft); padding: 8px 14px; border-radius: 12px;
+    }
+    body.night-mode .tour-interactive-hint { color: #34D399; }
+
+    /* Phone Chassis */
+    .phone-chassis {
+      width: 100%; max-width: 356px; margin: 0 auto; background: #101412;
+      border-radius: 42px; padding: 10px;
+      box-shadow: var(--shadow-phone), inset 0 0 0 1.5px rgba(255,255,255,0.14); position: relative;
+    }
+    .phone-notch {
+      position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
+      width: 11px; height: 11px; border-radius: 50%; background: #050706; z-index: 30;
+    }
+    .phone-viewport {
+      background: #F3F8F4; color: #12301F; border-radius: 33px; height: 620px;
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+    }
+    body.night-mode .phone-viewport { background: #0F1A14; color: #E6F0E9; }
+    .phone-statusbar {
+      padding: 10px 18px 6px; display: flex; justify-content: space-between;
+      font-size: 11px; font-weight: 700; opacity: 0.78; flex-shrink: 0;
+    }
+    .app-topbar { padding: 6px 14px 8px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .app-brand { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; }
+    .app-space-pill {
+      padding: 2px 9px; border-radius: 99px; background: var(--surface-muted);
+      border: 1px solid var(--divider); font-size: 10.5px; font-weight: 700; color: var(--ink-secondary);
+    }
+    .app-pro-pill {
+      margin-left: auto; padding: 3px 9px; border-radius: 99px;
+      background: #1E7B4F; color: #fff; font-size: 10px; font-weight: 800;
+    }
+    .app-gear {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--surface);
+      border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; font-size: 12px;
+    }
+    .app-chip-row {
+      display: flex; gap: 6px; padding: 4px 12px 8px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
+    }
+    .app-chip-row::-webkit-scrollbar { display: none; }
+    .app-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+      border-radius: 99px; background: var(--surface); border: 1px solid var(--divider);
+      font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--ink);
+    }
+    .app-chip.active { background: #12301F; color: #fff; border-color: #12301F; }
+    body.night-mode .app-chip.active { background: #0FBF8B; color: #06281B; border-color: #0FBF8B; }
+    .app-chip-count { padding: 1px 5px; border-radius: 99px; background: rgba(128,128,128,0.16); font-size: 10px; }
+    .app-scroll { flex: 1; overflow-y: auto; padding: 6px 12px 84px; scrollbar-width: thin; }
+    .app-sec-hdr { display: flex; align-items: center; justify-content: space-between; margin: 6px 2px 8px; font-size: 12px; font-weight: 800; }
+    .app-mini-btn { padding: 3px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--divider); font-size: 10.5px; font-weight: 700; color: var(--ink); }
+
+    .gw-item-card {
+      background: var(--surface); border: 1px solid var(--divider); border-radius: 15px;
+      padding: 9px 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(18, 48, 31, 0.04);
+    }
+    .gw-item-card.bought { opacity: 0.62; }
+    .gw-item-card.bought .gw-item-name { text-decoration: line-through; }
+    .gw-thumb {
+      width: 42px; height: 42px; aspect-ratio: 1 / 1; border-radius: 11px; background: #F6FAF7; padding: 4px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    body.night-mode .gw-thumb { background: #1E3026; }
+    .gw-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .gw-item-body { flex: 1; min-width: 0; }
+    .gw-item-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gw-meta-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+    .gw-tag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 7px; font-size: 9.5px; font-weight: 700; }
+    .gw-tag-store { background: rgba(30,86,160,0.10); color: #1E56A0; }
+    .gw-tag-green { background: rgba(30,123,79,0.12); color: #1E7B4F; }
+    .gw-tag-exact { background: #FEF6DD; color: #92400E; }
+    body.night-mode .gw-tag-store { background: rgba(96,165,250,0.18); color: #93C5FD; }
+    body.night-mode .gw-tag-green { background: rgba(52,211,153,0.18); color: #6EE7B7; }
+    .gw-stepper {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg);
+      border: 1px solid var(--divider); border-radius: 99px; padding: 3px 6px; font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    .gw-step-btn { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--ink); }
+    .gw-step-btn:hover { background: var(--surface-muted); }
+    .gw-grab-btn { padding: 7px 12px; border-radius: 99px; background: #1E7B4F; color: #fff; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+    .gw-undo-btn { padding: 5px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--divider); font-size: 10.5px; font-weight: 700; color: var(--ink); }
+
+    .app-bottom-dock {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--divider); border-radius: 99px; padding: 5px;
+      box-shadow: 0 10px 26px rgba(18,48,31,0.16); z-index: 20;
+    }
+    body.night-mode .app-bottom-dock { background: rgba(24,38,29,0.95); }
+    .dock-circle-btn { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; background: var(--surface-muted); color: var(--ink); }
+    .dock-circle-btn.add { background: #12301F; color: #fff; font-size: 19px; font-weight: 700; }
+    body.night-mode .dock-circle-btn.add { background: #0FBF8B; color: #06281B; }
+    .dock-seg { flex: 1; display: flex; gap: 4px; }
+    .dock-seg-btn { flex: 1; padding: 7px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--ink-secondary); }
+    .dock-seg-btn.active { background: #12301F; color: #fff; }
+    body.night-mode .dock-seg-btn.active { background: #0FBF8B; color: #06281B; }
+
+    .cat-search { margin: 4px 12px 8px; background: var(--surface); border: 1px solid var(--divider); border-radius: 12px; padding: 7px 11px; display: flex; align-items: center; gap: 7px; }
+    .cat-search input { border: none; outline: none; background: transparent; width: 100%; font-family: inherit; font-size: 12px; color: var(--ink); }
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .cat-card { background: var(--surface); border: 1.5px solid var(--divider); border-radius: 15px; padding: 9px; display: flex; flex-direction: column; }
+    .cat-card.selected { border-color: #1E7B4F; }
+    .cat-card-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
+    .cat-card-img { height: 66px; display: flex; align-items: center; justify-content: center; background: #F6FAF7; border-radius: 10px; padding: 6px; margin-bottom: 6px; }
+    body.night-mode .cat-card-img { background: #1E3026; }
+    .cat-card-img img { max-height: 100%; object-fit: contain; }
+    .cat-card-name { font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .cat-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .cat-plus { width: 26px; height: 26px; border-radius: 50%; background: #12301F; color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    body.night-mode .cat-plus { background: #0FBF8B; color: #06281B; }
+
+    .focus-card { background: var(--surface); border: 1px solid var(--divider); border-radius: 24px; padding: 18px 16px; text-align: center; }
+    .focus-photo { width: 128px; height: 128px; aspect-ratio: 1 / 1; margin: 10px auto 12px; background: #F6FAF7; border-radius: 22px; padding: 14px; display: flex; align-items: center; justify-content: center; }
+    body.night-mode .focus-photo { background: #1E3026; }
+    .focus-photo img { max-height: 100%; object-fit: contain; }
+    .focus-note-amber { background: #FEF6DD; border: 1px solid #FDE68A; color: #78350F; border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 700; margin: 10px 0 14px; }
+    .focus-grab-big { width: 100%; padding: 12px; border-radius: 14px; background: #1E7B4F; color: #fff; font-size: 14px; font-weight: 900; }
+
+    .voice-hero-mic { width: 64px; height: 64px; margin: 8px auto; border-radius: 50%; background: var(--bag-grad); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(15, 191, 139, 0.35); }
+    .voice-wave-bars { display: flex; justify-content: center; align-items: center; gap: 4px; height: 22px; margin-bottom: 8px; }
+    .voice-bar { width: 4px; height: 18px; border-radius: 4px; background: #1E7B4F; animation: wavePulse 0.9s ease-in-out infinite; }
+    .voice-bar:nth-child(2) { animation-delay: 0.12s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.24s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.36s; }
+    .voice-bar:nth-child(5) { animation-delay: 0.18s; }
+    .voice-phrase-chip { display: block; width: 100%; text-align: left; padding: 7px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--divider); font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .voice-phrase-chip:hover { border-color: var(--leaf); }
+
+    /* ============================================================
+       5-UP PLAY STORE SCREENSHOT GALLERY (No ugly desktop scrollbar)
+    ============================================================ */
+    .shots-rail {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 48px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
     }
-    .footer-brand p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-top: 14px;
-      max-width: 280px;
+    .shot-card { display: flex; flex-direction: column; gap: 10px; }
+    .shot-frame {
+      border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .footer-contact {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .footer-contact a {
-      font-size: 14px;
-      color: var(--green);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .footer-contact a:hover { text-decoration: underline; }
-    .footer-col h4 {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--text-dark);
-      margin-bottom: 16px;
-    }
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-col ul a {
-      text-decoration: none;
-      font-size: 14px;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .footer-col ul a:hover { color: var(--green); }
-    .footer-bottom {
-      border-top: 1px solid #e5e7eb;
-      padding-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .footer-bottom p { font-size: 13px; color: var(--muted); }
-    .footer-bottom-links { display: flex; gap: 20px; }
-    .footer-bottom-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
-    .footer-bottom-links a:hover { color: var(--green); }
-    .footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .footer-logo-icon {
-      width: 32px;
-      height: 38px;
-      background: linear-gradient(135deg, #16A34A, #14532D);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
-    .footer-logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .footer-logo-text { font-size: 18px; font-weight: 800; color: var(--text-dark); }
-    .footer-logo-text span { color: var(--green); }
-    .footer-tagline {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      font-weight: 600;
+    .shot-frame:hover { transform: translateY(-6px); box-shadow: var(--shadow-hero); }
+    .shot-frame img { width: 100%; height: auto; display: block; }
+    .shot-caption { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
+    @media (max-width: 1080px) {
+      .shots-rail {
+        display: flex; overflow-x: auto; padding: 6px 4px 12px;
+        scroll-snap-type: x mandatory; scrollbar-width: none;
+      }
+      .shots-rail::-webkit-scrollbar { display: none; }
+      .shot-card { flex: 0 0 236px; scroll-snap-align: start; }
     }
 
-    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; align-items: flex-start; } }
+    /* ============================================================
+       VISUAL BEFORE / AFTER CLARITY STRIP
+    ============================================================ */
+    .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 780px) { .ps-grid { grid-template-columns: 1fr; } }
+    .ps-card {
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: 24px; padding: 26px; box-shadow: var(--shadow-xs);
+    }
+    .ps-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 9px; }
+    .ps-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+    @media (max-width: 520px) { .ps-row { grid-template-columns: 1fr; } }
+    .ps-before {
+      background: var(--chilli-bg); border: 1px solid rgba(214, 64, 46, 0.16);
+      border-radius: 16px; padding: 14px; font-size: 13px; color: var(--ink);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ps-after {
+      background: var(--surface-muted); border: 1px solid rgba(30, 123, 79, 0.22);
+      border-radius: 16px; padding: 14px; font-size: 13px; color: var(--ink);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ps-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; }
+    .ps-lbl.bad { color: var(--chilli); }
+    .ps-lbl.good { color: var(--leaf); }
+    body.night-mode .ps-lbl.good { color: #34D399; }
+    .ps-chat-bubble {
+      background: rgba(255,255,255,0.75); border-radius: 10px; padding: 7px 10px;
+      font-size: 12px; color: #5D3A35; border-left: 3px solid var(--chilli);
+    }
+    body.night-mode .ps-chat-bubble { background: rgba(0,0,0,0.22); color: #FCA5A5; }
+    .ps-mini-tile {
+      background: var(--surface); border: 1px solid var(--divider); border-radius: 12px;
+      padding: 8px 10px; display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 2px 6px rgba(18, 48, 31, 0.05);
+    }
+    .ps-mini-tile img { width: 32px; height: 32px; aspect-ratio: 1 / 1; object-fit: contain; flex-shrink: 0; }
+    .ps-mini-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .ps-chip-store { background: rgba(30, 86, 160, 0.12); color: #1E56A0; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+    body.night-mode .ps-chip-store { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+    .ps-chip-exact { background: #FEF6DD; color: #92400E; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+
+    /* ============================================================
+       8-CHAR PRIVACY & SYNC SECTION
+    ============================================================ */
+    .sync-card {
+      background: #12301F; color: #FFFFFF; border-radius: 30px; padding: 48px 44px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+      box-shadow: 0 24px 60px rgba(18, 48, 31, 0.25);
+    }
+    @media (max-width: 860px) { .sync-card { grid-template-columns: 1fr; padding: 34px 24px; } }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 99px;
+      background: rgba(15, 191, 139, 0.18); color: #6EE7B7; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .sync-card h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 900; line-height: 1.12; margin-bottom: 14px; }
+    .sync-card p { color: #C6DCD0; font-size: 15px; margin-bottom: 20px; line-height: 1.65; }
+    .sync-list { display: grid; gap: 12px; }
+    .sync-li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #E6F0E9; }
+    .sync-li-ico {
+      width: 26px; height: 26px; aspect-ratio: 1 / 1; border-radius: 8px;
+      background: rgba(15, 191, 139, 0.20); color: #6EE7B7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .sync-code-box {
+      background: rgba(255,255,255,0.06); border: 2px dashed rgba(110, 231, 183, 0.65);
+      border-radius: 22px; padding: 26px 18px; text-align: center;
+    }
+    .sync-digits { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 14px 0; flex-wrap: wrap; }
+    .sync-d {
+      width: 34px; height: 44px; border-radius: 10px; background: #fff; color: #12301F;
+      font-family: 'Outfit', monospace; font-size: 20px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    }
+    .sync-regen-btn {
+      margin-top: 8px; padding: 8px 16px; border-radius: 99px;
+      background: rgba(15, 191, 139, 0.22); border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #A7F3D0; font-size: 12.5px; font-weight: 700;
+    }
+    .sync-regen-btn:hover { background: rgba(15, 191, 139, 0.34); }
+
+    /* ============================================================
+       BENTO: PRO AUTOMATION + FESTIVE SCALER + WHATSAPP + PANTRY
+    ============================================================ */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .bento-card { background: var(--surface); border: 1.5px solid var(--divider); border-radius: 24px; padding: 26px; box-shadow: var(--shadow-xs); }
+    .b-col-7 { grid-column: span 7; }
+    .b-col-5 { grid-column: span 5; }
+    .b-col-6 { grid-column: span 6; }
+    @media (max-width: 880px) { .b-col-7, .b-col-5, .b-col-6 { grid-column: span 12; } }
+
+    .bento-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .bento-tag-gold { background: var(--turmeric-bg); color: var(--turmeric-ink); border: 1px solid rgba(242, 183, 5, 0.35); }
+    .bento-tag-leaf { background: var(--leaf-soft); color: var(--leaf); }
+    body.night-mode .bento-tag-leaf { color: #34D399; }
+    .bento-tag-dark { background: #12301F; color: #FFFFFF; }
+    body.night-mode .bento-tag-dark { background: #0FBF8B; color: #06281B; }
+
+    .guest-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .guest-pill { padding: 7px 14px; border-radius: 99px; background: var(--bg); border: 1px solid var(--divider); font-size: 13px; font-weight: 800; color: var(--ink); }
+    .guest-pill.active { background: #1E7B4F; color: #fff; border-color: #1E7B4F; }
+    .scaled-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    @media (max-width: 520px) { .scaled-list { grid-template-columns: 1fr; } }
+    .scaled-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--divider); border-radius: 12px; padding: 9px 12px; font-size: 13px; }
+    .scaled-qty { font-weight: 800; color: var(--leaf); }
+    body.night-mode .scaled-qty { color: #34D399; }
+    .wa-preview {
+      background: #E7F8EE; color: #12301F; border: 1px solid #BBF7D0; border-radius: 16px;
+      padding: 14px; font-size: 12.5px; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 12px;
+    }
+    body.night-mode .wa-preview { background: #12291D; color: #D1FAE5; border-color: #1E4631; }
+    .space-chip-sm {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; background: var(--bg); border: 1px solid var(--divider);
+      font-size: 12.5px; font-weight: 700; color: var(--ink);
+    }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
+    @media (max-width: 740px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card { background: var(--surface); border: 1.5px solid var(--divider); border-radius: 26px; padding: 32px 28px; box-shadow: var(--shadow-card); }
+    .price-card.pro { border: 2px solid #F2B705; background: linear-gradient(180deg, rgba(254,246,221,0.55) 0%, var(--surface) 45%); }
+    body.night-mode .price-card.pro { background: linear-gradient(180deg, rgba(242,183,5,0.10) 0%, var(--surface) 45%); }
+    .price-val { font-family: 'Outfit', sans-serif; font-size: 40px; font-weight: 900; color: var(--ink); line-height: 1; margin: 10px 0 8px; }
+    .price-val span { font-size: 14px; font-weight: 600; color: var(--ink-secondary); }
+    .price-anchor {
+      display: inline-block; padding: 4px 11px; border-radius: 8px;
+      background: var(--turmeric-bg); color: var(--turmeric-ink);
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .price-ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+    .price-ul li { display: flex; gap: 9px; font-size: 14px; color: var(--ink-secondary); }
+    .price-ul li::before { content: '✓'; color: var(--leaf); font-weight: 900; }
+    body.night-mode .price-ul li::before { color: #34D399; }
+
+    /* ============================================================
+       CTA + FOOTER
+    ============================================================ */
+    .cta-band { background: var(--bag-grad); color: #fff; padding: 84px 24px; text-align: center; }
+    .cta-band h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; margin-bottom: 12px; }
+    .cta-band p { font-size: 16px; color: rgba(255,255,255,0.88); max-width: 560px; margin: 0 auto 28px; }
+    .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 9px; background: #fff; color: #12301F;
+      padding: 15px 30px; border-radius: 16px; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.16); color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.45); padding: 15px 28px; border-radius: 16px; font-weight: 800; font-size: 15.5px;
+    }
+
+    footer { background: var(--surface); border-top: 1px solid var(--divider); padding: 56px 24px 32px; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 40px; }
+    @media (max-width: 880px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-col h4 { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+    .footer-col ul { list-style: none; display: grid; gap: 8px; }
+    .footer-col a, .footer-col button { font-size: 14px; color: var(--ink-secondary); text-align: left; }
+    .footer-col a:hover, .footer-col button:hover { color: var(--leaf); }
+    body.night-mode .footer-col a:hover, body.night-mode .footer-col button:hover { color: #34D399; }
+    .footer-bottom {
+      border-top: 1px solid var(--divider); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--ink-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .welcome-card { max-width: 460px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 540px) {
+      .nav-inner { padding: 0 16px; gap: 10px; }
+      .hero { padding: 24px 16px 56px; }
+      .hero-eyebrow { font-size: 12px; padding: 6px 12px; }
+      .hero-cap-row { padding: 10px 12px; gap: 8px 12px; }
+      .welcome-card { padding: 22px 16px; border-radius: 22px; }
+      .otp-row { gap: 4px; }
+      .otp-cell { width: 28px; height: 35px; font-size: 14px; border-radius: 8px; }
+      .feature-banner { padding: 32px 16px 26px; }
+      .sec { padding: 64px 16px; }
+      .tour-stage { padding: 22px 14px; gap: 28px; }
+      .phone-chassis { max-width: 100%; border-radius: 36px; padding: 8px; }
+      .phone-viewport { height: 590px; border-radius: 28px; }
+      .sync-card { padding: 28px 18px; }
+      .sync-d { width: 30px; height: 40px; font-size: 17px; }
+      .bento-card { padding: 20px 16px; }
+      .price-card { padding: 26px 20px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       TOP CONCEPT NAVIGATION
-  ============================================================ -->
-  <div class="concept-top-bar">
-    <span>💡 View Website Concepts:</span>
-    <a href="proposal-a.html">Proposal A (Gravity Light)</a>
-    <a href="proposal-b.html">Proposal B (Night Market)</a>
-    <a href="proposal-c.html" class="active">Proposal C (Hybrid English)</a>
-    <a href="proposal-c_old.html">Proposal C_Old (Original Master)</a>
-  </div>
-
-  <!-- ============================================================
-       NAVIGATION
-  ============================================================ -->
   <nav>
     <div class="nav-inner">
-      <a href="#" class="nav-logo" aria-label="GrabWise Home">
-        <div class="nav-logo-icon"><img src="assets/icons/app_icon_transparent.png" alt="GrabWise" /></div>
-        <span class="nav-logo-text">Grab<span>Wise</span></span>
-      </a>
+      <div class="nav-left">
+        <a href="#top" class="nav-logo" aria-label="GrabWise Home">
+          <img class="nav-app-icon" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" width="38" height="38" />
+          <span class="nav-wordmark">Grab<span>Wise</span></span>
+        </a>
+        <span class="nav-space-chip" title="Default space name in GrabWise">
+          <span class="nav-space-dot"></span> Coconut
+        </span>
+      </div>
 
       <ul class="nav-links">
-        <li><a href="#showcase">How It Works</a></li>
-        <li><a href="#problem-solution">Why GrabWise</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#elder">Elder Mode</a></li>
-        <li>
-          <a href="https://play.google.com/store/apps/details?id=com.grabwise.app"
-             target="_blank" rel="noopener" class="nav-cta">
-            📲 Download Free
-          </a>
-        </li>
+        <li><a href="#interactive-app">Live Tour</a></li>
+        <li><a href="#store-screenshots">Screenshots</a></li>
+        <li><a href="#family-sync">8-Char Sync</a></li>
+        <li><a href="#pro-automation">Pro &amp; Festive</a></li>
+        <li><a href="#pricing">Plans</a></li>
       </ul>
+
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-toggle" aria-label="Toggle Fresh Mist / Night Leaf theme" title="Switch Light / Night Mode">
+          <svg class="ic" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener" class="nav-cta">
+          Get GrabWise →
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- ============================================================
-       HERO: EXACT PLAN-A HEADLINE + PROPOSAL-C BOUNCING RAIN
-  ============================================================ -->
-  <section class="hero" id="hero">
-
-    <!-- Bouncing Grocery Rain -->
-    <div class="grocery-rain" id="grocery-rain" aria-hidden="true"></div>
-
-    <!-- Big cart -->
-    <div class="hero-cart" aria-hidden="true">🛒</div>
-
-    <!-- Content -->
-    <div class="hero-content">
-      <!-- Rotating badge -->
-      <div class="hero-badge" id="hero-badge">
-        <div class="badge-dot"></div>
-        <span id="badge-text">🌿 Zero Ads</span>
-      </div>
-
-      <!-- Plan-A Centered Headline -->
-      <h1>
-        Plan. <span class="accent-turmeric">Grab.</span> Done.
-      </h1>
-
-      <p class="hero-sub">
-        The smartest household grocery planner for modern families.<br/>
-        No sign-ups, no ads, no chaos.
-      </p>
-
-      <div class="hero-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.grabwise.app"
-           target="_blank" rel="noopener" class="btn-primary">
-          📲 Download for Android →
-        </a>
-        <a href="https://grabwise.web.app" target="_blank" rel="noopener" class="btn-secondary">
-          🌐 Launch in Browser
-        </a>
-      </div>
-
-      <div class="hero-trust-chips">
-        <div class="trust-pill"><span class="check">✓</span> 100% Free Forever</div>
-        <div class="trust-pill"><span class="check">✓</span> Works Offline</div>
-        <div class="trust-pill"><span class="check">✓</span> No Account Needed</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       STATS BAND (EXACT PROPOSAL-C_OLD)
-  ============================================================ -->
-  <div class="stats-band">
-    <div class="stats-inner">
-      <div class="stat-pill green reveal">
-        <span class="stat-pill-icon">🛒</span>
-        <span>400+ Catalog Items</span>
-      </div>
-      <div class="stat-pill turmeric reveal reveal-delay-1">
-        <span class="stat-pill-icon">📴</span>
-        <span>100% Offline</span>
-      </div>
-      <div class="stat-pill blue reveal reveal-delay-2">
-        <span class="stat-pill-icon">👴</span>
-        <span>Elder Mode</span>
-      </div>
-      <div class="stat-pill red reveal reveal-delay-3">
-        <span class="stat-pill-icon">🔒</span>
-        <span>Zero Tracking</span>
-      </div>
-    </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#interactive-app" onclick="closeMM()">Interactive App Tour</a>
+    <a href="#store-screenshots" onclick="closeMM()">App Screenshots</a>
+    <a href="#family-sync" onclick="closeMM()">8-Char Family Sync</a>
+    <a href="#pro-automation" onclick="closeMM()">Pro &amp; Festive Scaler</a>
+    <a href="#pricing" onclick="closeMM()">Plans &amp; Pricing</a>
+    <a href="/grabwise/privacy.html" onclick="closeMM()">Privacy Policy</a>
+    <a href="/grabwise/terms.html" onclick="closeMM()">Terms of Service</a>
   </div>
 
   <!-- ============================================================
-       APP SHOWCASE (TWO MODES: PLAN AT HOME & SHOP IN STORE)
+       HERO — CLEAN DE-PILLED WELCOME SCREEN EVOLUTION
   ============================================================ -->
-  <section class="showcase-section" id="showcase">
-    <div class="section-inner">
-      <div class="text-center reveal">
-        <div class="section-label">⚡ Seamless Flow</div>
-        <h2 class="section-title">Plan at Home. Grab in the Store.</h2>
-        <p class="section-sub" style="margin: 0 auto;">
-          Two distinct modes built for real life: build your list with photos from your kitchen, then switch to Shop Mode for fast supermarket runs.
-        </p>
+  <section class="hero" id="top">
+    <canvas id="gravity-canvas" aria-hidden="true"></canvas>
+    <div class="hero-fade-bottom" aria-hidden="true"></div>
+
+    <div class="hero-shell">
+      <div class="hero-top-row">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span id="hero-tagline">Smarter Groceries. Zero Forgotten Items.</span>
+        </div>
+
+        <div class="lang-capsule" role="group" aria-label="Switch Hero Language">
+          <button class="lang-btn active" data-lang="en">
+            <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            English
+          </button>
+          <button class="lang-btn" data-lang="ta">தமிழ்</button>
+          <button class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
       </div>
 
-      <div class="showcase-grid">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-h1">
+            Plan at Home. <span class="leaf-grad">Grab</span> in <span class="turmeric-mark">Store.</span>
+          </h1>
 
-        <!-- Mode 1: Home Planning Mockup -->
-        <div class="phone-mockup reveal reveal-delay-1">
-          <div class="phone-header plan">
-            <div class="phone-header-icon">📋</div>
-            <div class="phone-header-text">
-              <h3>GrabWise — Home Planning</h3>
-              <p>Visual Catalog • 14 items in list</p>
-            </div>
+          <p class="hero-desc" id="hero-desc">
+            Replace messy WhatsApp lists and aisle backtracking. Build visual lists in seconds with 213+ illustrated groceries, speak in English, தமிழ், or हिन्दी, and shop store-by-store — even offline.
+          </p>
+
+          <div class="hero-cap-row">
+            <span class="hero-cap"><img src="/grabwise/assets/onboarding/family_sync.png" alt="" /> <span data-badge="sync">Live Family Sync</span></span>
+            <span class="hero-cap"><img src="/grabwise/assets/onboarding/touch.png" alt="" /> <span data-badge="catalog">Zero-Typing Catalog</span></span>
+            <span class="hero-cap"><img src="/grabwise/assets/onboarding/quick_grab.png" alt="" /> <span data-badge="quick">Quick List &amp; Buy</span></span>
+            <span class="hero-cap"><img src="/grabwise/assets/onboarding/multi_store.png" alt="" /> <span data-badge="store">Store-Wise Aisles</span></span>
+            <span class="hero-cap"><img src="/grabwise/assets/onboarding/voice_add.png" alt="" /> <span data-badge="voice">Smart Voice Add</span></span>
           </div>
-          <div class="phone-search">
-            <span>🔍</span>
-            <span>Search 400+ groceries...</span>
-          </div>
-          <div class="phone-items">
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#FEF3C7;">🍅</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Tomatoes</div>
-                <div class="phone-item-sub">Produce • 1 kg • Farmers Market</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#DCFCE7;">🧅</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Red Onions</div>
-                <div class="phone-item-sub">Produce • 2 kg • Farmers Market</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#FEE2E2;">🥕</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Fresh Carrots</div>
-                <div class="phone-item-sub">Produce • 500 g • Ooty Fresh</div>
-              </div>
-              <div class="phone-item-action check">✓</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#FEF3C7;">🌿</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Fresh Coriander</div>
-                <div class="phone-item-sub">Greens • 2 bunches</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#EDE9FE;">🥛</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Fresh Milk</div>
-                <div class="phone-item-sub">Dairy • 2 packets • Supermarket</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
+
+          <div class="hero-actions">
+            <a href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener" class="btn-primary">
+              <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              Download on Google Play
+            </a>
+            <a href="#interactive-app" class="btn-secondary">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+              Try Interactive Tour
+            </a>
           </div>
         </div>
 
-        <!-- Mode 2: In-Store Shop Mode Mockup -->
-        <div class="phone-mockup reveal reveal-delay-2">
-          <div class="phone-header shop">
-            <div class="phone-header-icon">🛒</div>
-            <div class="phone-header-text">
-              <h3>GrabWise — In-Store Mode</h3>
-              <p>Store-Routed • 4 items remaining</p>
+        <div>
+          <div class="welcome-card">
+            <div class="wc-header-icon">
+              <img src="/grabwise/assets/onboarding/new_grocery_space.png" alt="New Grocery Space" width="32" height="32" />
             </div>
-          </div>
-          <div class="phone-search">
-            <span>📍</span>
-            <span>Sorted by store aisles &amp; sections</span>
-          </div>
-          <div class="phone-items">
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#FEF3C7;">🍅</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Tomatoes (1 kg)</div>
-                <div class="phone-item-sub">Section: Fresh Produce</div>
+            <h2 id="wc-title">New Grocery Space</h2>
+            <p class="wc-sub" id="wc-sub">Instant setup · Zero sign-up required</p>
+
+            <a href="https://grabwise.web.app" target="_blank" rel="noopener" class="wc-start-btn" id="wc-cta">
+              → Launch Web App
+            </a>
+
+            <div class="wc-or" id="wc-or">OR JOIN FAMILY</div>
+
+            <div class="wc-join-box">
+              <div class="wc-join-title" id="wc-join-title">Have a family invite code?</div>
+              <div class="otp-row" id="hero-otp-row" aria-label="8 character household invite code preview">
+                <span class="otp-cell">G</span>
+                <span class="otp-cell">R</span>
+                <span class="otp-cell">A</span>
+                <span class="otp-cell">B</span>
+                <span class="otp-dash">-</span>
+                <span class="otp-cell">8</span>
+                <span class="otp-cell">X</span>
+                <span class="otp-cell">2</span>
+                <span class="otp-cell">K</span>
               </div>
-              <div class="phone-item-action check">✓</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#DCFCE7;">🧅</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Red Onions (2 kg)</div>
-                <div class="phone-item-sub">Section: Fresh Produce</div>
+              <div class="wc-join-actions">
+                <button class="wc-demo-btn" id="btn-sim-join">
+                  <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  Simulate Join
+                </button>
+                <button class="wc-demo-btn" id="btn-new-hero-code">
+                  <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  New Code
+                </button>
               </div>
-              <div class="phone-item-action check">✓</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#DBEAFE;">🌾</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Whole Wheat Flour (5 kg)</div>
-                <div class="phone-item-sub">Section: Grains &amp; Flour</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#EDE9FE;">🥛</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Fresh Milk (2 pkt)</div>
-                <div class="phone-item-sub">Section: Dairy Chiller</div>
-              </div>
-              <div class="phone-item-action add">＋</div>
-            </div>
-            <div class="phone-item">
-              <div class="phone-item-img" style="background:#DCFCE7;">🌿</div>
-              <div class="phone-item-info">
-                <div class="phone-item-name">Green Chillies (250 g)</div>
-                <div class="phone-item-sub">Checked off by Amma ✓</div>
-              </div>
-              <div class="phone-item-action check">✓</div>
+              <div class="wc-join-status" id="hero-join-status"></div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       PROBLEM / SOLUTION (EXACT PROPOSAL-C_OLD)
-  ============================================================ */
-  -->
-  <section class="ps-section" id="problem-solution">
-    <div class="section-inner">
-      <div class="text-center reveal">
-        <div class="section-label red-label">😤 The Problem</div>
-        <h2 class="section-title">Grocery shopping is still chaotic</h2>
-        <p class="section-sub" style="margin: 0 auto;">
-          GrabWise replaces confusion with calm — for every member of your family.
+       ATTRACTIVE DEEP-LEAF FEATURE BANNER + PRODUCE MARQUEE (PROPOSAL A)
+  ============================================================ -->
+  <section class="feature-banner" aria-label="GrabWise Key Capabilities">
+    <div class="fb-inner">
+      <div class="fb-grid">
+        <div class="fb-card fb-wide reveal">
+          <div>
+            <div class="fb-kicker">
+              <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Zero-Typing Visual Catalog
+            </div>
+            <h3>213+ Illustrated Groceries</h3>
+            <p>Crisp produce, grains &amp; pooja PNGs with bilingual search and smart Indian unit steppers.</p>
+          </div>
+          <div class="fb-produce-fan" aria-hidden="true">
+            <div class="fb-produce-bubble"><img src="/grabwise/assets/vegetables/tomato.png" alt="" /></div>
+            <div class="fb-produce-bubble"><img src="/grabwise/assets/fruits/mango.png" alt="" /></div>
+            <div class="fb-produce-bubble"><img src="/grabwise/assets/staples/wheat_atta.png" alt="" /></div>
+          </div>
+        </div>
+
+        <div class="fb-card reveal d1">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="fb-chip-mini">arai kg · आधा किलो</span>
+            <div class="fb-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div>
+            <h3>3 Languages + Tanglish</h3>
+            <p>Speak naturally in English, தமிழ், or हिन्दी — transcribed completely on-device.</p>
+          </div>
+        </div>
+
+        <div class="fb-card reveal d2">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="fb-icon-pill">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="fb-chip-mini">XXXX-XXXX</span>
+          </div>
+          <div>
+            <h3>1.1T Private Invite Codes</h3>
+            <p>Zero phone numbers or passwords. Protected by a 3-attempt brute-force lockout shield.</p>
+          </div>
+        </div>
+
+        <div class="fb-card reveal d3">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="fb-icon-pill">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <span class="fb-chip-mini">Zero Ads</span>
+          </div>
+          <div>
+            <h3>100% Offline Speed</h3>
+            <p>Instant opening in basement supermarket aisles with real-time Shop &amp; Focus Mode.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Bilingual Produce & Staple Marquee -->
+      <div class="fb-marquee-wrap" aria-hidden="true">
+        <div class="fb-marquee-track" id="marquee-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERACTIVE 5-SCREEN APP TOUR
+  ============================================================ -->
+  <section class="sec sec-alt" id="interactive-app">
+    <div class="sec-inner">
+      <div class="sec-hd reveal">
+        <div class="sec-label">
+          <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Interactive App Tour
+        </div>
+        <h2 class="sec-title">Plan at Home. Grab in Store. Tap to Try.</h2>
+        <p class="sec-sub">
+          Explore GrabWise's real two-mode cockpit — step through quantities, filter stores, grab items, test multilingual voice input, or plan hometown trips.
         </p>
+      </div>
+
+      <div class="tour-dock" role="tablist">
+        <button class="tour-tab active" data-screen="list">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          List Mode
+        </button>
+        <button class="tour-tab" data-screen="catalog">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Visual Catalog
+        </button>
+        <button class="tour-tab" data-screen="shop">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shop &amp; Focus Mode
+        </button>
+        <button class="tour-tab" data-screen="voice">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          Voice Basket
+        </button>
+        <button class="tour-tab" data-screen="trips">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Trip Planner
+        </button>
+      </div>
+
+      <div class="tour-stage">
+        <div class="tour-copy" id="tour-copy-panel"></div>
+
+        <div class="phone-chassis">
+          <div class="phone-notch"></div>
+          <div class="phone-viewport" id="phone-viewport"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       REDESIGNED 5-UP APP SCREENSHOT GALLERY
+  ============================================================ -->
+  <section class="sec" id="store-screenshots">
+    <div class="sec-inner">
+      <div class="sec-hd reveal">
+        <div class="sec-label">
+          <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Inside the App
+        </div>
+        <h2 class="sec-title">Inside GrabWise at a Glance</h2>
+        <p class="sec-sub">
+          Designed around Produce Mist clarity, crisp cutout photography, store-tinted aisles, and zero clutter.
+        </p>
+      </div>
+
+      <div class="shots-rail">
+        <div class="shot-card reveal">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="GrabWise Visual Catalog Screen" /></div>
+          <div class="shot-caption">01 · Zero-Typing Catalog</div>
+        </div>
+        <div class="shot-card reveal d1">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="GrabWise Shop and Focus Mode Screen" /></div>
+          <div class="shot-caption">02 · Shop &amp; Focus Mode</div>
+        </div>
+        <div class="shot-card reveal d2">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="GrabWise Voice Grocery Basket Screen" /></div>
+          <div class="shot-caption">03 · Voice Grocery Basket</div>
+        </div>
+        <div class="shot-card reveal d3">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="GrabWise Welcome and 8-Char Sync Screen" /></div>
+          <div class="shot-caption">04 · 8-Char Family Sync</div>
+        </div>
+        <div class="shot-card reveal">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="GrabWise Trips and Festive Pro Screen" /></div>
+          <div class="shot-caption">05 · Trips &amp; Festive Pro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VISUAL WHY HOUSEHOLDS SWITCH (MINI UI COMPARISON)
+  ============================================================ -->
+  <section class="sec sec-alt" id="why-grabwise">
+    <div class="sec-inner">
+      <div class="sec-hd reveal">
+        <div class="sec-label">
+          <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Why Households Switch
+        </div>
+        <h2 class="sec-title">Built to Replace Post-Its &amp; Chat Chaos</h2>
+        <p class="sec-sub">Every detail — from photo specifications to store grouping — removes guesswork between the home kitchen and the supermarket aisle.</p>
       </div>
 
       <div class="ps-grid">
-
-        <div class="ps-card reveal reveal-delay-1">
-          <div class="ps-card-title">📝 Scattered Chat Lists</div>
+        <div class="ps-card reveal">
+          <h3>
+            <svg class="ic" style="color:var(--leaf);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Scattered WhatsApp Messages
+          </h3>
           <div class="ps-row">
             <div class="ps-before">
-              <div class="ps-label bad">✗ Before</div>
-              <div class="ps-text">Scattered WhatsApp texts, paper notes, memory — items forgotten on every trip.</div>
+              <div class="ps-lbl bad">✗ Before</div>
+              <div class="ps-chat-bubble">"get atta 5kg.. make sure Aashirvaad only, not brown pack!"</div>
+              <div class="ps-chat-bubble">"Wait which tomatoes did Amma ask for?"</div>
             </div>
             <div class="ps-after">
-              <div class="ps-label good">✓ After</div>
-              <div class="ps-text">One shared visual list. Everyone adds, everyone sees, nothing missed.</div>
+              <div class="ps-lbl good">✓ GrabWise Card</div>
+              <div class="ps-mini-tile">
+                <img src="/grabwise/assets/staples/wheat_atta.png" alt="" />
+                <div>
+                  <div style="font-weight:800;font-size:12.5px;">Chakki Atta · 5 kg</div>
+                  <div class="ps-mini-chips"><span class="ps-chip-store">DMart</span><span class="ps-chip-exact">★ Exact</span></div>
+                </div>
+              </div>
+              <div class="ps-mini-tile">
+                <img src="/grabwise/assets/vegetables/tomato.png" alt="" />
+                <div>
+                  <div style="font-weight:800;font-size:12.5px;">Country Tomato · 1 kg</div>
+                  <div class="ps-mini-chips"><span class="ps-chip-store" style="background:rgba(30,123,79,0.12);color:#1E7B4F;">Sandhai</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="ps-card reveal reveal-delay-2">
-          <div class="ps-card-title">🏪 Aisle Backtracking</div>
+        <div class="ps-card reveal d1">
+          <h3>
+            <svg class="ic" style="color:var(--leaf);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Store Backtracking &amp; Dead Signal
+          </h3>
           <div class="ps-row">
             <div class="ps-before">
-              <div class="ps-label bad">✗ Before</div>
-              <div class="ps-text">Wandering aisles randomly, backtracking back and forth across the store.</div>
+              <div class="ps-lbl bad">✗ Before</div>
+              <div class="ps-chat-bubble">Long flat checklist stalls in basement hypermarkets with 1 bar of signal.</div>
+              <div class="ps-chat-bubble">Walking back across 4 aisles for missed items.</div>
             </div>
             <div class="ps-after">
-              <div class="ps-label good">✓ After</div>
-              <div class="ps-text">Smart store routes group items by section. In and out in record time.</div>
+              <div class="ps-lbl good">✓ Shop &amp; Focus Mode</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="ps-chip-store">DMart · 3</span>
+                <span class="ps-chip-store" style="background:rgba(30,123,79,0.14);color:#1E7B4F;">Sandhai · 2</span>
+              </div>
+              <div class="ps-mini-tile" style="justify-content:space-between;">
+                <span style="font-weight:800;font-size:12.5px;">Offline · 1-Tap Checkout</span>
+                <span style="background:var(--leaf);color:#fff;padding:4px 9px;border-radius:99px;font-size:10.5px;font-weight:800;">Grab ✓</span>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="ps-card reveal reveal-delay-3">
-          <div class="ps-card-title">👴 Elders Left Out</div>
-          <div class="ps-row">
-            <div class="ps-before">
-              <div class="ps-label bad">✗ Before</div>
-              <div class="ps-text">Tiny text, confusing UI, nested menus — apps built for tech enthusiasts only.</div>
-            </div>
-            <div class="ps-after">
-              <div class="ps-label good">✓ After</div>
-              <div class="ps-text">Elder Mode: giant readable text, big tap targets, zero clutter. Parents approve.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ps-card reveal reveal-delay-4">
-          <div class="ps-card-title">📡 No Internet = Dead App</div>
-          <div class="ps-row">
-            <div class="ps-before">
-              <div class="ps-label bad">✗ Before</div>
-              <div class="ps-text">Every online grocery app fails without active mobile data in basement supermarkets.</div>
-            </div>
-            <div class="ps-after">
-              <div class="ps-label good">✓ After</div>
-              <div class="ps-text">100% offline. GrabWise works everywhere — basement malls, rural markets.</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       6-CHAR PRIVACY CARD (SCREENSHOT 2 FAVORITE)
-  ============================================================ -->
-  <section class="privacy-feature-section" id="privacy-section">
-    <div class="privacy-feature-card reveal">
-      <div>
-        <div class="pf-pill">🔒 PRIVACY BY DESIGN</div>
-        <h2 class="pf-title">No Phone Numbers. No Passwords. Just 6 Characters.</h2>
-        <p class="pf-desc">
-          Tired of OTPs, SMS verification, and apps spamming your inbox just to share a grocery list? GrabWise connects your entire household in 2 seconds with an anonymous 6-character code.
-        </p>
-        <div class="pf-bullets">
-          <div class="pf-bullet">
-            <span>🛡️</span>
-            <div><strong>Brute-Force Lockout Shield:</strong> 3 incorrect code guesses locks the device for 5 minutes. Your household privacy is bulletproof.</div>
-          </div>
-          <div class="pf-bullet">
-            <span>📴</span>
-            <div><strong>Zero Cloud Lock-in:</strong> Works 100% offline. If your internet goes down in a basement supermarket, everything stays saved locally.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dotted Join Code Box -->
-      <div class="pf-code-container">
-        <div class="pf-code-label">HOUSEHOLD JOIN CODE</div>
-        <div class="pf-digits-row">
-          <div class="pf-digit">G</div>
-          <div class="pf-digit">R</div>
-          <div class="pf-digit">A</div>
-          <div class="pf-digit">B</div>
-          <div class="pf-digit">8</div>
-          <div class="pf-digit">8</div>
-        </div>
-        <div class="pf-code-sync">✓ Instant Real-Time Sync</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       DUAL-LUGGAGE TRIP PLANNER (SCREENSHOT 3 FAVORITE)
-  ============================================================ -->
-  <section class="trips-feature-section" id="trips-section">
-    <div class="trips-feature-card reveal">
-      <div class="tf-pill">🧳 CULTURALLY ATTUNED</div>
-      <h2 class="tf-title">Visiting Your Hometown? The "Dual-Luggage" Trip Planner.</h2>
-      <p class="tf-desc">
-        Planning a family trip or visiting your ancestral hometown? Western grocery apps don't understand regional travel. GrabWise separates your journey into two distinct smart pipelines:
-      </p>
-
-      <div class="tf-list">
-        <div class="tf-item">
-          <div class="tf-icon" style="background:#FEE2E2; color:#B91C1C;">📦</div>
-          <div>
-            <strong>Pack &amp; Take:</strong> Travel snacks, homemade podis, travel medicines, and gifts for relatives.
-          </div>
-        </div>
-
-        <div class="tf-item">
-          <div class="tf-icon" style="background:#FEF3C7; color:#92400E;">🍯</div>
-          <div>
-            <strong>Bring Back:</strong> Authentic regional delicacies, specialty sweets, cold-pressed oils, famous snacks, and traditional cookware.
           </div>
         </div>
       </div>
@@ -1581,329 +1348,995 @@
   </section>
 
   <!-- ============================================================
-       FEATURES (EXACT PROPOSAL-C_OLD)
+       PRIVACY BY DESIGN: 8-CHARACTER HOUSEHOLD SYNC
   ============================================================ -->
-  <section class="features-section" id="features">
-    <div class="section-inner">
-      <div class="text-center reveal">
-        <div class="section-label">✨ Features</div>
-        <h2 class="section-title">Everything your family needs</h2>
-        <p class="section-sub" style="margin: 0 auto;">
-          Thoughtfully built for busy households — from kitchen planning to supermarket checkout.
+  <section class="sec" id="family-sync">
+    <div class="sec-inner">
+      <div class="sync-card reveal">
+        <div>
+          <div class="sync-pill">
+            <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Privacy By Design
+          </div>
+          <h2>No Phone Numbers. No Passwords. Just 8 Characters.</h2>
+          <p>
+            Skip SMS OTP spam and mandatory logins. Start offline in seconds, then flip on real-time family sync whenever you want with an anonymous 8-character household code (~1.1 trillion combinations).
+          </p>
+          <div class="sync-list">
+            <div class="sync-li">
+              <div class="sync-li-ico">
+                <svg class="ic" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div><strong>Brute-Force Lockout Shield:</strong> 3 wrong code guesses triggers an automatic 5-minute cooldown lock.</div>
+            </div>
+            <div class="sync-li">
+              <div class="sync-li-ico">
+                <svg class="ic" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div><strong>Organizer Approval Mode:</strong> Optionally review and approve incoming family join requests with one tap.</div>
+            </div>
+            <div class="sync-li">
+              <div class="sync-li-ico">
+                <svg class="ic" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              </div>
+              <div><strong>Optional Google Backup:</strong> Link Google Sign-In only if you want cross-device restore across spaces.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-code-box">
+          <div style="font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:#6EE7B7;text-transform:uppercase;">
+            8-Char Household Code (XXXX-XXXX)
+          </div>
+          <div class="sync-digits" id="sync-digits-display">
+            <span class="sync-d">G</span><span class="sync-d">R</span><span class="sync-d">A</span><span class="sync-d">B</span>
+            <span style="font-weight:900;color:#6EE7B7;font-size:20px;">-</span>
+            <span class="sync-d">8</span><span class="sync-d">X</span><span class="sync-d">2</span><span class="sync-d">K</span>
+          </div>
+          <div style="font-size:12px;color:#A7F3D0;font-weight:700;margin-bottom:10px;">
+            ✓ Instant Deep-Link &amp; Real-Time Sync
+          </div>
+          <button class="sync-regen-btn" id="btn-regen-sync">↻ Generate Live Sample Code</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GRABWISE PRO & CULTURAL INTELLIGENCE BENTO
+  ============================================================ -->
+  <section class="sec sec-alt" id="pro-automation">
+    <div class="sec-inner">
+      <div class="sec-hd reveal">
+        <div class="sec-label">
+          <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Built for Real Indian Households
+        </div>
+        <h2 class="sec-title">Festive Scaling, WhatsApp Kirana &amp; Freshness</h2>
+        <p class="sec-sub">
+          Core lists and family sync stay free forever. GrabWise Pro unlocks multi-space orchestration and household automation.
         </p>
       </div>
 
-      <div class="features-grid">
+      <div class="bento-grid">
+        <div class="bento-card b-col-7 reveal">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="bento-tag bento-tag-gold">GrabWise Pro · Festive Scaler</span>
+            <span style="font-size:12px;font-weight:700;color:var(--ink-secondary);">Pongal / Sankranti Template</span>
+          </div>
+          <h3 style="font-size:22px;font-weight:900;margin:12px 0 6px;">Scale Festive Ingredients from 4 to 50 Guests</h3>
+          <p style="font-size:14px;color:var(--ink-secondary);">Tap a guest count below to recalculate Pongal &amp; Diwali quantities automatically:</p>
 
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon-wrap turmeric">🛒</div>
-          <h3>Visual Grocery Catalog</h3>
-          <p>400+ items with photos, standard units, and categories. Browse like a market, not a spreadsheet.</p>
-          <span class="feature-tag">🟡 400+ Items</span>
+          <div class="guest-pills">
+            <button class="guest-pill active" data-guests="4">4 Guests</button>
+            <button class="guest-pill" data-guests="8">8 Guests</button>
+            <button class="guest-pill" data-guests="16">16 Guests</button>
+            <button class="guest-pill" data-guests="25">25 Guests</button>
+            <button class="guest-pill" data-guests="50">50 Guests</button>
+          </div>
+
+          <div class="scaled-list" id="scaled-list"></div>
         </div>
 
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon-wrap green">👨‍👩‍👧</div>
-          <h3>Real-Time Family Sync</h3>
-          <p>Add items from the kitchen, see them on your phone at the store. The whole family stays in sync.</p>
-          <span class="feature-tag" style="background:#DCFCE7;color:#14532D;">🟢 Live Sync</span>
+        <div class="bento-card b-col-5 reveal d1">
+          <span class="bento-tag bento-tag-leaf">WhatsApp Kirana Dispatch</span>
+          <h3 style="font-size:21px;font-weight:900;margin:12px 0 6px;">1-Tap Store-Sorted Order</h3>
+          <p style="font-size:13.5px;color:var(--ink-secondary);">Send clean, store-grouped orders directly to your local kirana or helper on WhatsApp:</p>
+          <div class="wa-preview">
+            <strong>Coconut — DMart Order</strong><br/>
+            • Aashirvaad Atta — 5 kg (Exact)<br/>
+            • Toor Dal — 1 kg<br/>
+            • Cow Ghee — 250 g<br/><br/>
+            <strong>Uzhavar Sandhai</strong><br/>
+            • Country Tomato — 1 kg<br/>
+            • Curry Leaves — 2 bunches
+          </div>
         </div>
 
-        <div class="feature-card reveal reveal-delay-3">
-          <div class="feature-icon-wrap blue">📴</div>
-          <h3>100% Offline First</h3>
-          <p>Works with zero internet. Your list is always with you — no signal, no problem.</p>
-          <span class="feature-tag" style="background:#DBEAFE;color:#1E40AF;">🔵 Offline</span>
+        <div class="bento-card b-col-6 reveal">
+          <div style="margin-bottom:10px;"><span class="bento-tag bento-tag-dark">Multi-Household Spaces</span></div>
+          <h3 style="font-size:20px;font-weight:900;margin-bottom:6px;">Home, Parents' House &amp; Farmhouse</h3>
+          <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:14px;">Keep separate lists, preferred stores, and 1-tap recurring routines (Daily Milk, Friday Pooja, Monthly Staples) cleanly isolated.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="space-chip-sm"><span class="nav-space-dot"></span> Coconut (Home)</span>
+            <span class="space-chip-sm">Parents' House</span>
+            <span class="space-chip-sm">Friday Pooja Routine</span>
+          </div>
         </div>
 
-        <div class="feature-card reveal reveal-delay-4">
-          <div class="feature-icon-wrap purple">🗺️</div>
-          <h3>Smart Store Routes</h3>
-          <p>Groups your list by store section automatically. Walk the most efficient path every time.</p>
-          <span class="feature-tag" style="background:#EDE9FE;color:#5B21B6;">🟣 Route Smart</span>
+        <div class="bento-card b-col-6 reveal d1">
+          <div style="margin-bottom:10px;"><span class="bento-tag bento-tag-leaf">Pantry Freshness Tracker</span></div>
+          <h3 style="font-size:20px;font-weight:900;margin-bottom:6px;">Stop Wasting Forgotten Produce</h3>
+          <p style="font-size:14px;color:var(--ink-secondary);margin-bottom:14px;">Items marked bought in Shop Mode start a visual shelf-life countdown so you use greens &amp; dairy first.</p>
+          <div style="display:grid;gap:8px;">
+            <div class="scaled-row"><span>Coriander Leaves</span><span style="color:#D6402E;font-weight:800;">Use in 2 days</span></div>
+            <div class="scaled-row"><span>Fresh Milk</span><span style="color:#1E7B4F;font-weight:800;">Fresh · 4 days left</span></div>
+          </div>
         </div>
-
-        <div class="feature-card reveal reveal-delay-5">
-          <div class="feature-icon-wrap red">🔒</div>
-          <h3>Zero Tracking, Zero Ads</h3>
-          <p>No accounts needed. No personal data collected. No ads ever. Just pure grocery clarity.</p>
-          <span class="feature-tag" style="background:#FEE2E2;color:#991B1B;">🔴 Private</span>
-        </div>
-
-        <div class="feature-card reveal reveal-delay-6">
-          <div class="feature-icon-wrap pink">🏷️</div>
-          <h3>Store &amp; Brand Tags</h3>
-          <p>Tag preferred stores (Farmers Market, Supermarket) and specify brand preferences effortlessly.</p>
-          <span class="feature-tag" style="background:#FCE7F3;color:#831843;">🌸 Store Tagging</span>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       HOW IT WORKS (EXACT PROPOSAL-C_OLD)
+       PLANS & PRICING
   ============================================================ -->
-  <section class="hiw-section" id="how-it-works">
-    <div class="section-inner">
-      <div class="text-center reveal">
-        <div class="section-label turmeric-label">🪜 How It Works</div>
-        <h2 class="section-title">Up and running in 3 steps</h2>
-        <p class="section-sub" style="margin: 0 auto;">
-          No sign-up. No password. Just download, add your items, and shop smarter.
+  <section class="sec" id="pricing">
+    <div class="sec-inner">
+      <div class="sec-hd reveal">
+        <div class="sec-label">
+          <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Simple Plans
+        </div>
+        <h2 class="sec-title">Free Core Forever. 1 Pro Pass Covers the Whole Family.</h2>
+        <p class="sec-sub">
+          Family sync and offline lists are never paywalled. GrabWise Pro unlocks multi-space automation with a full 30-day free trial (₹0 today).
         </p>
       </div>
 
-      <div class="hiw-steps">
-
-        <div class="hiw-step reveal reveal-delay-1">
-          <div class="hiw-number">1</div>
-          <span class="hiw-emoji">📲</span>
-          <h3>Download &amp; Open</h3>
-          <p>Install from Play Store or open in browser. No account, no email, no password required.</p>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--leaf);letter-spacing:0.6px;">GrabWise Core</div>
+          <div class="price-val">₹0 <span>forever</span></div>
+          <p style="font-size:14px;color:var(--ink-secondary);">Everything needed for fast daily planning, store routing, and live family sharing.</p>
+          <ul class="price-ul">
+            <li>213+ visual grocery catalog &amp; custom items</li>
+            <li>List Mode, Shop Mode &amp; Focus Shop Mode</li>
+            <li>Voice Basket (English, தமிழ், हिन्दी)</li>
+            <li>Real-time 8-char Household Sync &amp; 1 Space</li>
+            <li>Offline-first storage &amp; zero ads</li>
+          </ul>
         </div>
 
-        <div class="hiw-arrow reveal">→</div>
-
-        <div class="hiw-step reveal reveal-delay-2">
-          <div class="hiw-number">2</div>
-          <span class="hiw-emoji">🛒</span>
-          <h3>Tap Visual Items</h3>
-          <p>Browse the 400+ photo catalog. Tap once to add with default quantities and stores.</p>
+        <div class="price-card pro reveal d1">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--turmeric-ink);letter-spacing:0.6px;">GrabWise Pro</span>
+            <span class="bento-tag bento-tag-gold">30-Day Free Trial</span>
+          </div>
+          <div class="price-val">₹499 <span>/ year · Household Pass</span></div>
+          <div class="price-anchor">~₹10/month per member for a family of 4</div>
+          <p style="font-size:14px;color:var(--ink-secondary);">One annual Google Play pass unlocks Pro features for every member in your household.</p>
+          <ul class="price-ul">
+            <li>Unlimited Multi-Household Spaces</li>
+            <li>Recurring Replenishment Routines (1-tap)</li>
+            <li>WhatsApp Kirana Order Dispatch</li>
+            <li>Festive Mega-Checklists (4–50 guest scaler)</li>
+            <li>Pantry Freshness &amp; Shelf-Life Tracker</li>
+          </ul>
         </div>
-
-        <div class="hiw-arrow reveal">→</div>
-
-        <div class="hiw-step reveal reveal-delay-3">
-          <div class="hiw-number">3</div>
-          <span class="hiw-emoji">⚡</span>
-          <h3>Shop by Store Route</h3>
-          <p>Group your list by store, follow the optimal path, and check items off in record time.</p>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       ELDER MODE (EXACT PROPOSAL-C_OLD, ENGLISH ONLY)
+       FINAL CTA
   ============================================================ -->
-  <section class="elder-section" id="elder">
-    <div class="elder-inner">
-
-      <div class="elder-text reveal">
-        <div class="section-label">👴 Elder Mode</div>
-        <h2>Designed with <span class="green">care</span> for seniors in your family</h2>
-        <p>
-          Elder Mode transforms GrabWise into a large-text, high-contrast, clutter-free experience.
-          Parents and grandparents can plan and shop with total confidence.
-        </p>
-        <ul class="elder-features">
-          <li>Jumbo text — easily readable at arm's length</li>
-          <li>Giant tap targets — no frustrating tiny buttons</li>
-          <li>High-contrast green &amp; white palette for sharp legibility</li>
-          <li>Voice-friendly item descriptions</li>
-          <li>Simple 2-tap workflow — add and go</li>
-        </ul>
-        <div class="elder-badge">👴 Elder Mode — One Tap to Activate</div>
-      </div>
-
-      <div class="elder-demo reveal reveal-delay-2">
-        <div class="elder-demo-header">
-          <div class="elder-demo-header-left">
-            <h3>GrabWise</h3>
-            <p>Elder Mode Active</p>
-          </div>
-          <div class="elder-mode-badge">👴 ELDER</div>
-        </div>
-        <div class="elder-demo-body">
-          <div class="elder-item">
-            <div class="elder-item-emoji">🍅</div>
-            <div class="elder-item-info">
-              <div class="elder-item-name">Tomatoes (1 kg)</div>
-              <div class="elder-item-sub">Farmers Market Produce</div>
-            </div>
-            <button class="elder-add-btn" aria-label="Add Tomato">＋</button>
-          </div>
-          <div class="elder-item">
-            <div class="elder-item-emoji">🧅</div>
-            <div class="elder-item-info">
-              <div class="elder-item-name">Red Onions (2 kg)</div>
-              <div class="elder-item-sub">Farmers Market Produce</div>
-            </div>
-            <button class="elder-add-btn" aria-label="Add Onion">＋</button>
-          </div>
-          <div class="elder-item">
-            <div class="elder-item-emoji">🌿</div>
-            <div class="elder-item-info">
-              <div class="elder-item-name">Coriander Leaves (2 bunches)</div>
-              <div class="elder-item-sub">Fresh Greens</div>
-            </div>
-            <button class="elder-add-btn" aria-label="Add Coriander">＋</button>
-          </div>
-        </div>
-      </div>
-
+  <section class="cta-band" id="download">
+    <h2 class="disp">Bring Calm Back to Every Grocery Run.</h2>
+    <p>Start locally in one tap — zero ads, zero forced accounts, offline-first speed on Android and Web.</p>
+    <div class="cta-btns">
+      <a href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener" class="btn-white">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        Download on Google Play
+      </a>
+      <a href="https://grabwise.web.app" target="_blank" rel="noopener" class="btn-ghost">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Launch Web App
+      </a>
     </div>
   </section>
 
   <!-- ============================================================
-       DOWNLOAD CTA (EXACT PROPOSAL-C_OLD)
-  ============================================================ -->
-  <section class="download-section" id="download">
-    <div class="download-inner">
-      <div class="reveal">
-        <h2>Ready to organize your family's groceries?</h2>
-        <p>Join thousands of families shopping smarter with GrabWise. Free forever. No ads. No tracking.</p>
-        <div class="download-btns">
-          <a href="https://play.google.com/store/apps/details?id=com.grabwise.app"
-             target="_blank" rel="noopener" class="btn-dl-primary">
-            🤖 Download for Android
-          </a>
-          <a href="https://grabwise.web.app" target="_blank" rel="noopener" class="btn-dl-secondary">
-            🌐 Launch Web App
-          </a>
-        </div>
-        <p class="download-note">
-          🔒 No sign-up · 📴 Works offline · 🌿 Zero ads · 👨‍👩‍👧 Family sync
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER (EXACT PROPOSAL-C_OLD)
+       FOOTER (Same 1:1 Square-Round App Icon)
   ============================================================ -->
   <footer>
     <div class="footer-inner">
       <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo-row">
-            <div class="footer-logo-icon"><img src="assets/icons/app_icon_transparent.png" alt="GrabWise" /></div>
-            <span class="footer-logo-text">Grab<span>Wise</span></span>
-          </div>
-          <div class="footer-tagline">by WiselyRise Solutions</div>
-          <p>
-            Visual grocery catalog, family sync, smart store routes, and offline-first peace of mind.
-            All free, all offline. Handcrafted by WiselyRise Solutions.
+        <div>
+          <a href="#top" class="nav-logo" style="margin-bottom:10px;">
+            <img class="nav-app-icon" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" width="38" height="38" />
+            <span class="nav-wordmark">Grab<span>Wise</span></span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-secondary);max-width:300px;margin-top:8px;">
+            Visual grocery catalog, multilingual voice add, store-wise Shop Mode, and private 8-char family sync by <a href="/" style="color:var(--leaf);font-weight:700;">WiselyRise Solutions</a>.
           </p>
-          <div class="footer-contact">
-            <a href="mailto:contact@wiselyrise.in">✉️ contact@wiselyrise.in</a>
-            <a href="https://grabwise.web.app" target="_blank" rel="noopener">🌐 grabwise.web.app</a>
-          </div>
         </div>
 
         <div class="footer-col">
-          <h4>App</h4>
+          <h4>Product</h4>
           <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#showcase">How It Works</a></li>
-            <li><a href="#elder">Elder Mode</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">Play Store</a></li>
-            <li><a href="https://grabwise.web.app" target="_blank" rel="noopener">Web App</a></li>
+            <li><a href="#interactive-app">Interactive Tour</a></li>
+            <li><a href="#store-screenshots">Screenshots</a></li>
+            <li><a href="#family-sync">8-Char Family Sync</a></li>
+            <li><a href="#pricing">Plans &amp; Pro</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Concepts</h4>
+          <h4>Launch</h4>
           <ul>
-            <li><a href="proposal-a.html">Proposal A (Light)</a></li>
-            <li><a href="proposal-b.html">Proposal B (Dark)</a></li>
-            <li><a href="proposal-c.html">Proposal C (Hybrid)</a></li>
-            <li><a href="proposal-c_old.html">Proposal C_Old (Original)</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">Google Play Store</a></li>
+            <li><a href="https://grabwise.web.app" target="_blank" rel="noopener">GrabWise Web App</a></li>
+            <li><a href="/">WiselyRise Studio</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4>Legal &amp; Support</h4>
           <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="mailto:contact@wiselyrise.in">Contact Us</a></li>
+            <li><a href="/grabwise/privacy.html">Privacy Policy</a></li>
+            <li><a href="/grabwise/terms.html">Terms of Service</a></li>
+            <li><button onclick="openContactModal('grabwise')">Send Feedback / Bug</button></li>
+            <li><a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 WiselyRise Solutions. All rights reserved. Package ID: <code>com.grabwise.app</code></p>
-        <div class="footer-bottom-links">
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="mailto:contact@wiselyrise.in">Support</a>
+        <p>© 2026 WiselyRise Solutions · Sivagiri, Erode, Tamil Nadu · Package ID: <code>com.grabwise.app</code></p>
+        <div>
+          <a href="/grabwise/privacy.html" style="margin-right:16px;">Privacy</a>
+          <a href="/grabwise/terms.html">Terms</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ============================================================
-       JAVASCRIPT (EXACT PROPOSAL-C_OLD LOGIC)
-  ============================================================ -->
+  <script src="../shared/contact-modal.js"></script>
   <script>
-    /* GROCERY RAIN — 50 items */
+    /* 1. GRAVITY FALL ANIMATION WITH REAL APP ASSETS (assets/webhero/*.png) */
     (function () {
-      const emojis = [
-        '🍅','🥕','🧅','🥔','🥦','🍋','🥭','🌶️','🧄','🫚',
-        '🥥','🍎','🍊','🫑','🥬','🧆','🫘','🍆','🥑','🌽',
-        '🧅','🫙','🍯','🌿','🫛','🥝','🍇','🫐','🌰','🥜',
-        '🍋','🥕','🍅','🧅','🥦','🌶️','🧄','🥥','🍎','🫑',
-        '🥬','🍆','🥑','🌽','🫘','🧆','🍯','🌿','🥔','🫚'
+      const canvas = document.getElementById('gravity-canvas');
+      const BASE_GW = location.protocol === 'file:' ? '' : '/grabwise/';
+      const hero = document.getElementById('top');
+      if (!canvas || !hero) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const assetFiles = [
+        'tomato.png', 'carrot.png', 'avacado.png', 'broccoli.png',
+        'brinjal.png', 'corn.png', 'bread.png', 'milk.png',
+        'straberry.png', 'red_chilli.png', 'red_onion.png', 'potato.png',
+        'beetroot.png', 'garlic.png', 'mushroom.png', 'apple.png',
+        'leaf_1.png', 'leaf_2.png', 'leaf_3.png'
       ];
-      const rain = document.getElementById('grocery-rain');
-      if (!rain) return;
 
-      for (let i = 0; i < 50; i++) {
-        const el = document.createElement('span');
-        el.textContent = emojis[i % emojis.length];
-        el.className = 'grocery-item';
-        el.setAttribute('aria-hidden', 'true');
+      const loadedImages = new Array(assetFiles.length);
+      assetFiles.forEach((file, i) => {
+        const img = new Image();
+        img.src = BASE_GW + 'assets/webhero/' + file;
+        img.onload = () => { loadedImages[i] = img; };
+      });
 
-        const leftPct = (Math.random() * 96).toFixed(1);
-        const size    = (22 + Math.random() * 26).toFixed(0);
-        const op      = (0.14 + Math.random() * 0.22).toFixed(2);
-        const delay   = (Math.random() * 4).toFixed(2);
-        const dur     = (0.7 + Math.random() * 0.6).toFixed(2);
+      let width = 0, height = 0, rafId = null;
+      const particles = [];
+      const COUNT = 20;
 
-        el.style.setProperty('--size',  size + 'px');
-        el.style.setProperty('--op',    op);
-        el.style.setProperty('--delay', delay + 's');
-        el.style.setProperty('--dur',   dur + 's');
-        el.style.left = leftPct + '%';
-
-        rain.appendChild(el);
+      function resetCanvasSize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-    })();
 
-    /* ROTATING HERO BADGE */
-    (function () {
-      const badges = ['🌿 Zero Ads', '📱 Works Offline', '👨‍👩‍👧 Family Sync'];
-      let idx = 0;
-      const el = document.getElementById('badge-text');
-      const badge = document.getElementById('hero-badge');
-      if (!el || !badge) return;
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < COUNT; i++) {
+          const isLeaf = i >= 16;
+          particles.push({
+            xRatio: ((i + 0.5) / COUNT) + (Math.random() - 0.5) * 0.04,
+            y: Math.random() * (height || 700),
+            speed: 0.42 + Math.random() * 0.52,
+            size: isLeaf ? (22 + Math.random() * 8) : (32 + Math.random() * 14),
+            waveAmp: 8 + Math.random() * 12,
+            phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.012,
+            opacity: isLeaf ? 0.34 : 0.42,
+            imgIdx: i % assetFiles.length
+          });
+        }
+      }
 
-      setInterval(function () {
-        idx = (idx + 1) % badges.length;
-        badge.style.animation = 'none';
-        void badge.offsetWidth;
-        badge.style.animation = 'badge-fade-in 0.4s ease both';
-        el.textContent = badges[idx];
-      }, 3000);
-    })();
+      function draw(ts) {
+        ctx.clearRect(0, 0, width, height);
+        const t = (ts || 0) * 0.001;
 
-    /* INTERSECTION OBSERVER — scroll reveal */
-    (function () {
-      const els = document.querySelectorAll('.reveal');
-      const io  = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
+        particles.forEach((p) => {
+          const img = loadedImages[p.imgIdx];
+          if (!img || !img.complete || img.naturalWidth === 0) return;
+          const sway = Math.sin(t * 1.1 + p.phase) * p.waveAmp;
+          const x = p.xRatio * width + sway;
+
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.translate(x, p.y);
+          ctx.rotate(p.rot);
+          ctx.drawImage(img, -p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+
+          if (!reduceMotion) {
+            p.y += p.speed;
+            p.rot += p.rotSpeed;
+            if (p.y > height + p.size) p.y = -p.size;
           }
         });
-      }, { threshold: 0.12 });
-      els.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
 
+        if (!reduceMotion) rafId = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resetCanvasSize);
+      resetCanvasSize();
+      initParticles();
+      setTimeout(() => draw(0), 120);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId && !reduceMotion) {
+          rafId = requestAnimationFrame(draw);
+        }
+      });
+    })();
+
+    /* 2. BILINGUAL PRODUCE MARQUEE BUILDER */
+    (function () {
+      const items = [
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/tomato.png', name: 'Country Tomato', local: 'தக்காளி' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/staples/wheat_atta.png', name: 'Chakki Atta', local: 'आटा' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/fruits/mango.png', name: 'Alphonso Mango', local: 'மாம்பழம்' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/milk_carton.png', name: 'Fresh Milk', local: 'பால்' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/ladifinger.png', name: 'Ladies Finger', local: 'வெண்டைக்காய்' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/staples/rice_ponni.png', name: 'Ponni Rice', local: 'பொன்னி அரிசி' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/spices_oils/turmeric_powder.png', name: 'Turmeric Powder', local: 'हल्दी' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/snacks_beverages/coffee_powder.png', name: 'Filter Coffee', local: 'காபி' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/cow_ghee.png', name: 'Cow Ghee', local: 'நெய்' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/nuts_dryfruits/nut_cashew.png', name: 'Cashews', local: 'मुंदरी' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/big_onion_red.png', name: 'Red Onion', local: 'प्याज' },
+        { img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/spices_oils/coconut_oil.png', name: 'Coconut Oil', local: 'தேங்காய் எண்ணெய்' }
+      ];
+      const track = document.getElementById('marquee-track');
+      if (!track) return;
+      const html = items.map((it) => `
+        <div class="fb-item-pill">
+          <div class="fb-item-pill-img"><img src="${it.img}" alt="" /></div>
+          <span>${it.name}</span>
+          <small>· ${it.local}</small>
+        </div>
+      `).join('');
+      track.innerHTML = html + html;
+    })();
+
+    /* 3. WELCOME SCREEN LANGUAGE SWITCHER */
+    const LANG_COPY = {
+      en: {
+        tagline: 'Smarter Groceries. Zero Forgotten Items.',
+        h1: 'Plan at Home. <span class="leaf-grad">Grab</span> in <span class="turmeric-mark">Store.</span>',
+        desc: 'Replace messy WhatsApp lists and aisle backtracking. Build visual lists in seconds with 213+ illustrated groceries, speak in English, தமிழ், or हिन्दी, and shop store-by-store — even offline.',
+        badges: { sync: 'Live Family Sync', catalog: 'Zero-Typing Catalog', quick: 'Quick List & Buy', store: 'Store-Wise Aisles', voice: 'Smart Voice Add' },
+        wcTitle: 'New Grocery Space',
+        wcSub: 'Instant setup · Zero sign-up required',
+        wcCta: '→ Launch Web App',
+        wcOr: 'OR JOIN FAMILY',
+        wcJoin: 'Have a family invite code?'
+      },
+      ta: {
+        tagline: 'ஒரு பொருளும் விடுபடாது. குடும்பத்துடன் சுலப மளிகை!',
+        h1: 'வீட்டில் திட்டமிடுங்கள். <span class="leaf-grad">கடையில்</span> விரைவாக <span class="turmeric-mark">வாங்குங்கள்.</span>',
+        desc: 'வாட்ஸ்அப் குழப்பத்திற்கு விடை கொடுங்கள். 213+ படங்களுடன் கூடிய மளிகைப் பட்டியல், தமிழ் குரல் சேர்ப்பு, மற்றும் கடை வாரியான வரிசை — இணையம் இல்லாமலும் இயங்கும்.',
+        badges: { sync: 'குடும்ப இணைப்பு', catalog: 'சுலப அட்டவணை', quick: 'விரைவு பட்டியல் வாங்குதல்', store: 'பல கடைகள்', voice: 'குரல் வழி சேர்த்தல்' },
+        wcTitle: 'புதிய மளிகைக் கூடம்',
+        wcSub: 'தட்டினால் போதும்! புதிய பட்டியல் தயாராகிவிடும்.',
+        wcCta: '→ தொடங்குங்கள் (Web App)',
+        wcOr: 'அல்லது குடும்ப இணைப்பு',
+        wcJoin: 'குடும்ப குறியீட்டை உள்ளிடவும்'
+      },
+      hi: {
+        tagline: 'एक भी सामान नहीं छूटेगा। परिवार के साथ आसान खरीदारी!',
+        h1: 'घर पर योजना बनाएं। <span class="leaf-grad">दुकान</span> में झटपट <span class="turmeric-mark">खरीदें।</span>',
+        desc: 'बिखरी हुई चैट लिस्ट छोड़ें। 213+ चित्रों वाले कैटलॉग, हिंदी और अंग्रेजी वॉयस इनपुट, और स्टोर-वार रूट के साथ खरीदारी करें — बिना इंटरनेट के भी।',
+        badges: { sync: 'लाइव फैमिली सिंक', catalog: 'ज़ीरो-टाइपिंग कैटलॉग', quick: 'त्वरित लिस्ट और खरीद', store: 'स्टोर-वार लिस्ट', voice: 'वॉयस से जोड़ें' },
+        wcTitle: 'नया किराना स्पेस',
+        wcSub: 'तुरंत सेटअप · कोई साइन-अप नहीं',
+        wcCta: '→ वेब ऐप में शुरू करें',
+        wcOr: 'या परिवार से जुड़ें',
+        wcJoin: 'क्या आपके पास परिवार कोड है?'
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const c = LANG_COPY[btn.dataset.lang];
+        document.getElementById('hero-tagline').textContent = c.tagline;
+        document.getElementById('hero-h1').innerHTML = c.h1;
+        document.getElementById('hero-desc').textContent = c.desc;
+        document.getElementById('wc-title').textContent = c.wcTitle;
+        document.getElementById('wc-sub').textContent = c.wcSub;
+        document.getElementById('wc-cta').textContent = c.wcCta;
+        document.getElementById('wc-or').textContent = c.wcOr;
+        document.getElementById('wc-join-title').textContent = c.wcJoin;
+        Object.keys(c.badges).forEach((k) => {
+          const el = document.querySelector(`[data-badge="${k}"]`);
+          if (el) el.textContent = c.badges[k];
+        });
+      });
+    });
+
+    /* 4. 8-CHAR INVITE CODE GENERATOR */
+    const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function make8CharCode() {
+      let out = '';
+      for (let i = 0; i < 8; i++) out += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+      return out;
+    }
+
+    document.getElementById('btn-new-hero-code').addEventListener('click', () => {
+      const code = make8CharCode();
+      document.querySelectorAll('#hero-otp-row .otp-cell').forEach((cell, i) => { cell.textContent = code[i]; });
+      document.getElementById('hero-join-status').textContent = `Ready to share: ${code.slice(0,4)}-${code.slice(4)}`;
+    });
+
+    document.getElementById('btn-sim-join').addEventListener('click', () => {
+      const st = document.getElementById('hero-join-status');
+      st.textContent = 'Verifying encrypted directory...';
+      setTimeout(() => { st.textContent = '✓ Joined "Cozy Kitchen" household instantly!'; }, 550);
+    });
+
+    document.getElementById('btn-regen-sync').addEventListener('click', () => {
+      const code = make8CharCode();
+      document.querySelectorAll('#sync-digits-display .sync-d').forEach((b, i) => { b.textContent = code[i]; });
+    });
+
+    /* 5. INTERACTIVE 5-SCREEN PHONE APP SIMULATOR */
+    const SVG_BULLETS = {
+      list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+      scale: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>',
+      zap: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      search: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      star: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      grid: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+      store: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+      focus: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>',
+      undo: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+      mic: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+      lock: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      trip: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+    };
+
+    const state = {
+      screen: 'list',
+      listSegment: 'all',
+      activeShopFilter: 'All',
+      focusMode: false,
+      focusIndex: 0,
+      voiceItems: [
+        { name: 'Country Tomato', qty: '1 kg', shop: 'Sandhai', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/tomato.png' },
+        { name: 'Red Onion', qty: '500 g', shop: 'DMart', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/big_onion_red.png' }
+      ],
+      tripTab: 'take',
+      items: [
+        { id: 1, name: 'Country Tomato', qty: 1, unit: 'kg', shop: 'Sandhai', tagColor: 'gw-tag-green', note: 'Firm ripe, medium', exact: false, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/tomato.png', bought: false },
+        { id: 2, name: 'Aashirvaad Atta', qty: 5, unit: 'kg', shop: 'DMart', tagColor: 'gw-tag-store', note: 'Whole wheat chakki', exact: true, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/staples/wheat_atta.png', bought: false },
+        { id: 3, name: 'Fresh Milk', qty: 2, unit: 'pkt', shop: 'DMart', tagColor: 'gw-tag-store', note: 'Full cream pack', exact: false, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/milk_carton.png', bought: false },
+        { id: 4, name: 'Ladies Finger', qty: 500, unit: 'g', shop: 'Sandhai', tagColor: 'gw-tag-green', note: 'Tender pods', exact: false, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/ladifinger.png', bought: false },
+        { id: 5, name: 'Alphonso Mango', qty: 1, unit: 'kg', shop: 'Sandhai', tagColor: 'gw-tag-green', note: '', exact: false, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/fruits/mango.png', bought: true },
+        { id: 6, name: 'Pure Cow Ghee', qty: 500, unit: 'ml', shop: 'DMart', tagColor: 'gw-tag-store', note: '', exact: true, img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/cow_ghee.png', bought: true }
+      ],
+      catalogSearch: '',
+      catalogItems: [
+        { name: 'Tomato', unit: '1 kg', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/tomato.png', added: true },
+        { name: 'Fresh Milk', unit: '2 pkt', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/milk_carton.png', added: true },
+        { name: 'Chakki Atta', unit: '5 kg', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/staples/wheat_atta.png', added: false },
+        { name: 'Ponni Rice', unit: '10 kg', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/staples/rice_ponni.png', added: false },
+        { name: 'Alphonso Mango', unit: '1 kg', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/fruits/mango.png', added: false },
+        { name: 'Turmeric Powder', unit: '200 g', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/spices_oils/turmeric_powder.png', added: false }
+      ]
+    };
+
+    const COPY_PANELS = {
+      list: {
+        badge: 'Home Planning · ListScreen',
+        title: 'The List Is the Home Screen. Calm, Fast, Tactile.',
+        desc: 'Organize groceries across To Grab, Trips, and Wishlist. Adjust smart unit steppers (500 g → 750 g → 1 kg), attach brand Exact badges, and review timestamped Purchased history.',
+        bullets: [
+          ['list', 'Multi-List Capsules', 'All, To Grab, Trips, Wishlist, plus custom occasion lists.'],
+          ['scale', 'Unit-Aware Steppers', 'Smart increments for kg, grams, litres, packets, and pieces.'],
+          ['zap', 'Floating Action Capsule', 'One-thumb switch between List, Shop Mode, Voice, and (+) Catalog.']
+        ],
+        hint: 'Tap − / + steppers or switch to Shop Mode inside the phone →'
+      },
+      catalog: {
+        badge: 'Visual Velocity · CatalogScreen',
+        title: 'Zero-Typing Visual Catalog with 213+ Illustrated Items.',
+        desc: 'Browse real cutout photos across Vegetables, Fruits, Dairy, Staples, Spices, Nuts, Household, and Pooja essentials. Tap once to add or star household favorites.',
+        bullets: [
+          ['search', 'Instant Bilingual Search', 'Matches English, Tamil, Hindi & Tanglish terms seamlessly.'],
+          ['star', 'Favorites & Recent History', '1-tap reorders for your household’s weekly staples.'],
+          ['grid', 'Clean 2-Column Grid', 'Green outlined cards show live quantity inside each tile.']
+        ],
+        hint: 'Search or tap + on any catalog card inside the phone →'
+      },
+      shop: {
+        badge: 'In-Store Cockpit · ShopMode + FocusShop',
+        title: 'Shop Store-by-Store. Or Flip Into Full-Screen Focus Mode.',
+        desc: 'Filter by DMart, Sandhai, or Anywhere. Tap "Grab ✓" with zero typing, or open Focus Mode for 1-item-at-a-time distraction-free aisle checkout.',
+        bullets: [
+          ['store', 'Shop-Tinted Store Views', 'Each store chip highlights only what belongs in that store.'],
+          ['focus', 'Focus Mode Card', 'Giant photo, amber shelf notes, and one big Grab button.'],
+          ['undo', 'Instant Undo Safety', 'Accidental taps never lose items — recover from In Basket in 1 tap.']
+        ],
+        hint: 'Tap store chips, Grab ✓, or Focus Mode inside the phone →'
+      },
+      voice: {
+        badge: 'Speech-to-Basket · VoiceAddScreen',
+        title: 'Speak Natural Indian Groceries. Staged Instantly.',
+        desc: 'Our deterministic SmartGroceryParser understands English, தமிழ், हिन्दी, and Tanglish — including spoken fractions like "arai kg", "kaal kg", and "aadha kilo" — completely on-device.',
+        bullets: [
+          ['mic', 'Multi-Item Dictation', 'Say "Tomato 1 kg DMart and half kg onion" in one breath.'],
+          ['scale', 'Regional Fractions Native', 'Recognizes ஒண்ணு, அரை, கால், आधा, पाव automatically.'],
+          ['lock', 'Zero Audio Uploaded', 'OS speech transcription runs locally; raw audio never leaves your phone.']
+        ],
+        hint: 'Tap any spoken phrase inside the phone to watch live staging →'
+      },
+      trips: {
+        badge: 'Culturally Attuned · TripPlanningScreen',
+        title: 'The Dual-Luggage Hometown & Vacation Planner.',
+        desc: 'Separate what you need to pack before leaving from the regional sweets, cold-pressed oils, and filter coffee specialties to bring back home.',
+        bullets: [
+          ['trip', 'Pack & Take Pipeline', 'Travel snacks, podis, medicines, and gifts organized before departure.'],
+          ['store', 'Bring Back Pipeline', 'Track Ooty tea, Tirunelveli halwa, or cold-pressed oils to pick up.'],
+          ['zap', 'Smart 2-Day Nudge Banner', 'Highlights upcoming trip items automatically on your home list.']
+        ],
+        hint: 'Switch between Pack & Take and Bring Back inside the phone →'
+      }
+    };
+
+    function renderTourCopy() {
+      const c = COPY_PANELS[state.screen];
+      document.getElementById('tour-copy-panel').innerHTML = `
+        <div class="tour-copy-badge">${c.badge}</div>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="tour-bullets">
+          ${c.bullets.map(([icoKey, t, sub]) => `
+            <div class="tour-bullet">
+              <div class="tb-ico">${SVG_BULLETS[icoKey] || ''}</div>
+              <div><strong>${t}</strong>${sub}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="tour-interactive-hint">${c.hint}</div>
+      `;
+    }
+
+    function renderPhone() {
+      const vp = document.getElementById('phone-viewport');
+      const openItems = state.items.filter((i) => !i.bought);
+      const boughtItems = state.items.filter((i) => i.bought);
+
+      if (state.screen === 'list') {
+        vp.innerHTML = `
+          <div class="phone-statusbar"><span>7:58</span><span>VoWiFi · 80%</span></div>
+          <div class="app-topbar">
+            <span class="app-brand">GrabWise</span>
+            <span class="app-space-pill">Coconut</span>
+            <span class="app-pro-pill">PRO</span>
+            <span class="app-gear">⚙</span>
+          </div>
+          <div class="app-chip-row">
+            <button class="app-chip ${state.listSegment === 'all' ? 'active' : ''}" onclick="setListSeg('all')">All <span class="app-chip-count">${openItems.length}</span></button>
+            <button class="app-chip ${state.listSegment === 'to_grab' ? 'active' : ''}" onclick="setListSeg('to_grab')">To Grab <span class="app-chip-count">${openItems.length}</span></button>
+            <button class="app-chip" onclick="switchScreen('trips')">Trips <span class="app-chip-count">4</span></button>
+            <button class="app-chip">Wishlist</button>
+          </div>
+          <div class="app-scroll">
+            <div class="app-sec-hdr">
+              <span>All Items (${openItems.length})</span>
+              <span class="app-mini-btn">Group</span>
+            </div>
+            ${openItems.map((it) => `
+              <div class="gw-item-card">
+                <div class="gw-thumb"><img src="${it.img}" alt="${it.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${it.name}</div>
+                  <div class="gw-meta-pills">
+                    <span class="gw-tag ${it.tagColor}">${it.shop}</span>
+                    ${it.exact ? '<span class="gw-tag gw-tag-exact">★ Exact</span>' : ''}
+                  </div>
+                </div>
+                <div class="gw-stepper">
+                  <button class="gw-step-btn" onclick="stepItem(${it.id}, -1)">−</button>
+                  <span>${it.qty} ${it.unit}</span>
+                  <button class="gw-step-btn" onclick="stepItem(${it.id}, 1)">+</button>
+                </div>
+              </div>
+            `).join('')}
+
+            <div style="text-align:center;margin:12px 0;">
+              <button class="app-mini-btn" style="padding:7px 14px;border-radius:99px;" onclick="switchScreen('catalog')">Browse Catalog (213+)</button>
+            </div>
+
+            <div class="app-sec-hdr" style="margin-top:12px;opacity:0.75;">
+              <span>✓ Purchased (${boughtItems.length})</span>
+              <span style="font-size:11px;">History</span>
+            </div>
+            ${boughtItems.map((it) => `
+              <div class="gw-item-card bought">
+                <div class="gw-thumb"><img src="${it.img}" alt="${it.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${it.name}</div>
+                  <div style="font-size:10px;color:#5D7063;">Bought by Coconut · 7:57 AM</div>
+                </div>
+                <button class="gw-undo-btn" onclick="toggleBought(${it.id})">✓</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="app-bottom-dock">
+            <button class="dock-circle-btn" title="Voice Add" onclick="switchScreen('voice')">🎙</button>
+            <div class="dock-seg">
+              <button class="dock-seg-btn active" onclick="switchScreen('list')">≡ List</button>
+              <button class="dock-seg-btn" onclick="switchScreen('shop')">Shop (${openItems.length})</button>
+            </div>
+            <button class="dock-circle-btn add" onclick="switchScreen('catalog')">+</button>
+          </div>
+        `;
+      } else if (state.screen === 'catalog') {
+        const filtered = state.catalogItems.filter((c) => c.name.toLowerCase().includes(state.catalogSearch.toLowerCase()));
+        vp.innerHTML = `
+          <div class="phone-statusbar"><span>7:59</span><span>VoWiFi · 80%</span></div>
+          <div class="app-topbar">
+            <button onclick="switchScreen('list')" style="font-size:16px;font-weight:800;">←</button>
+            <span class="app-brand">Grocery Catalog</span>
+            <span style="margin-left:auto;font-size:11px;font-weight:800;color:#1E7B4F;">+ Custom</span>
+          </div>
+          <div class="cat-search">
+            <svg class="ic" style="width:14px;height:14px;color:var(--ink-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="cat-search-inp" placeholder="Search tomato, milk, atta..." value="${state.catalogSearch}" />
+          </div>
+          <div class="app-scroll">
+            <div class="cat-grid">
+              ${filtered.map((c) => `
+                <div class="cat-card ${c.added ? 'selected' : ''}">
+                  <div class="cat-card-top"><span>${c.added ? '★' : '☆'}</span><span style="color:${c.added ? '#1E7B4F' : 'var(--ink-muted)'};">${c.added ? '●' : '○'}</span></div>
+                  <div class="cat-card-img"><img src="${c.img}" alt="${c.name}" /></div>
+                  <div class="cat-card-name">${c.name}</div>
+                  <div class="cat-card-foot">
+                    <span style="font-size:11px;color:#5D7063;font-weight:700;">${c.unit}</span>
+                    <button class="cat-plus" onclick="toggleCatalogItem('${c.name}')">${c.added ? '✓' : '+'}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="app-bottom-dock">
+            <span style="font-size:11.5px;font-weight:800;padding-left:10px;">${state.catalogItems.filter(c=>c.added).length} items in To Grab</span>
+            <button class="gw-grab-btn" onclick="switchScreen('list')">Done</button>
+          </div>
+        `;
+        const inp = document.getElementById('cat-search-inp');
+        if (inp) {
+          inp.addEventListener('input', (e) => {
+            state.catalogSearch = e.target.value;
+            renderPhone();
+            const again = document.getElementById('cat-search-inp');
+            if (again) { again.focus(); again.selectionStart = again.selectionEnd = state.catalogSearch.length; }
+          });
+        }
+      } else if (state.screen === 'shop') {
+        const shopFiltered = state.activeShopFilter === 'All'
+          ? state.items
+          : state.items.filter((i) => i.shop === state.activeShopFilter);
+        const shopOpen = shopFiltered.filter((i) => !i.bought);
+        const shopDone = shopFiltered.filter((i) => i.bought);
+
+        if (state.focusMode && shopOpen.length > 0) {
+          const item = shopOpen[state.focusIndex % shopOpen.length];
+          vp.innerHTML = `
+            <div class="phone-statusbar"><span>8:02</span><span>Focus Mode</span></div>
+            <div class="app-topbar">
+              <button onclick="toggleFocusMode(false)" style="font-size:16px;font-weight:800;">←</button>
+              <span class="app-brand">${item.shop} · Focus</span>
+              <span class="app-space-pill" style="margin-left:auto;">${(state.focusIndex % shopOpen.length) + 1} of ${shopOpen.length}</span>
+            </div>
+            <div class="app-scroll">
+              <div class="focus-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="gw-tag ${item.tagColor}">${item.shop}</span>
+                  ${item.exact ? '<span class="gw-tag gw-tag-exact">★ Exact Brand</span>' : '<span class="gw-tag gw-tag-green">Fresh</span>'}
+                </div>
+                <div class="focus-photo"><img src="${item.img}" alt="${item.name}" /></div>
+                <div style="font-size:20px;font-weight:900;">${item.name}</div>
+                <div style="font-size:14px;color:#5D7063;font-weight:700;margin-top:2px;">${item.qty} ${item.unit}</div>
+                <div class="focus-note-amber">Note: ${item.note || 'Pick fresh, good quality batch'}</div>
+                <button class="focus-grab-big" onclick="toggleBought(${item.id})">GRAB ✓</button>
+                <div style="margin-top:10px;display:flex;justify-content:space-between;">
+                  <button class="app-mini-btn" onclick="nextFocus(-1)">← Prev</button>
+                  <button class="app-mini-btn" onclick="nextFocus(1)">Skip →</button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const shopBgTint = state.activeShopFilter === 'DMart'
+          ? 'rgba(30, 86, 160, 0.06)'
+          : (state.activeShopFilter === 'Sandhai' ? 'rgba(22, 163, 74, 0.06)' : 'transparent');
+
+        vp.innerHTML = `
+          <div class="phone-statusbar"><span>8:01</span><span>Shop Mode</span></div>
+          <div class="app-topbar">
+            <span class="app-brand">Shop Mode</span>
+            <span class="app-space-pill">Coconut</span>
+            <button class="app-pro-pill" style="background:#12301F;" onclick="toggleFocusMode(true)">Focus Mode</button>
+          </div>
+          <div class="app-chip-row">
+            <button class="app-chip ${state.activeShopFilter==='All'?'active':''}" onclick="setShopFilter('All')">All Stores <span class="app-chip-count">${openItems.length}</span></button>
+            <button class="app-chip ${state.activeShopFilter==='DMart'?'active':''}" onclick="setShopFilter('DMart')">DMart</button>
+            <button class="app-chip ${state.activeShopFilter==='Sandhai'?'active':''}" onclick="setShopFilter('Sandhai')">Sandhai</button>
+          </div>
+          <div class="app-scroll" style="background:${shopBgTint};">
+            <div class="app-sec-hdr"><span>To Grab (${shopOpen.length})</span><span style="font-size:10.5px;color:#5D7063;">Tap Grab ✓</span></div>
+            ${shopOpen.length === 0 ? `<div style="text-align:center;padding:24px;background:var(--surface);border-radius:16px;border:1px solid var(--divider);"><strong>All grabbed in ${state.activeShopFilter}!</strong></div>` : ''}
+            ${shopOpen.map((it) => `
+              <div class="gw-item-card">
+                <div class="gw-thumb"><img src="${it.img}" alt="${it.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${it.name}</div>
+                  <div class="gw-meta-pills"><span class="gw-tag ${it.tagColor}">${it.qty} ${it.unit} · ${it.shop}</span></div>
+                </div>
+                <button class="gw-grab-btn" onclick="toggleBought(${it.id})">Grab ✓</button>
+              </div>
+            `).join('')}
+
+            ${shopDone.length ? `<div class="app-sec-hdr" style="margin-top:12px;"><span>✓ In Basket (${shopDone.length})</span></div>` : ''}
+            ${shopDone.map((it) => `
+              <div class="gw-item-card bought">
+                <div class="gw-thumb"><img src="${it.img}" alt="${it.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${it.name}</div>
+                  <div style="font-size:10px;color:#5D7063;">In Basket · ${it.qty} ${it.unit}</div>
+                </div>
+                <button class="gw-undo-btn" onclick="toggleBought(${it.id})">↩ Undo</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="app-bottom-dock">
+            <button class="dock-circle-btn" onclick="switchScreen('list')">←</button>
+            <span style="font-size:11.5px;font-weight:800;">${boughtItems.length} / ${state.items.length} in cart</span>
+            <button class="dock-circle-btn add" onclick="switchScreen('catalog')">+</button>
+          </div>
+        `;
+      } else if (state.screen === 'voice') {
+        vp.innerHTML = `
+          <div class="phone-statusbar"><span>8:05</span><span>Voice Basket</span></div>
+          <div class="app-topbar">
+            <button onclick="switchScreen('list')" style="font-size:16px;font-weight:800;">✕</button>
+            <span class="app-brand">Voice Grocery Basket</span>
+          </div>
+          <div class="app-scroll">
+            <div style="text-align:center;margin-bottom:10px;">
+              <div class="voice-hero-mic">${SVG_BULLETS.mic}</div>
+              <div class="voice-wave-bars">
+                <div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#1E7B4F;">Tap a sample phrase to simulate dictation:</div>
+            </div>
+            <button class="voice-phrase-chip" onclick="parseVoiceDemo('english')">“Fresh Milk 2 pkt DMart and 500 g Cashews”</button>
+            <button class="voice-phrase-chip" onclick="parseVoiceDemo('tamil')">“அரை கிலோ வெண்டைக்காய், 1 கிலோ மாம்பழம்”</button>
+            <button class="voice-phrase-chip" onclick="parseVoiceDemo('hindi')">“आधा किलो प्याज और 1 किलो टमाटर”</button>
+
+            <div class="app-sec-hdr" style="margin-top:10px;">
+              <span>Staged in Basket (${state.voiceItems.length})</span>
+            </div>
+            ${state.voiceItems.map((vi) => `
+              <div class="gw-item-card">
+                <div class="gw-thumb"><img src="${vi.img}" alt="${vi.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${vi.name}</div>
+                  <div class="gw-meta-pills"><span class="gw-tag gw-tag-green">${vi.qty} · ${vi.shop}</span></div>
+                </div>
+                <span style="color:#1E7B4F;font-weight:900;">✓</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="app-bottom-dock">
+            <button class="wc-start-btn" style="padding:9px;font-size:12.5px;border-radius:99px;" onclick="switchScreen('list')">Add ${state.voiceItems.length} Items to List →</button>
+          </div>
+        `;
+      } else if (state.screen === 'trips') {
+        const packItems = [
+          { name: 'Roasted Cashews', qty: '500 g', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/nuts_dryfruits/nut_cashew.png' },
+          { name: 'Fresh Apples', qty: '1 kg', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/fruits/apple_green.png' }
+        ];
+        const backItems = [
+          { name: 'Cold-Pressed Coconut Oil', qty: '2 L', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/spices_oils/coconut_oil.png' },
+          { name: 'Filter Coffee Powder', qty: '500 g', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/snacks_beverages/coffee_powder.png' }
+        ];
+        const show = state.tripTab === 'take' ? packItems : backItems;
+        vp.innerHTML = `
+          <div class="phone-statusbar"><span>8:09</span><span>Trips</span></div>
+          <div class="app-topbar">
+            <button onclick="switchScreen('list')" style="font-size:16px;font-weight:800;">←</button>
+            <span class="app-brand">Trip &amp; Occasion</span>
+          </div>
+          <div class="app-scroll">
+            <div style="background:#FEF6DD;border:1.5px solid #F2B705;border-radius:16px;padding:12px;margin-bottom:10px;">
+              <div style="font-size:12.5px;font-weight:800;color:#12301F;">Native Place · Approaching in 2 days</div>
+              <div style="font-size:11px;color:#78350F;">Review Pack &amp; Take and Bring Back items</div>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <button class="app-chip ${state.tripTab==='take'?'active':''}" style="flex:1;justify-content:center;" onclick="setTripTab('take')">Pack &amp; Take (2)</button>
+              <button class="app-chip ${state.tripTab==='back'?'active':''}" style="flex:1;justify-content:center;" onclick="setTripTab('back')">Bring Back (2)</button>
+            </div>
+            ${show.map((it) => `
+              <div class="gw-item-card">
+                <div class="gw-thumb"><img src="${it.img}" alt="${it.name}" /></div>
+                <div class="gw-item-body">
+                  <div class="gw-item-name">${it.name}</div>
+                  <div class="gw-meta-pills"><span class="gw-tag gw-tag-exact">${state.tripTab==='take'?'Pack Before Leaving':'Bring Home'} · ${it.qty}</span></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="app-bottom-dock">
+            <button class="dock-seg-btn active" onclick="switchScreen('list')">Back to List</button>
+          </div>
+        `;
+      }
+    }
+
+    window.switchScreen = (scr) => {
+      state.screen = scr;
+      state.focusMode = false;
+      document.querySelectorAll('.tour-tab').forEach((t) => t.classList.toggle('active', t.dataset.screen === scr));
+      renderTourCopy();
+      renderPhone();
+    };
+    window.setListSeg = (seg) => { state.listSegment = seg; renderPhone(); };
+    window.setShopFilter = (f) => { state.activeShopFilter = f; renderPhone(); };
+    window.toggleFocusMode = (v) => { state.focusMode = v; renderPhone(); };
+    window.nextFocus = (d) => { state.focusIndex = Math.max(0, state.focusIndex + d); renderPhone(); };
+    window.setTripTab = (t) => { state.tripTab = t; renderPhone(); };
+    window.stepItem = (id, dir) => {
+      const it = state.items.find((x) => x.id === id);
+      if (!it) return;
+      const step = it.unit === 'g' ? 250 : (it.unit === 'pkt' ? 1 : 0.5);
+      it.qty = Math.max(step, Number((it.qty + dir * step).toFixed(2)));
+      renderPhone();
+    };
+    window.toggleBought = (id) => {
+      const it = state.items.find((x) => x.id === id);
+      if (it) { it.bought = !it.bought; renderPhone(); }
+    };
+    window.toggleCatalogItem = (name) => {
+      const c = state.catalogItems.find((x) => x.name === name);
+      if (c) { c.added = !c.added; renderPhone(); }
+    };
+    window.parseVoiceDemo = (kind) => {
+      if (kind === 'english') {
+        state.voiceItems = [
+          { name: 'Fresh Milk', qty: '2 pkt', shop: 'DMart', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/dairy_breakfast/milk_carton.png' },
+          { name: 'Roasted Cashews', qty: '500 g', shop: 'DMart', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/nuts_dryfruits/nut_cashew.png' }
+        ];
+      } else if (kind === 'tamil') {
+        state.voiceItems = [
+          { name: 'வெண்டைக்காய் (Ladies Finger)', qty: '500 g', shop: 'Sandhai', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/ladifinger.png' },
+          { name: 'மாம்பழம் (Mango)', qty: '1 kg', shop: 'Anywhere', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/fruits/mango.png' }
+        ];
+      } else {
+        state.voiceItems = [
+          { name: 'प्याज (Red Onion)', qty: '500 g', shop: 'DMart', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/big_onion_red.png' },
+          { name: 'टमाटर (Tomato)', qty: '1 kg', shop: 'Sandhai', img: (location.protocol === 'file:' ? '' : '/grabwise/') + 'assets/vegetables/tomato.png' }
+        ];
+      }
+      renderPhone();
+    };
+
+    document.querySelectorAll('.tour-tab').forEach((tab) => {
+      tab.addEventListener('click', () => window.switchScreen(tab.dataset.screen));
+    });
+
+    renderTourCopy();
+    renderPhone();
+
+    /* 6. FESTIVE GUEST SCALER */
+    const FESTIVE_BASE = [
+      { name: 'Raw Rice · பச்சரிசி', base: 1, unit: 'kg', scalable: true },
+      { name: 'Moong Dal · பாசி பருப்பு', base: 500, unit: 'g', scalable: true },
+      { name: 'Palm Jaggery · வெல்லம்', base: 1, unit: 'kg', scalable: true },
+      { name: 'Cow Ghee · நெய்', base: 250, unit: 'g', scalable: true },
+      { name: 'Turmeric Plant · மஞ்சள் கொத்து', base: 1, unit: 'bunch', scalable: false },
+      { name: 'Sugarcane · கரும்பு', base: 2, unit: 'pcs', scalable: true }
+    ];
+
+    function renderScaledFestive(guests) {
+      const factor = guests / 4;
+      document.getElementById('scaled-list').innerHTML = FESTIVE_BASE.map((item) => {
+        const raw = item.scalable ? item.base * factor : item.base;
+        let qty = raw, unit = item.unit;
+        if (unit === 'g' && qty >= 1000) { qty = +(qty / 1000).toFixed(2); unit = 'kg'; }
+        else { qty = +qty.toFixed(1); }
+        return `<div class="scaled-row"><span>${item.name}</span><span class="scaled-qty">${qty} ${unit}</span></div>`;
+      }).join('');
+    }
+    document.querySelectorAll('.guest-pill').forEach((p) => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.guest-pill').forEach((x) => x.classList.remove('active'));
+        p.classList.add('active');
+        renderScaledFestive(Number(p.dataset.guests));
+      });
+    });
+    renderScaledFestive(4);
+
+    /* 7. THEME TOGGLE & MOBILE NAV */
+    const themeBtn = document.getElementById('theme-toggle');
+    const SUN_SVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    themeBtn.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('night-mode');
+      document.getElementById('theme-icon').innerHTML = isNight ? SUN_SVG : MOON_SVG;
+    });
+
+    const hb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    if (hb && mm) {
+      hb.addEventListener('click', () => {
+        hb.classList.toggle('open');
+        mm.classList.toggle('open');
+        document.body.style.overflow = mm.classList.contains('open') ? 'hidden' : '';
+      });
+    }
+    function closeMM() {
+      if (hb && mm) {
+        hb.classList.remove('open');
+        mm.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    /* 8. SCROLL REVEAL */
+    function revealInViewport() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      document.querySelectorAll('.reveal:not(.vis)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh * 1.05) {
+          el.classList.add('vis');
+        }
+      });
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    revealInViewport();
+    window.addEventListener('hashchange', () => setTimeout(revealInViewport, 50));
+    window.addEventListener('scroll', revealInViewport, { passive: true });
+  </script>
 </body>
 </html>

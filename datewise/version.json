@@ -17,5 +17,11 @@
     "campaign_id": "v2.7.36_feedback",
     "sample_rate_percent": 100,
     "min_build": 112
+  },
+  "pro_offer": {
+    "active": true,
+    "discount_percent": 90,
+    "badge": "Launch Special",
+    "ends_at": "2027-01-01T00:00:00Z"
   }
 }

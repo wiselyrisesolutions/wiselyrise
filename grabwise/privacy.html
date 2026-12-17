@@ -1,568 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — GrabWise</title>
-  <meta name="description" content="GrabWise Privacy Policy. Privacy-first household grocery companion by WiselyRise Solutions. Offline by default, zero ads, zero data brokers. Contact: contact@wiselyrise.in">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://grabwise.web.app/privacy.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="GrabWise Privacy Policy. Offline-first household grocery companion by WiselyRise Solutions. Zero ads, zero data brokering, optional 8-character household sync, and Google Play Household Pass." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://wiselyrise.in/grabwise/privacy.html" />
+  <script>
+    if (location.protocol === 'file:') {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var nodes = muts[i].addedNodes;
+          for (var j = 0; j < nodes.length; j++) {
+            var el = nodes[j];
+            if (el.nodeType !== 1) continue;
+            ['src', 'href'].forEach(function (attr) {
+              var v = el.getAttribute(attr);
+              if (v && v.indexOf('/grabwise/') === 0) el.setAttribute(attr, v === '/grabwise/' ? 'index.html' : v.slice(10));
+            });
+          }
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/grabwise/assets/icons/app_icon.png" />
+  <meta name="theme-color" content="#076645" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green:       #2C7A4D;
-      --deep:        #14532D;
-      --leaf-light:  #EBF5EE;
-      --cream:       #F6FBF7;
-      --white:       #FFFFFF;
-      --text:        #1A2B1E;
-      --text-muted:  #4A6351;
-      --muted:       #5C7A63;
-      --border:      #D1E8D7;
-      --turmeric:    #E8920A;
-      --chilli:      #D6402E;
+      --bg:            #F3F8F4;
+      --surface:       #FFFFFF;
+      --surface-muted: #E8F2EB;
+      --ink:           #12301F;
+      --ink-secondary: #5D7063;
+      --ink-muted:     #8F9E94;
+      --divider:       #E0EAE2;
+      --leaf:          #1E7B4F;
+      --leaf-hover:    #16633F;
+      --bag-grad:      linear-gradient(135deg, #0FBF8B 0%, #076645 52%, #064C33 100%);
+      --turmeric:      #F2B705;
+      --turmeric-bg:   #FEF6DD;
+      --turmeric-ink:  #78350F;
+      --chilli:        #D6402E;
+      --chilli-bg:     #FCEBE9;
+      --shadow-card:   0 10px 28px rgba(18, 48, 31, 0.06), 0 2px 6px rgba(18, 48, 31, 0.04);
     }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--cream);
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      line-height: 1.75;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Anek Tamil', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
+    h1, h2, h3, .disp { font-family: 'Outfit', 'Anek Tamil', sans-serif; }
+    a { color: var(--leaf); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     /* NAV */
     nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(246,251,247,0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 32px;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(243, 248, 244, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--divider);
     }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-icon {
-      width: 32px;
-      height: 38px;
-      background: linear-gradient(135deg, #16A34A, #14532D);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      box-sizing: border-box;
-      flex-shrink: 0;
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .nav-logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none !important; }
+    .nav-app-icon {
+      width: 38px; height: 38px; aspect-ratio: 1 / 1; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0; display: block;
+      box-shadow: 0 4px 12px rgba(7, 102, 69, 0.25);
     }
-    .nav-name { font-size: 19px; font-weight: 700; color: var(--deep); letter-spacing: -0.3px; }
+    .nav-wordmark {
+      font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800;
+      color: var(--ink); letter-spacing: -0.4px;
+    }
+    .nav-wordmark span { color: var(--leaf); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-pill-link {
+      font-size: 13.5px; font-weight: 700; color: var(--ink-secondary);
+      padding: 7px 14px; border-radius: 999px; transition: background 0.2s, color 0.2s;
+      text-decoration: none !important;
+    }
+    .nav-pill-link:hover { background: var(--surface-muted); color: var(--leaf); }
     .nav-back {
-      font-size: 13px; font-weight: 600;
-      color: var(--green);
-      text-decoration: none;
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 18px; border-radius: 100px;
-      border: 1.5px solid var(--green);
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 700; color: #fff;
+      background: var(--leaf); padding: 8px 18px; border-radius: 999px;
+      text-decoration: none !important; transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(30, 123, 79, 0.25);
     }
-    .nav-back:hover { background: var(--leaf-light); }
+    .nav-back:hover { background: var(--leaf-hover); transform: translateY(-1px); }
 
     /* HERO STRIP */
     .hero-strip {
-      background: linear-gradient(135deg, #103E22 0%, #1E7B4F 100%);
-      padding: 64px 32px 52px;
+      background: var(--bag-grad);
+      color: #fff;
+      padding: 64px 24px 54px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .hero-strip .tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.18);
-      color: rgba(255,255,255,0.95);
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 1.5px; text-transform: uppercase;
-      padding: 6px 16px; border-radius: 100px;
-      margin-bottom: 16px;
+    .hero-strip::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .hero-strip-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px;
     }
     .hero-strip h1 {
-      font-size: clamp(30px, 5vw, 44px);
-      font-weight: 800; color: #fff;
-      line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.5px;
+      font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 900;
+      letter-spacing: -0.8px; line-height: 1.1; margin-bottom: 12px;
     }
-    .hero-strip p {
-      font-size: 15.5px; color: rgba(255,255,255,0.85);
-      max-width: 540px; margin: 0 auto; line-height: 1.6;
-    }
-    .effective { margin-top: 22px; font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
-
-    /* LAYOUT */
-    .content-wrap {
-      max-width: 820px; margin: 0 auto;
-      padding: 48px 32px 80px;
+    .hero-strip p { font-size: 16px; color: rgba(255,255,255,0.88); max-width: 580px; margin: 0 auto; }
+    .effective {
+      margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 600;
     }
 
-    /* QUICK SUMMARY BOX */
+    /* MAIN CONTENT */
+    .content-wrap { max-width: 860px; margin: 0 auto; padding: 44px 24px 84px; }
+
     .summary-box {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 16px;
-      padding: 28px 32px;
-      margin-bottom: 40px;
-      box-shadow: 0 4px 20px rgba(27,77,49,0.03);
+      background: var(--surface);
+      border: 1.5px solid var(--divider);
+      border-left: 5px solid var(--leaf);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-card);
     }
-    .summary-box h2 { font-size: 18px; font-weight: 800; color: var(--deep); margin-bottom: 18px; letter-spacing: -0.2px; }
-    .summary-items { display: flex; flex-direction: column; gap: 12px; }
-    .summary-item {
-      display: flex; align-items: flex-start; gap: 14px;
-      font-size: 14px; color: var(--text);
-    }
+    .summary-box h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 18px; }
+    .summary-items { display: grid; gap: 14px; }
+    .summary-item { display: flex; align-items: flex-start; gap: 14px; font-size: 14.5px; }
     .summary-item .icon {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: var(--leaf-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 11px;
+      background: var(--surface-muted); display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
     }
-    .summary-item p { line-height: 1.55; padding-top: 3px; color: var(--text-muted); }
-    .summary-item strong { color: var(--text); }
+    .summary-item p { color: var(--ink-secondary); line-height: 1.55; }
+    .summary-item strong { color: var(--ink); }
 
-    /* TOC */
     .toc {
-      background: var(--white); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 40px;
-      box-shadow: 0 4px 20px rgba(27,77,49,0.03);
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: 20px; padding: 24px 28px; margin-bottom: 40px;
+      box-shadow: 0 4px 16px rgba(18, 48, 31, 0.04);
     }
-    .toc h2 { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 12px; }
-    .toc ol { padding-left: 20px; }
-    .toc li { margin-bottom: 6px; font-size: 14px; }
-    .toc a { color: var(--green); text-decoration: none; font-weight: 600; }
-    .toc a:hover { text-decoration: underline; }
+    .toc h2 {
+      font-size: 12px; font-weight: 800; color: var(--ink-muted);
+      letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .toc ol { padding-left: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+    .toc li { font-size: 14px; }
+    .toc a { font-weight: 700; color: var(--leaf); }
+    @media (max-width: 640px) { .toc ol { grid-template-columns: 1fr; } }
 
-    /* SECTION */
     .section {
-      margin-bottom: 44px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 14px rgba(18, 48, 31, 0.03);
     }
     .section h2 {
-      font-size: 21px; font-weight: 800; color: var(--deep);
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--leaf-light);
+      font-size: 21px; font-weight: 800; color: var(--ink);
+      padding-bottom: 10px; border-bottom: 2px solid var(--surface-muted);
       margin-bottom: 16px; letter-spacing: -0.3px;
     }
-    .section h3 {
-      font-size: 16px; font-weight: 700; color: var(--text);
-      margin: 22px 0 10px;
-    }
-    .section p {
-      font-size: 14.5px; color: var(--text-muted);
-      margin-bottom: 14px;
-      line-height: 1.75;
-    }
-    .section ul {
-      padding-left: 22px; margin-bottom: 14px;
-    }
-    .section ul li {
-      font-size: 14.5px; color: var(--text-muted);
-      margin-bottom: 8px; line-height: 1.65;
+    .section h3 { font-size: 16px; font-weight: 800; color: var(--ink); margin: 20px 0 8px; }
+    .section p { font-size: 14.5px; color: var(--ink-secondary); margin-bottom: 12px; }
+    .section ul { padding-left: 20px; margin-bottom: 12px; display: grid; gap: 7px; }
+    .section ul li { font-size: 14.5px; color: var(--ink-secondary); }
+    .section strong { color: var(--ink); }
+    code {
+      background: var(--surface-muted); color: var(--ink); padding: 2px 7px;
+      border-radius: 6px; font-size: 13px; font-weight: 700;
     }
 
-    /* HIGHLIGHT BOX */
     .highlight-box {
-      background: var(--leaf-light); border: 1.5px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 12px; padding: 18px 22px; margin: 18px 0;
-      font-size: 14px; color: var(--deep); line-height: 1.65;
+      background: var(--surface-muted); border: 1px solid var(--divider);
+      border-left: 4px solid var(--leaf); border-radius: 14px;
+      padding: 16px 20px; margin: 16px 0; font-size: 14px; color: var(--ink);
     }
-
-    /* GOOGLE POLICY BOX */
     .google-box {
-      background: #F8FAFC; border: 1.5px solid #CBD5E1;
-      border-left: 4px solid #3B82F6;
-      border-radius: 12px; padding: 18px 22px; margin: 18px 0;
-      font-size: 14px; color: #1E293B; line-height: 1.65;
+      background: #F4F8FF; border: 1px solid #BFDBFE;
+      border-left: 4px solid #1E56A0; border-radius: 14px;
+      padding: 16px 20px; margin: 16px 0; font-size: 14px; color: #1E293B;
     }
-    .google-box strong { color: #0F172A; }
+    .turmeric-box {
+      background: var(--turmeric-bg); border: 1px solid #FDE68A;
+      border-left: 4px solid var(--turmeric); border-radius: 14px;
+      padding: 16px 20px; margin: 16px 0; font-size: 14px; color: var(--turmeric-ink);
+    }
 
-    /* PERMISSION TABLE */
-    .perm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 16px 0; }
+    .perm-table-wrap {
+      border: 1px solid var(--divider); border-radius: 14px; overflow: hidden; margin: 14px 0;
+    }
+    .perm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     .perm-table th {
-      background: var(--leaf-light); color: var(--deep);
-      font-weight: 700; font-size: 11.5px; letter-spacing: 0.8px; text-transform: uppercase;
-      padding: 12px 16px; text-align: left;
+      background: var(--surface-muted); color: var(--ink);
+      font-weight: 800; font-size: 11.5px; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 12px 14px; text-align: left;
     }
     .perm-table td {
-      padding: 12px 16px; border-bottom: 1px solid var(--border);
-      color: var(--text-muted); vertical-align: top; line-height: 1.55;
+      padding: 12px 14px; border-top: 1px solid var(--divider);
+      color: var(--ink-secondary); vertical-align: top;
     }
-    .perm-table tr:last-child td { border-bottom: none; }
-    .perm-table td:first-child { font-family: 'Courier New', monospace; font-size: 12.5px; font-weight: 600; color: var(--green); background: #F2F8F4; }
-    .perm-table-wrap { border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--white); }
+    .perm-table td:first-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; font-weight: 700; color: var(--leaf); background: #FAFDFB;
+    }
 
-    /* COMPLIANCE CHIPS */
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 18px; }
     .chip {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--white); border: 1.5px solid var(--border);
-      border-radius: 100px; padding: 7px 16px;
-      font-size: 13px; font-weight: 600; color: var(--deep);
-      box-shadow: 0 2px 8px rgba(27,77,49,0.04);
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--bg); border: 1px solid var(--divider);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: var(--ink);
     }
-    .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
 
-    /* CONTACT BOX */
     .contact-box {
-      background: var(--deep); border-radius: 20px;
-      padding: 36px 32px; text-align: center; color: white;
-      margin-top: 56px;
-      box-shadow: 0 10px 30px rgba(20,83,45,0.15);
+      background: var(--ink); border-radius: 24px; padding: 36px 28px;
+      text-align: center; color: #fff; margin-top: 40px;
+      box-shadow: 0 18px 44px rgba(18, 48, 31, 0.22);
     }
     .contact-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
-    .contact-box p { font-size: 14.5px; color: rgba(255,255,255,0.75); margin-bottom: 20px; max-width: 480px; margin-left: auto; margin-right: auto; }
-    .contact-box a {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 1.5px solid rgba(255,255,255,0.3);
-      color: white; border-radius: 100px;
-      padding: 11px 28px; font-size: 14px; font-weight: 700;
-      text-decoration: none; transition: all 0.2s ease;
+    .contact-box p { font-size: 14.5px; color: rgba(255,255,255,0.78); margin: 0 auto 20px; max-width: 480px; }
+    .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff !important; border-radius: 999px; padding: 10px 24px;
+      font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+      text-decoration: none !important; transition: background 0.2s, transform 0.2s;
     }
-    .contact-box a:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+    .contact-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
 
-    /* FOOTER */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 32px;
-      text-align: center;
-      font-size: 13px; color: var(--muted);
-      background: var(--white);
+      border-top: 1px solid var(--divider); padding: 30px 24px;
+      text-align: center; font-size: 13.5px; color: var(--ink-secondary);
+      background: var(--surface);
     }
-    footer a { color: var(--green); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    footer a { color: var(--leaf); font-weight: 700; }
 
     @media (max-width: 600px) {
-      nav { padding: 0 18px; }
-      .hero-strip { padding: 48px 20px 40px; }
-      .content-wrap { padding: 32px 18px 60px; }
-      .summary-box { padding: 22px 18px; }
-      .perm-table td:first-child { font-size: 10.5px; }
-      .contact-box { padding: 28px 20px; }
+      .nav-pill-link { display: none; }
+      .section, .summary-box { padding: 22px 18px; }
+      .perm-table td:first-child { font-size: 11px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
-    <a class="nav-logo" href="index.html">
-      <div class="nav-logo-icon"><img src="assets/icons/app_icon_transparent.png" alt="GrabWise" /></div>
-      <span class="nav-name">GrabWise</span>
-    </a>
-    <a class="nav-back" href="index.html">← Back to Home</a>
+    <div class="nav-inner">
+      <a class="nav-logo" href="/grabwise/">
+        <img class="nav-app-icon" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" width="38" height="38" />
+        <span class="nav-wordmark">Grab<span>Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-pill-link" href="/grabwise/terms.html">Terms of Service</a>
+        <a class="nav-back" href="/grabwise/">← Back to GrabWise</a>
+      </div>
+    </div>
   </nav>
 
-  <!-- HERO STRIP -->
-  <div class="hero-strip">
-    <div class="tag">Privacy & Data Governance</div>
-    <h1>Privacy Policy</h1>
-    <p>GrabWise is built privacy-first: offline by default, zero advertising trackers, and transparent data handling.</p>
-    <div class="effective">Effective Date: October 18, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
-  </div>
+  <header class="hero-strip">
+    <div class="hero-strip-inner">
+      <div class="hero-tag">🔒 Privacy &amp; Data Governance</div>
+      <h1>Privacy Policy</h1>
+      <p>GrabWise is built privacy-first: offline by default, zero advertising SDKs, anonymous 8-character family invites, and transparent cloud controls.</p>
+      <div class="effective">Effective Date: November 25, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
+    </div>
+  </header>
 
-  <!-- CONTENT -->
-  <div class="content-wrap">
+  <main class="content-wrap">
 
-    <!-- Quick Summary -->
     <div class="summary-box">
       <h2>📋 Quick Privacy Highlights</h2>
       <div class="summary-items">
         <div class="summary-item">
-          <div class="icon">📱</div>
-          <p><strong>Offline-First by Default:</strong> Your grocery lists and pantry preferences are stored locally on your device. You can use the app without any account or internet connection.</p>
+          <div class="icon">📴</div>
+          <p><strong>Offline-First by Default:</strong> Your grocery lists, custom staples, and store preferences are stored locally on your device. No account or internet is required for daily planning or shopping.</p>
         </div>
         <div class="summary-item">
           <div class="icon">🚫</div>
-          <p><strong>Zero Ads & Zero Data Brokering:</strong> We do not include third-party advertising SDKs, we never build behavioral ad profiles, and we never sell your personal data.</p>
+          <p><strong>Zero Ads &amp; Zero Data Brokering:</strong> GrabWise contains no third-party advertising SDKs, never builds behavioral ad profiles, and never sells your personal or shopping data.</p>
         </div>
         <div class="summary-item">
-          <div class="icon">🏠</div>
-          <p><strong>Frictionless Household Sync:</strong> Family sharing uses 6-character invite codes and anonymous cloud tokens. No phone numbers or passwords required.</p>
-        </div>
-        <div class="summary-item">
-          <div class="icon">🔒</div>
-          <p><strong>Optional Google Cloud Backup:</strong> If you connect Google Sign-In, we use minimal identity scopes strictly to link your lists and backup files across devices.</p>
+          <div class="icon">🔐</div>
+          <p><strong>Frictionless 8-Char Family Sync:</strong> Optional household sharing uses an anonymous 8-character invite code (<code>XXXX-XXXX</code>) or web join link — no phone numbers or passwords required.</p>
         </div>
         <div class="summary-item">
           <div class="icon">🎙️</div>
-          <p><strong>On-Device Voice Transcription:</strong> Voice Basket speech recognition runs using your device's built-in OS speech service. We never record or store raw audio files.</p>
+          <p><strong>On-Device Voice Transcription:</strong> Voice Grocery Basket uses your OS speech recognizer in English, தமிழ், or हिन्दी. We never record, upload, or store raw audio files.</p>
+        </div>
+        <div class="summary-item">
+          <div class="icon">💳</div>
+          <p><strong>Google Play Billing Only:</strong> Optional GrabWise Pro &amp; Household Pass trials/subscriptions are processed exclusively by Google Play Billing. WiselyRise never sees card or UPI details.</p>
         </div>
         <div class="summary-item">
           <div class="icon">🗑️</div>
-          <p><strong>1-Tap Complete Erasure:</strong> Delete your household and cloud data directly inside the app with zero hurdles.</p>
+          <p><strong>1-Tap Complete Erasure:</strong> Permanently erase your household record, cloud items, photos, and auth token directly from inside Profile &amp; Settings at any time.</p>
         </div>
       </div>
     </div>
 
-    <!-- TOC -->
     <div class="toc">
       <h2>Table of Contents</h2>
       <ol>
         <li><a href="#who-we-are">Who We Are</a></li>
-        <li><a href="#data-collection">Data We Collect & How We Use It</a></li>
-        <li><a href="#google-data">Google User Data & API Limited Use Policy</a></li>
-        <li><a href="#voice-camera">Voice, Camera & Media Handling</a></li>
+        <li><a href="#data-collection">Data We Collect &amp; Use</a></li>
+        <li><a href="#google-data">Google API Limited Use Policy</a></li>
+        <li><a href="#voice-camera">Voice, Camera &amp; Media</a></li>
+        <li><a href="#billing">GrabWise Pro &amp; Billing Data</a></li>
         <li><a href="#permissions">Device Permissions Disclosed</a></li>
-        <li><a href="#infrastructure">Third-Party Service Providers & Technical Processors</a></li>
-        <li><a href="#data-retention">Data Retention, Account Erasure & Deletion Requests</a></li>
-        <li><a href="#security">Security & Anti-Brute-Force Safeguards</a></li>
-        <li><a href="#children">Children's Privacy Protection</a></li>
-        <li><a href="#regulatory">Regulatory Compliance & Your Legal Rights (DPDP, GDPR, CCPA)</a></li>
-        <li><a href="#updates">Modifications to This Privacy Policy</a></li>
-        <li><a href="#contact">Grievance Officer & Contact Details</a></li>
+        <li><a href="#infrastructure">Technical Processors</a></li>
+        <li><a href="#data-retention">Data Retention &amp; Deletion</a></li>
+        <li><a href="#security">Security &amp; Anti-Brute-Force</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#regulatory">DPDP, GDPR &amp; CCPA Rights</a></li>
+        <li><a href="#contact">Grievance Officer &amp; Contact</a></li>
       </ol>
     </div>
 
-    <!-- Section 1 -->
-    <div class="section" id="who-we-are">
+    <section class="section" id="who-we-are">
       <h2>1. Who We Are</h2>
-      <p><strong>WiselyRise Solutions</strong> ("WiselyRise", "we", "our", or "us") is an independent software development studio based in Tamil Nadu, India. We are the publisher and developer of <strong>GrabWise</strong>, accessible via the Google Play Store (Android package ID: <code>com.grabwise.app</code>) and as a web application at <a href="https://grabwise.web.app" style="color:var(--green)">grabwise.web.app</a>.</p>
-      <p>For any privacy-related questions, data protection inquiries, or requests to exercise your legal data rights, contact us at: <strong><a href="mailto:contact@wiselyrise.in" style="color:var(--green)">contact@wiselyrise.in</a></strong>.</p>
-    </div>
+      <p><strong>WiselyRise Solutions</strong> ("WiselyRise", "we", "our", or "us") is an independent software studio based in Sivagiri, Erode, Tamil Nadu, India. We develop and publish <strong>GrabWise</strong> on Google Play (package ID: <code>com.grabwise.app</code>), as a web application at <a href="https://grabwise.web.app" target="_blank" rel="noopener">grabwise.web.app</a>, and at <a href="https://wiselyrise.in/grabwise">wiselyrise.in/grabwise</a>.</p>
+      <p>For any privacy questions or data erasure requests, email <a href="mailto:contact@wiselyrise.in"><strong>contact@wiselyrise.in</strong></a>.</p>
+    </section>
 
-    <!-- Section 2 -->
-    <div class="section" id="data-collection">
-      <h2>2. Data We Collect & How We Use It</h2>
+    <section class="section" id="data-collection">
+      <h2>2. Data We Collect &amp; How We Use It</h2>
 
       <h3>A. Local Device Storage (Default Standalone Mode)</h3>
-      <p>When you use GrabWise in default Standalone Mode, all data is retained strictly on your device using sandboxed local storage (<code>SharedPreferences</code>). This includes:</p>
+      <p>When using GrabWise in standalone mode, your data stays sandboxed locally on your device:</p>
       <ul>
-        <li>Grocery items, quantities, measurement units, purchase status flags, and custom aisle notes.</li>
-        <li>Preferred store assignments (e.g., DMart, vegetable market, local Kirana).</li>
-        <li>Recent purchase history used strictly on-device to calculate "Buy Again" recommendations.</li>
-        <li>User interface preferences: app language (English, Tamil, Bilingual), visual style, Elder Mode settings, and auto-cleanup durations.</li>
+        <li>Grocery items, quantities, units, brand exactness flags, notes, and bought/open/couldn't-find statuses.</li>
+        <li>Preferred store assignments (e.g., DMart, Uzhavar Sandhai, local Kirana, Anywhere) and custom lists/spaces.</li>
+        <li>On-device purchase history used strictly locally for "Buy Again" suggestions, analytics insights, and Pantry Freshness shelf-life countdowns.</li>
+        <li>Preferences: selected language (English, தமிழ், हिन्दी, or Bilingual), visual theme (Light/Night), accessibility settings, and auto-cleanup timers.</li>
       </ul>
-      <p><strong>WiselyRise servers never receive, intercept, or store this local standalone data.</strong></p>
+      <p><strong>WiselyRise servers never receive or read local standalone data.</strong></p>
 
-      <h3>B. Cloud-Shared Household Data (Opt-In Family Synchronization)</h3>
-      <p>When you choose to synchronize grocery lists in real time with family members or flatmates, GrabWise transmits the following minimal information to Google Cloud Firestore:</p>
+      <h3>B. Opt-In Cloud Household Synchronization</h3>
+      <p>When you opt in to live family sharing, GrabWise syncs minimal collaboration records through Google Cloud Firestore:</p>
       <ul>
-        <li><strong>Household Identifiers:</strong> A randomly generated household ID, a user-selected household name (e.g., "Our Kitchen"), and a 6-character alphanumeric join code (e.g., <code>GW-XXXXXX</code>).</li>
-        <li><strong>List Items:</strong> Item names, quantities, unit types, store tags, brand exactness preferences, and bought/pending statuses.</li>
-        <li><strong>Anonymous Session Identifiers:</strong> A Firebase Authentication anonymous unique ID (UID) used strictly to enforce Firestore security rules and prevent unauthorized cross-household access. This UID contains no email address, phone number, hardware serials, or real-world identity.</li>
+        <li><strong>Household Identifiers:</strong> A randomly generated household ID, user-chosen space name (e.g., "Cozy Kitchen" or "Coconut"), and an 8-character alphanumeric join code formatted as <code>XXXX-XXXX</code> (legacy 6-character codes remain supported for existing households).</li>
+        <li><strong>List &amp; Trip Items:</strong> Item names, quantities, units, store tags, brand preference flags, notes, trip luggage intent (<code>Pack &amp; Take</code> / <code>Bring Back</code>), and purchase timestamps.</li>
+        <li><strong>Anonymous Session UID:</strong> A Firebase Authentication anonymous UID used strictly by Firestore Security Rules to verify household membership without requiring emails or phone numbers.</li>
       </ul>
 
-      <h3>C. Optional Google Sign-In & Cloud Backup</h3>
-      <p>GrabWise offers an optional feature allowing users to connect their Google Account for secure cross-device restoration and Google Drive list backups:</p>
+      <h3>C. Optional Google Sign-In &amp; Cross-Device Backup</h3>
+      <p>If you choose to link a Google Account for cross-device space continuity or backup:</p>
       <ul>
-        <li><strong>Data Collected:</strong> User's Google email address, display name, and unique authentication ID provided via standard Google OAuth 2.0.</li>
-        <li><strong>Purpose of Collection:</strong> Used exclusively to authenticate your identity across your devices, link your household lists, and authenticate authorized Google Drive backup operations.</li>
-        <li><strong>Strict Prohibition on Marketing:</strong> We never use your Google account information for promotional communications, third-party profiling, or advertising.</li>
+        <li><strong>Data Collected:</strong> Your Google email address, display name, and authentication UID via standard Google OAuth 2.0.</li>
+        <li><strong>Purpose:</strong> Restoring your Multi-Household Spaces, custom staples, and subscription status across devices. Never used for marketing or profiling.</li>
       </ul>
-    </div>
+    </section>
 
-    <!-- Section 3 -->
-    <div class="section" id="google-data">
-      <h2>3. Google User Data & API Limited Use Policy</h2>
+    <section class="section" id="google-data">
+      <h2>3. Google User Data &amp; API Limited Use Policy</h2>
       <div class="google-box">
-        <strong>Google API User Data Policy Compliance:</strong><br>
-        GrabWise's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" style="color:#2563EB; font-weight:600;">Google API Services User Data Policy</a>, including the Limited Use requirements.
+        <strong>Google API Services Compliance:</strong> GrabWise's use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener"><strong>Google API Services User Data Policy</strong></a>, including the Limited Use requirements.
       </div>
-      <p>Specifically:</p>
       <ul>
-        <li>We only request access to basic identity scopes (<code>email</code> and <code>profile</code>) and, if optionally enabled for Drive backup, the specific application-data folder scope (<code>drive.appdata</code> or <code>drive.file</code>).</li>
-        <li>Google user data is never transferred to third parties other than technical infrastructure processors (Google Firebase) required to provide the core synchronization service.</li>
-        <li>We do not use Google user data for serving advertisements, training generalized artificial intelligence or machine learning models, or market research.</li>
-        <li>Human employees or contractors of WiselyRise do not read your private backup files or Google account data unless explicitly requested by you for technical support or required by law.</li>
+        <li>We request only basic identity scopes (<code>email</code>, <code>profile</code>) and, when user-initiated backup is used, narrow app-specific Drive scopes (<code>drive.appdata</code> / <code>drive.file</code>).</li>
+        <li>We never sell Google user data, never serve ads, and never use your lists or backup data to train external AI/ML models.</li>
+        <li>Human personnel do not inspect private backup files unless explicitly authorized by you for technical support or required by law.</li>
       </ul>
-    </div>
+    </section>
 
-    <!-- Section 4 -->
-    <div class="section" id="voice-camera">
-      <h2>4. Voice, Camera & Media Handling</h2>
-
+    <section class="section" id="voice-camera">
+      <h2>4. Voice, Camera &amp; Media Handling</h2>
       <h3>A. Voice Grocery Basket (Microphone Dictation)</h3>
-      <p>GrabWise includes a hands-free voice feature allowing you to speak items (e.g., "Tomatoes 1 kg vegetable shop"):</p>
       <ul>
-        <li>Microphone permission is requested solely on-demand when you explicitly tap the microphone button.</li>
-        <li>Audio transcription is processed in real time by your operating system's native speech recognition framework (Android Google Speech Recognition or iOS Speech Framework).</li>
-        <li><strong>WiselyRise Solutions never records, uploads, captures, or retains raw audio recordings on any server.</strong> Only the resulting text transcription is staged into your grocery basket.</li>
+        <li>Microphone permission is requested only when you tap the microphone control inside Voice Grocery Basket.</li>
+        <li>Speech transcription runs via your operating system's native speech service (Android Google Speech Recognition / iOS Speech Framework), parsed deterministically on-device by <code>SmartGroceryParser</code> across English, Tamil, Hindi, and Tanglish.</li>
+        <li><strong>WiselyRise never records, uploads, or stores raw audio on any server.</strong></li>
       </ul>
 
-      <h3>B. Custom Item Photos & Camera</h3>
-      <p>GrabWise allows you to capture or attach a photo to a grocery item to ensure family members buy the exact variant:</p>
+      <h3>B. Reference Photos &amp; Camera</h3>
       <ul>
-        <li>Camera and photo gallery access are requested on-demand only when you tap "Take Photo" or "Choose from Gallery".</li>
-        <li>Photos are cropped and compressed directly on your device (target size &le; 30 KB) before optional upload to Firebase Storage, scoped strictly to your household document.</li>
-        <li>We do not scan your photo library or access metadata (such as EXIF location coordinates).</li>
+        <li>Camera or gallery permissions are requested on-demand only if you attach a reference photo to an item (for example, to show the exact brand packet).</li>
+        <li>Images are cropped and compressed on-device (target &le; 30 KB) before optional upload to Firebase Storage, accessible strictly to approved members of your household. EXIF location coordinates are not harvested.</li>
       </ul>
-    </div>
+    </section>
 
-    <!-- Section 5 -->
-    <div class="section" id="permissions">
-      <h2>5. Device Permissions Disclosed</h2>
-      <p>GrabWise requests only the minimum operating system permissions required for user-initiated actions:</p>
+    <section class="section" id="billing">
+      <h2>5. GrabWise Pro, Subscriptions &amp; Household Pass</h2>
+      <div class="turmeric-box">
+        <strong>No Financial Data Stored by WiselyRise:</strong> All GrabWise Pro trials and annual subscriptions (<code>₹499/year</code>) are processed securely through <strong>Google Play Billing</strong>. WiselyRise never collects or stores card numbers, UPI IDs, or bank credentials.
+      </div>
+      <ul>
+        <li>When you activate a 30-day free trial, redeem a promo code, or purchase GrabWise Pro, we store only an anonymous subscription status, plan identifier (<code>grabwise_pro_yearly</code>), expiry timestamp, and purchase verification token required to unlock Pro features (Multi-Household Spaces, Recurring Routines, Festive Mega-Checklists, WhatsApp Kirana Export, Pantry Freshness Tracker).</li>
+        <li><strong>Household Pass Sync:</strong> When a household organizer holds an active Pro subscription, the entitlement flag may be relayed to that shared household record so linked family members share Pro benefits automatically.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="permissions">
+      <h2>6. Device Permissions Disclosed</h2>
       <div class="perm-table-wrap">
         <table class="perm-table">
           <thead>
             <tr>
               <th>Permission</th>
               <th>Platform</th>
-              <th>Technical Purpose & Necessity</th>
+              <th>Purpose</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>INTERNET</td>
               <td>Android, Web</td>
-              <td>Required to communicate with Cloud Firestore and Google Authentication when real-time household sync or cloud backup is active.</td>
+              <td>Optional real-time Firestore sync, Google Sign-In backup, and Google Play subscription validation.</td>
             </tr>
             <tr>
               <td>RECORD_AUDIO</td>
               <td>Android, iOS</td>
-              <td>Used exclusively on-demand when you tap the microphone button to dictate grocery items. No background listening occurs.</td>
+              <td>On-demand voice input inside Voice Grocery Basket. Never listens in the background.</td>
             </tr>
             <tr>
               <td>RecognitionService</td>
               <td>Android</td>
-              <td>Enables querying the device's native on-device speech-to-text recognition service for real-time dictation.</td>
+              <td>Queries OS speech-to-text recognizer for real-time grocery dictation.</td>
             </tr>
             <tr>
               <td>CAMERA (Optional)</td>
               <td>Android, iOS</td>
-              <td>Requested on-demand only if you choose "Take Photo" to capture a reference picture of a specific grocery product or packaging.</td>
+              <td>On-demand product photo capture for Exact Brand item specifications.</td>
             </tr>
             <tr>
               <td>READ_MEDIA_IMAGES (Optional)</td>
               <td>Android, iOS</td>
-              <td>Requested on-demand only when you select an existing reference photo from your device's photo gallery.</td>
+              <td>On-demand gallery selection when attaching a reference product photo.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="highlight-box" style="margin-top:16px;">
-        🛡️ <strong>Explicit Sensor Restriction:</strong> GrabWise does <strong>NOT</strong> request or access your GPS location, phone contacts, SMS messages, call logs, calendar, biometric hardware, or health sensors.
-      </div>
-    </div>
-
-    <!-- Section 6 -->
-    <div class="section" id="infrastructure">
-      <h2>6. Third-Party Service Providers & Technical Processors</h2>
-      <p>We do not operate our own advertising networks or sell data. We rely exclusively on enterprise-grade cloud service providers as technical data processors:</p>
-      <ul>
-        <li><strong>Google Firebase Authentication:</strong> Issues anonymous session tokens and manages secure Google OAuth login credentials.</li>
-        <li><strong>Google Cloud Firestore:</strong> Fully managed NoSQL cloud database providing encrypted real-time document sync.</li>
-        <li><strong>Google Cloud Storage:</strong> Secure cloud bucket storage for compressed user-attached product photos.</li>
-        <li><strong>Firebase Hosting:</strong> Global content delivery network (CDN) hosting the web application (<a href="https://grabwise.web.app" style="color:var(--green)">grabwise.web.app</a>).</li>
-      </ul>
-      <p>Google Cloud processes data in compliance with international privacy and security standards, including ISO 27001, SOC 1/2/3, and GDPR Data Processing Agreements.</p>
-    </div>
-
-    <!-- Section 7 -->
-    <div class="section" id="data-retention">
-      <h2>7. Data Retention, Account Erasure & Deletion Requests</h2>
-      <p>We believe in absolute user control over data lifecycle:</p>
-
-      <h3>A. Automated Lifecycle Cleanups</h3>
-      <ul>
-        <li><strong>Bought Items:</strong> You can configure how long completed items stay visible (Manual, 24 Hours, 48 Hours default, or 7 Days).</li>
-        <li><strong>Stale Households:</strong> Cloud households that remain inactive with zero access for over 90 days are automatically flagged for scheduled database purging.</li>
-      </ul>
-
-      <h3>B. In-App Instant Deletion (Self-Service)</h3>
-      <p>You can erase all your data immediately from within the application at any time:</p>
-      <ul>
-        <li>Open GrabWise &rarr; Tap the <strong>Profile & Settings</strong> icon (top-right avatar).</li>
-        <li>Scroll to the danger zone and tap <strong>"Delete Account & Cloud Data"</strong>.</li>
-        <li>This action permanently purges your household record, cloud grocery items, invite codes, member associations, and Firebase Authentication UID from Cloud Firestore and Firebase Storage. Local data on the device is wiped simultaneously.</li>
-      </ul>
-
-      <h3>C. Web & Email Deletion Request (Right to Erasure)</h3>
-      <p>If you have uninstalled the app or wish to request manual administrative deletion of your cloud records, you can submit an account and data erasure request:</p>
-      <ul>
-        <li>Email us at: <strong><a href="mailto:contact@wiselyrise.in" style="color:var(--green)">contact@wiselyrise.in</a></strong> with the subject line <em>"Data Erasure Request - GrabWise"</em>.</li>
-        <li>Provide your 6-character Household Code or linked Google account email.</li>
-        <li>Our technical team will permanently wipe your data from our database within <strong>30 days</strong> of request verification and provide confirmation.</li>
-      </ul>
-    </div>
-
-    <!-- Section 8 -->
-    <div class="section" id="security">
-      <h2>8. Security & Anti-Brute-Force Safeguards</h2>
-      <p>We enforce rigorous technical safeguards to preserve data integrity and privacy:</p>
-      <ul>
-        <li><strong>Encryption in Transit:</strong> All communications between the mobile app, web app, and Google Firebase servers are strictly encrypted using Transport Layer Security (HTTPS / TLS 1.3).</li>
-        <li><strong>Granular Firestore Security Rules:</strong> Household documents and item subcollections are strictly locked down to authenticated members of that specific household ID.</li>
-        <li><strong>Brute-Force Protection:</strong> To prevent guessing of 6-character invite codes, our backend rate limits attempts and enforces an exponential lockout (5-minute freeze) after 3 consecutive invalid attempts.</li>
-      </ul>
-    </div>
-
-    <!-- Section 9 -->
-    <div class="section" id="children">
-      <h2>9. Children's Privacy Protection</h2>
-      <p>GrabWise is a general-audience household grocery companion and is not directed to children under 13 years of age (or under 16 in applicable European jurisdictions). We do not knowingly collect personal information from children. If you become aware that a child has provided us with personal information without parental consent, please contact us at <a href="mailto:contact@wiselyrise.in" style="color:var(--green)">contact@wiselyrise.in</a>, and we will promptly delete the data.</p>
-    </div>
-
-    <!-- Section 10 -->
-    <div class="section" id="regulatory">
-      <h2>10. Regulatory Compliance & Your Legal Rights</h2>
-      <div class="chips">
-        <div class="chip"><div class="dot"></div> India DPDP Act 2023</div>
-        <div class="chip"><div class="dot"></div> GDPR / UK GDPR</div>
-        <div class="chip"><div class="dot"></div> CCPA / CPRA (California)</div>
-        <div class="chip"><div class="dot"></div> Google Play Data Safety Compliant</div>
-      </div>
-
-      <p>Depending on your jurisdiction, you possess specific statutory rights regarding your personal data:</p>
-      <ul>
-        <li><strong>Digital Personal Data Protection Act, 2023 (DPDP Act - India):</strong> You have the right to access summaries of digital personal data processed by us, the right to correction and erasure of personal data, and the right of grievance redressal through our designated Grievance Officer.</li>
-        <li><strong>General Data Protection Regulation (GDPR - EU/UK):</strong> You have the right to access, rectify, port, restrict processing of, or erase your personal data. Our lawful basis for processing is the performance of the service requested by you and user consent.</li>
-        <li><strong>California Consumer Privacy Act (CCPA / CPRA):</strong> We do not sell or share personal information for cross-context behavioral advertising. You have the right to request disclosure of categories of information collected and the right to request deletion without discrimination.</li>
-      </ul>
-    </div>
-
-    <!-- Section 11 -->
-    <div class="section" id="updates">
-      <h2>11. Modifications to This Privacy Policy</h2>
-      <p>We may periodically update this Privacy Policy to reflect changes in legal mandates, technology upgrades, or operational improvements. The updated "Effective Date" at the top of this document will always reflect the date of the latest revision. For significant changes affecting your rights, we will provide prominent notice within the app or on our website.</p>
-    </div>
-
-    <!-- Section 12 -->
-    <div class="section" id="contact">
-      <h2>12. Grievance Officer & Contact Details</h2>
-      <p>In accordance with the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 of India, the contact details of the Grievance Officer for GrabWise and WiselyRise Solutions are:</p>
-
       <div class="highlight-box">
-        <strong>Grievance & Data Protection Officer</strong><br>
-        <strong>Entity:</strong> WiselyRise Solutions<br>
-        <strong>Email:</strong> <a href="mailto:contact@wiselyrise.in" style="color:var(--green); font-weight:700;">contact@wiselyrise.in</a><br>
-        <strong>Developer Portal:</strong> <a href="https://wiselyrise.in" target="_blank" style="color:var(--green);">https://wiselyrise.in</a><br>
-        <strong>Location:</strong> Chennai, Tamil Nadu, India<br>
-        <strong>Response Timeline:</strong> We review and respond to all privacy, access, or deletion requests within thirty (30) business days.
+        🛡️ <strong>Explicit Sensor Restriction:</strong> GrabWise does <strong>NOT</strong> access your GPS location, contacts, SMS messages, call logs, calendar, or biometric/health sensors.
+      </div>
+    </section>
+
+    <section class="section" id="infrastructure">
+      <h2>7. Third-Party Service Providers &amp; Technical Processors</h2>
+      <p>GrabWise uses zero ad networks and relies solely on Google Firebase &amp; Google Play infrastructure for opt-in cloud features:</p>
+      <ul>
+        <li><strong>Google Firebase Authentication:</strong> Issues anonymous session UIDs and handles optional Google OAuth sign-in.</li>
+        <li><strong>Google Cloud Firestore &amp; Storage:</strong> Encrypted real-time sync and household-scoped compressed photo storage.</li>
+        <li><strong>Firebase Hosting:</strong> Global TLS-encrypted hosting for the web app and website.</li>
+        <li><strong>Google Play Billing:</strong> Processes optional GrabWise Pro subscriptions and purchase restoration.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="data-retention">
+      <h2>8. Data Retention, Account Erasure &amp; Deletion Requests</h2>
+      <ul>
+        <li><strong>Bought Item Cleanup:</strong> Configurable auto-cleanup for purchased items (Manual, 24h, 48h default, or 7 days).</li>
+        <li><strong>Inactive Cloud Households:</strong> Households with zero activity for over 90 days are eligible for automated scheduled cleanup.</li>
+        <li><strong>1-Tap In-App Erasure:</strong> Go to <em>Profile &amp; Settings → Delete Account &amp; Cloud Data</em> to purge your household document, items, invite code index, uploaded photos, and Firebase Auth session immediately.</li>
+        <li><strong>Email Erasure Request:</strong> If you uninstalled the app, email <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a> with subject <em>"Data Erasure Request - GrabWise"</em> and your household code or linked Google email; we permanently remove cloud records within 30 days.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="security">
+      <h2>9. Security &amp; Anti-Brute-Force Safeguards</h2>
+      <ul>
+        <li><strong>High-Entropy 8-Char Codes:</strong> Invite codes use a 32-character non-ambiguous alphabet (excluding <code>0/O/1/I</code>), generating over 1.1 trillion unique combinations.</li>
+        <li><strong>Brute-Force Lockout Shield:</strong> 3 consecutive incorrect invite code entries enforce an automatic 5-minute cooldown lockout.</li>
+        <li><strong>Organizer Approval Mode:</strong> Household owners can require manual approval before any new member joins or reads list data.</li>
+        <li><strong>TLS 1.3 &amp; Strict Rules:</strong> All cloud traffic uses HTTPS/TLS encryption, and Firestore Security Rules restrict read/write access strictly to approved household UIDs.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="children">
+      <h2>10. Children's Privacy Protection</h2>
+      <p>GrabWise is intended for general household coordination and is not directed at children under 13 (or under 16 where applicable by local law). We do not knowingly collect personal data from children. Contact <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a> for prompt removal if you believe a child submitted data.</p>
+    </section>
+
+    <section class="section" id="regulatory">
+      <h2>11. Regulatory Compliance &amp; Legal Rights</h2>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span> India DPDP Act 2023</span>
+        <span class="chip"><span class="dot"></span> GDPR / UK GDPR</span>
+        <span class="chip"><span class="dot"></span> CCPA / CPRA</span>
+        <span class="chip"><span class="dot"></span> Google Play Data Safety</span>
+      </div>
+      <ul>
+        <li><strong>India DPDP Act 2023:</strong> Right to access summary of processed personal data, right to correction and erasure, and right of grievance redressal.</li>
+        <li><strong>GDPR / UK GDPR:</strong> Rights of access, rectification, portability, restriction, and erasure based on service performance and user consent.</li>
+        <li><strong>CCPA / CPRA:</strong> We never sell or share personal information for cross-context behavioral advertising.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>12. Grievance Officer &amp; Policy Updates</h2>
+      <p>We may update this policy as GrabWise evolves; the Effective Date above reflects the latest version. In compliance with India's Information Technology Act, 2000 and DPDP Act, 2023:</p>
+      <div class="highlight-box">
+        <strong>Grievance &amp; Data Protection Officer:</strong> WiselyRise Solutions<br />
+        <strong>Email:</strong> <a href="mailto:contact@wiselyrise.in"><strong>contact@wiselyrise.in</strong></a><br />
+        <strong>Location:</strong> Sivagiri, Erode, Tamil Nadu, India<br />
+        <strong>Response Timeline:</strong> Within 30 business days of verified request.
+      </div>
+    </section>
+
+    <div class="contact-box">
+      <h2>Questions About Privacy or Data Erasure?</h2>
+      <p>We build honest, transparent family software. Reach out directly anytime.</p>
+      <div class="contact-actions">
+        <a class="contact-btn" href="mailto:contact@wiselyrise.in">✉️ contact@wiselyrise.in</a>
+        <button class="contact-btn" onclick="openContactModal('grabwise')">💬 Open Support Form</button>
       </div>
     </div>
 
-    <!-- Contact Box -->
-    <div class="contact-box">
-      <h2>Questions About Your Data or Privacy?</h2>
-      <p>We are committed to honest, respectful engineering. Reach out directly with any questions or requests.</p>
-      <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a>
-    </div>
+  </main>
 
-  </div>
-
-  <!-- FOOTER -->
   <footer>
     <p>
-      <strong>GrabWise</strong> is an independent product developed and published by <a href="https://wiselyrise.in" target="_blank">WiselyRise Solutions</a> &nbsp;·&nbsp;
-      <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="terms.html">Terms of Service</a> &nbsp;·&nbsp;
-      <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a>
+      <strong>GrabWise</strong> by <a href="https://wiselyrise.in">WiselyRise Solutions</a> &nbsp;·&nbsp;
+      <a href="/grabwise/">Home</a> &nbsp;·&nbsp;
+      <a href="/grabwise/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="/grabwise/terms.html">Terms of Service</a>
     </p>
-    <p style="margin-top:10px;">© 2026 WiselyRise Solutions. All rights reserved.</p>
+    <p style="margin-top:8px;">© 2026 WiselyRise Solutions. All rights reserved. · Package ID: <code>com.grabwise.app</code></p>
   </footer>
 
+  <script src="../shared/contact-modal.js"></script>
 </body>
 </html>

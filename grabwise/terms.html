@@ -1,364 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — GrabWise</title>
-  <meta name="description" content="GrabWise Terms of Service. Household grocery and shopping companion by WiselyRise Solutions. Contact: contact@wiselyrise.in">
-  <link rel="canonical" href="https://grabwise.web.app/terms.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="GrabWise Terms of Service. Offline-first household grocery planner and GrabWise Pro Household Pass terms by WiselyRise Solutions." />
+  <link rel="canonical" href="https://wiselyrise.in/grabwise/terms.html" />
+  <script>
+    if (location.protocol === 'file:') {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var nodes = muts[i].addedNodes;
+          for (var j = 0; j < nodes.length; j++) {
+            var el = nodes[j];
+            if (el.nodeType !== 1) continue;
+            ['src', 'href'].forEach(function (attr) {
+              var v = el.getAttribute(attr);
+              if (v && v.indexOf('/grabwise/') === 0) el.setAttribute(attr, v === '/grabwise/' ? 'index.html' : v.slice(10));
+            });
+          }
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/grabwise/assets/icons/app_icon.png" />
+  <meta name="theme-color" content="#076645" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green:       #2C7A4D;
-      --deep:        #14532D;
-      --leaf-light:  #EBF5EE;
-      --cream:       #F6FBF7;
-      --white:       #FFFFFF;
-      --text:        #1A2B1E;
-      --text-muted:  #4A6351;
-      --muted:       #5C7A63;
-      --border:      #D1E8D7;
-      --turmeric:    #E8920A;
-      --chilli:      #D6402E;
+      --bg:            #F3F8F4;
+      --surface:       #FFFFFF;
+      --surface-muted: #E8F2EB;
+      --ink:           #12301F;
+      --ink-secondary: #5D7063;
+      --ink-muted:     #8F9E94;
+      --divider:       #E0EAE2;
+      --leaf:          #1E7B4F;
+      --leaf-hover:    #16633F;
+      --bag-grad:      linear-gradient(135deg, #0FBF8B 0%, #076645 52%, #064C33 100%);
+      --turmeric:      #F2B705;
+      --turmeric-bg:   #FEF6DD;
+      --turmeric-ink:  #78350F;
+      --shadow-card:   0 10px 28px rgba(18, 48, 31, 0.06), 0 2px 6px rgba(18, 48, 31, 0.04);
     }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--cream);
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      line-height: 1.75;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Anek Tamil', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
+    h1, h2, h3, .disp { font-family: 'Outfit', 'Anek Tamil', sans-serif; }
+    a { color: var(--leaf); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
     nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(246,251,247,0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 32px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(243, 248, 244, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--divider);
     }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-icon {
-      width: 32px;
-      height: 38px;
-      background: linear-gradient(135deg, #16A34A, #14532D);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      box-sizing: border-box;
-      flex-shrink: 0;
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .nav-logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none !important; }
+    .nav-app-icon {
+      width: 38px; height: 38px; aspect-ratio: 1 / 1; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0; display: block;
+      box-shadow: 0 4px 12px rgba(7, 102, 69, 0.25);
     }
-    .nav-name { font-size: 19px; font-weight: 700; color: var(--deep); letter-spacing: -0.3px; }
+    .nav-wordmark {
+      font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800;
+      color: var(--ink); letter-spacing: -0.4px;
+    }
+    .nav-wordmark span { color: var(--leaf); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-pill-link {
+      font-size: 13.5px; font-weight: 700; color: var(--ink-secondary);
+      padding: 7px 14px; border-radius: 999px; transition: background 0.2s, color 0.2s;
+      text-decoration: none !important;
+    }
+    .nav-pill-link:hover { background: var(--surface-muted); color: var(--leaf); }
     .nav-back {
-      font-size: 13px; font-weight: 600; color: var(--green); text-decoration: none;
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 18px; border-radius: 100px;
-      border: 1.5px solid var(--green); transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 700; color: #fff;
+      background: var(--leaf); padding: 8px 18px; border-radius: 999px;
+      text-decoration: none !important; transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(30, 123, 79, 0.25);
     }
-    .nav-back:hover { background: var(--leaf-light); }
+    .nav-back:hover { background: var(--leaf-hover); transform: translateY(-1px); }
 
     .hero-strip {
-      background: linear-gradient(135deg, #103E22 0%, #1E7B4F 100%);
-      padding: 64px 32px 52px; text-align: center;
+      background: var(--bag-grad);
+      color: #fff;
+      padding: 64px 24px 54px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .hero-strip .tag {
-      display: inline-block;
-      background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.95);
-      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-      padding: 6px 16px; border-radius: 100px; margin-bottom: 16px;
+    .hero-strip-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px;
     }
     .hero-strip h1 {
-      font-size: clamp(30px, 5vw, 44px); font-weight: 800; color: #fff;
-      line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.5px;
+      font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 900;
+      letter-spacing: -0.8px; line-height: 1.1; margin-bottom: 12px;
     }
-    .hero-strip p { font-size: 15.5px; color: rgba(255,255,255,0.85); max-width: 540px; margin: 0 auto; line-height: 1.6; }
-    .effective { margin-top: 22px; font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; }
+    .hero-strip p { font-size: 16px; color: rgba(255,255,255,0.88); max-width: 560px; margin: 0 auto; }
+    .effective { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 600; }
 
-    .content-wrap { max-width: 820px; margin: 0 auto; padding: 48px 32px 80px; }
+    .content-wrap { max-width: 860px; margin: 0 auto; padding: 44px 24px 84px; }
 
-    /* TOC */
     .toc {
-      background: var(--white); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 26px 30px; margin-bottom: 40px;
-      box-shadow: 0 4px 20px rgba(27,77,49,0.03);
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: 20px; padding: 24px 28px; margin-bottom: 34px;
+      box-shadow: var(--shadow-card);
     }
-    .toc h2 { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
-    .toc ol { padding-left: 20px; }
-    .toc li { margin-bottom: 7px; font-size: 14px; }
-    .toc a { color: var(--green); text-decoration: none; font-weight: 600; }
-    .toc a:hover { text-decoration: underline; }
+    .toc h2 {
+      font-size: 12px; font-weight: 800; color: var(--ink-muted);
+      letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .toc ol { padding-left: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+    .toc li { font-size: 14px; }
+    .toc a { font-weight: 700; color: var(--leaf); }
+    @media (max-width: 640px) { .toc ol { grid-template-columns: 1fr; } }
 
-    .section { margin-bottom: 44px; }
+    .section {
+      background: var(--surface); border: 1px solid var(--divider);
+      border-radius: 22px; padding: 28px 30px; margin-bottom: 22px;
+      box-shadow: 0 3px 14px rgba(18, 48, 31, 0.03);
+    }
     .section h2 {
-      font-size: 21px; font-weight: 800; color: var(--deep);
-      padding-bottom: 10px; border-bottom: 2px solid var(--leaf-light);
+      font-size: 21px; font-weight: 800; color: var(--ink);
+      padding-bottom: 10px; border-bottom: 2px solid var(--surface-muted);
       margin-bottom: 16px; letter-spacing: -0.3px;
     }
-    .section h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 22px 0 10px; }
-    .section p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.75; }
-    .section ul { padding-left: 22px; margin-bottom: 14px; }
-    .section ul li { font-size: 14.5px; color: var(--text-muted); margin-bottom: 8px; line-height: 1.65; }
+    .section p { font-size: 14.5px; color: var(--ink-secondary); margin-bottom: 12px; }
+    .section ul { padding-left: 20px; margin-bottom: 12px; display: grid; gap: 7px; }
+    .section ul li { font-size: 14.5px; color: var(--ink-secondary); }
+    .section strong { color: var(--ink); }
+    code {
+      background: var(--surface-muted); color: var(--ink); padding: 2px 7px;
+      border-radius: 6px; font-size: 13px; font-weight: 700;
+    }
 
-    /* WARNING BOX */
     .warn-box {
-      background: #FFF9F2; border: 1.5px solid #F9C784;
-      border-left: 4px solid var(--turmeric);
-      border-radius: 12px; padding: 18px 22px; margin: 18px 0;
-      font-size: 14px; color: #7A4F00; line-height: 1.65;
+      background: var(--turmeric-bg); border: 1px solid #FDE68A;
+      border-left: 4px solid var(--turmeric); border-radius: 14px;
+      padding: 16px 20px; margin: 14px 0; font-size: 14px; color: var(--turmeric-ink);
     }
-    .warn-box strong { color: #6B3A00; }
-
-    /* INFO BOX */
     .info-box {
-      background: var(--leaf-light); border: 1.5px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 12px; padding: 18px 22px; margin: 18px 0;
-      font-size: 14px; color: var(--deep); line-height: 1.65;
+      background: var(--surface-muted); border: 1px solid var(--divider);
+      border-left: 4px solid var(--leaf); border-radius: 14px;
+      padding: 16px 20px; margin: 14px 0; font-size: 14px; color: var(--ink);
     }
-
-    /* LEGAL CAP BOX */
     .legal-cap {
-      background: #FAFAFA; border: 1.5px solid #E0E0E0;
-      border-radius: 12px; padding: 18px 20px; margin: 16px 0;
-      font-size: 13.5px; color: #2C3E50; line-height: 1.65;
+      background: var(--bg); border: 1px solid var(--divider);
+      border-radius: 14px; padding: 16px 18px; margin: 14px 0;
+      font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65;
     }
 
-    /* CONTACT BOX */
     .contact-box {
-      background: var(--deep); border-radius: 20px;
-      padding: 36px 32px; text-align: center; color: white; margin-top: 56px;
-      box-shadow: 0 10px 30px rgba(20,83,45,0.15);
+      background: var(--ink); border-radius: 24px; padding: 36px 28px;
+      text-align: center; color: #fff; margin-top: 40px;
+      box-shadow: 0 18px 44px rgba(18, 48, 31, 0.22);
     }
     .contact-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
-    .contact-box p { font-size: 14.5px; color: rgba(255,255,255,0.75); margin-bottom: 20px; max-width: 480px; margin-left: auto; margin-right: auto; }
-    .contact-box a {
-      display: inline-block;
-      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
-      color: white; border-radius: 100px; padding: 11px 28px;
-      font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.2s ease;
+    .contact-box p { font-size: 14.5px; color: rgba(255,255,255,0.78); margin: 0 auto 20px; max-width: 480px; }
+    .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff !important; border-radius: 999px; padding: 10px 24px;
+      font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+      text-decoration: none !important; transition: background 0.2s, transform 0.2s;
     }
-    .contact-box a:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+    .contact-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
 
     footer {
-      border-top: 1px solid var(--border); padding: 28px 32px;
-      text-align: center; font-size: 13px; color: var(--muted);
-      background: var(--white);
+      border-top: 1px solid var(--divider); padding: 30px 24px;
+      text-align: center; font-size: 13.5px; color: var(--ink-secondary);
+      background: var(--surface);
     }
-    footer a { color: var(--green); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    footer a { color: var(--leaf); font-weight: 700; }
 
     @media (max-width: 600px) {
-      nav { padding: 0 18px; }
-      .hero-strip { padding: 48px 20px 40px; }
-      .content-wrap { padding: 32px 18px 60px; }
-      .toc { padding: 20px; }
-      .contact-box { padding: 28px 20px; }
+      .nav-pill-link { display: none; }
+      .section { padding: 22px 18px; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a class="nav-logo" href="index.html">
-      <div class="nav-logo-icon"><img src="assets/icons/app_icon_transparent.png" alt="GrabWise" /></div>
-      <span class="nav-name">GrabWise</span>
-    </a>
-    <a class="nav-back" href="index.html">← Back to Home</a>
+    <div class="nav-inner">
+      <a class="nav-logo" href="/grabwise/">
+        <img class="nav-app-icon" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" width="38" height="38" />
+        <span class="nav-wordmark">Grab<span>Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-pill-link" href="/grabwise/privacy.html">Privacy Policy</a>
+        <a class="nav-back" href="/grabwise/">← Back to GrabWise</a>
+      </div>
+    </div>
   </nav>
 
-  <div class="hero-strip">
-    <div class="tag">Legal Document</div>
-    <h1>Terms of Service</h1>
-    <p>Fair, transparent terms designed to protect our users and our independent studio.</p>
-    <div class="effective">Effective Date: October 18, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
-  </div>
+  <header class="hero-strip">
+    <div class="hero-strip-inner">
+      <div class="hero-tag">📜 Legal Terms</div>
+      <h1>Terms of Service</h1>
+      <p>Clear, fair terms built for households and our independent software studio.</p>
+      <div class="effective">Effective Date: November 25, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
+    </div>
+  </header>
 
-  <div class="content-wrap">
+  <main class="content-wrap">
 
-    <!-- TOC -->
     <div class="toc">
       <h2>Table of Contents</h2>
       <ol>
         <li><a href="#s1">Acceptance of Terms</a></li>
-        <li><a href="#s2">Nature & Purpose of the Service</a></li>
-        <li><a href="#s3">Household Synchronization, Invite Codes & Cloud Accounts</a></li>
-        <li><a href="#s4">Acceptable Use & User Conduct</a></li>
-        <li><a href="#s5">Intellectual Property & Proprietary Rights</a></li>
-        <li><a href="#s6">User-Generated Content & Photo Reference License</a></li>
-        <li><a href="#s7">Third-Party Store Trademarks & Nominative Fair Use</a></li>
-        <li><a href="#s8">Health, Dietary & Allergen Disclaimer</a></li>
-        <li><a href="#s9">Disclaimer of Warranties</a></li>
-        <li><a href="#s10">Limitation of Liability</a></li>
-        <li><a href="#s11">Indemnification</a></li>
-        <li><a href="#s12">Service Modifications & Account Termination</a></li>
-        <li><a href="#s13">Governing Law & Dispute Resolution</a></li>
-        <li><a href="#s14">Changes to These Terms</a></li>
-        <li><a href="#s15">Publisher & Contact Information</a></li>
+        <li><a href="#s2">Nature of the Service</a></li>
+        <li><a href="#s3">Sync, 8-Char Codes &amp; Spaces</a></li>
+        <li><a href="#s4">GrabWise Pro &amp; Household Pass</a></li>
+        <li><a href="#s5">Acceptable Use &amp; Conduct</a></li>
+        <li><a href="#s6">Intellectual Property Rights</a></li>
+        <li><a href="#s7">User Photos &amp; Custom Notes</a></li>
+        <li><a href="#s8">Store Names &amp; Fair Use</a></li>
+        <li><a href="#s9">Dietary &amp; Allergen Disclaimer</a></li>
+        <li><a href="#s10">Warranty Disclaimer</a></li>
+        <li><a href="#s11">Limitation of Liability</a></li>
+        <li><a href="#s12">Indemnification</a></li>
+        <li><a href="#s13">Termination &amp; Erasure</a></li>
+        <li><a href="#s14">Governing Law &amp; Jurisdiction</a></li>
+        <li><a href="#s15">Changes &amp; Contact Details</a></li>
       </ol>
     </div>
 
-    <!-- Section 1 -->
-    <div class="section" id="s1">
+    <section class="section" id="s1">
       <h2>1. Acceptance of Terms</h2>
-      <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("User", "you", or "your") and <strong>WiselyRise Solutions</strong> ("WiselyRise", "we", "us", or "our"), governing your access to and use of the <strong>GrabWise</strong> mobile application (Google Play package ID: <code>com.grabwise.app</code>), the web application (<a href="https://grabwise.web.app" style="color:var(--green)">grabwise.web.app</a>), and any related software or services provided by WiselyRise.</p>
-      <p>By downloading, installing, accessing, or using GrabWise, you acknowledge that you have read, understood, and agree to be bound by these Terms and our <a href="privacy.html" style="color:var(--green)">Privacy Policy</a>. If you do not agree to these Terms, do not install or use GrabWise.</p>
-    </div>
+      <p>These Terms of Service ("Terms") govern your use of the <strong>GrabWise</strong> Android application (<code>com.grabwise.app</code>), web application (<a href="https://grabwise.web.app" target="_blank" rel="noopener">grabwise.web.app</a>), and website (<a href="https://wiselyrise.in/grabwise">wiselyrise.in/grabwise</a>) published by <strong>WiselyRise Solutions</strong> ("WiselyRise", "we", or "us").</p>
+      <p>By installing or using GrabWise, you agree to these Terms and our <a href="/grabwise/privacy.html">Privacy Policy</a>.</p>
+    </section>
 
-    <!-- Section 2 -->
-    <div class="section" id="s2">
-      <h2>2. Nature & Purpose of the Service</h2>
+    <section class="section" id="s2">
+      <h2>2. Nature &amp; Purpose of the Service</h2>
       <div class="warn-box">
-        <strong>Essential Clarification:</strong> GrabWise is strictly a private, household grocery organizational and shopping list companion tool. GrabWise is <strong>NOT</strong> an online grocery store, e-commerce retailer, marketplace, food delivery service, or pricing aggregator.
+        <strong>Essential Clarification:</strong> GrabWise is strictly a household grocery planning, store-routing, and list organization companion. GrabWise is <strong>NOT</strong> a grocery retailer, online marketplace, payment processor for groceries, or delivery service.
       </div>
-      <p>GrabWise enables households to coordinate grocery shopping, record pantry items, sort items by shop or aisle, and share lists in real time. We do not sell groceries, process consumer payments for food, guarantee store item availability, or deliver goods. Any purchase transactions you make at physical grocery markets, supermarkets, or online retailers are strictly between you and those independent third-party merchants.</p>
-    </div>
+      <p>Any physical or online grocery purchases you make—even when exporting an order summary to WhatsApp for a local Kirana—occur solely between you and the independent merchant.</p>
+    </section>
 
-    <!-- Section 3 -->
-    <div class="section" id="s3">
-      <h2>3. Household Synchronization, Invite Codes & Cloud Accounts</h2>
-      <p>GrabWise is designed for effortless privacy. You can use the app immediately in local offline mode without creating an account or providing a password. When you choose to link devices or sync lists with family members:</p>
+    <section class="section" id="s3">
+      <h2>3. Household Synchronization, 8-Char Invite Codes &amp; Spaces</h2>
+      <p>GrabWise operates locally offline by default without requiring registration. When you opt in to household sync:</p>
       <ul>
-        <li><strong>Household Join Codes:</strong> GrabWise generates a unique 6-character Household Code (e.g., <code>GW-XXXXXX</code>) or web deep link. Any individual who enters this code or joins via the link gains access to view, add, edit, or check off items on that shared list.</li>
-        <li><strong>Code Confidentiality:</strong> You are solely responsible for sharing your Household Code and join links exclusively with trusted family members or roommates. WiselyRise Solutions is not liable for unauthorized modifications or deletions resulting from your disclosure of your Household Code to third parties.</li>
-        <li><strong>Brute-Force Protection:</strong> To protect household data, GrabWise implements rate limiting and temporary lockouts after multiple consecutive incorrect code entries.</li>
-        <li><strong>Optional Google Account Linking:</strong> If you connect a Google account for cloud synchronization or Google Drive backups, you are responsible for maintaining the security of your Google credentials.</li>
-        <li><strong>Approval Mode:</strong> Household organizers may enable the "Require Approval" toggle to review and approve incoming join requests before granting list access.</li>
+        <li><strong>8-Character Invite Codes:</strong> GrabWise generates an 8-character household invite code formatted as <code>XXXX-XXXX</code> (and maintains compatibility for existing legacy 6-character codes) plus an optional deep link. Anyone possessing an active code who completes joining can view, add, edit, or mark items in that household space.</li>
+        <li><strong>Code Confidentiality &amp; Approval Mode:</strong> You are responsible for sharing your invite code only with trusted family members or roommates. Organizers may enable "Require Approval" in Household Settings to review incoming join requests before granting access.</li>
+        <li><strong>Brute-Force Shield:</strong> Repeated invalid code entries (3 consecutive misses) trigger a temporary 5-minute device lockout.</li>
+        <li><strong>Multi-Household Spaces &amp; Google Backup:</strong> If you optionally connect a Google Account for cross-device space sync or Drive backups, you are responsible for maintaining the security of your Google credentials.</li>
       </ul>
-    </div>
+    </section>
 
-    <!-- Section 4 -->
-    <div class="section" id="s4">
-      <h2>4. Acceptable Use & User Conduct</h2>
-      <p>You agree to use GrabWise solely for personal, domestic, non-commercial grocery planning in compliance with all applicable laws. You agree NOT to:</p>
-      <ul>
-        <li>Reverse engineer, decompile, disassemble, or extract the source code or proprietary parsing algorithms of GrabWise.</li>
-        <li>Probe, scan, brute-force, or test the vulnerability of the Household Code directory or Firebase cloud infrastructure.</li>
-        <li>Use automated scripts, bots, scrapers, crawlers, or unauthorized tools to access, harvest, or disrupt the service.</li>
-        <li>Upload, store, or transmit any content (such as item photos, custom names, or notes) that is unlawful, defamatory, harassing, obscene, fraudulent, or infringes upon any third-party intellectual property or privacy rights.</li>
-        <li>Attempt to access data belonging to households to which you have not been legitimately invited.</li>
-      </ul>
-    </div>
-
-    <!-- Section 5 -->
-    <div class="section" id="s5">
-      <h2>5. Intellectual Property & Proprietary Rights</h2>
-      <p>All rights, title, and interest in and to GrabWise — including but not limited to the software, application architecture, user interface workflows (such as Dual-Mode List & Shop Mode cockpits), custom iconography, graphic assets, deterministic natural language parsing engine (<code>SmartGroceryParser</code>), bilingual grocery staple catalogs (including phonetic transliteration data), and the "GrabWise" and "WiselyRise" trademarks — are owned exclusively by <strong>WiselyRise Solutions</strong> and are protected by applicable intellectual property laws.</p>
-      <p>Subject to your compliance with these Terms, WiselyRise grants you a limited, personal, non-exclusive, non-transferable, revocable license to install and use GrabWise solely for your personal, non-commercial household utility. No rights, ownership, or implied licenses are granted beyond this express authorization.</p>
-    </div>
-
-    <!-- Section 6 -->
-    <div class="section" id="s6">
-      <h2>6. User-Generated Content & Photo Reference License</h2>
-      <p>You may attach custom item notes and reference photos (e.g., photographing a specific spice packet or brand variant) to items on your list:</p>
-      <ul>
-        <li>You retain full ownership of any photos or custom text you capture and attach to your list.</li>
-        <li>By uploading a photo or note to a shared household list, you grant WiselyRise Solutions a limited, non-exclusive, royalty-free, worldwide license solely to process, compress, host, and transmit that content to authorized members of your household for the purpose of operating the synchronization service.</li>
-        <li>You warrant that you hold all necessary rights to any content you upload and that your content does not violate any third-party rights or applicable laws.</li>
-      </ul>
-    </div>
-
-    <!-- Section 7 -->
-    <div class="section" id="s7">
-      <h2>7. Third-Party Store Trademarks & Nominative Fair Use</h2>
+    <section class="section" id="s4">
+      <h2>4. GrabWise Pro, Free Trials &amp; Household Pass</h2>
       <div class="info-box">
-        <strong>Trademark Notice:</strong> References within GrabWise to third-party retail brands, supermarkets, or store names (including but not limited to DMart, Reliance Smart, More, Spencer's, Nilgiris, or local market identifiers) are used exclusively for <strong>nominative fair use</strong> to assist users in organizing and filtering their personal shopping lists.
+        <strong>Core Free Forever:</strong> Single-space offline planning, the 213+ visual catalog, Shop &amp; Focus Modes, Voice Grocery Basket, and live family invite sync remain free in GrabWise Core without ads.
       </div>
-      <p>WiselyRise Solutions has no commercial affiliation, sponsorship, endorsement, or formal partnership with any of these third-party retail corporations. All third-party trademarks and brand names remain the sole property of their respective trademark holders.</p>
-    </div>
-
-    <!-- Section 8 -->
-    <div class="section" id="s8">
-      <h2>8. Health, Dietary & Allergen Disclaimer</h2>
-      <div class="warn-box">
-        <strong>Health & Allergen Warning:</strong> GrabWise is a software organizational tool and does NOT provide nutritional, allergen, medical, or dietary advice.
-      </div>
-      <p>Catalog staple suggestions, unit conversions, and item categorizations are provided for organizational convenience only. WiselyRise Solutions does not verify or guarantee ingredient composition, allergen-free status (e.g., gluten-free, nut-free), nutritional facts, or expiration dates. You and your household members are solely responsible for inspecting physical product packaging, labels, allergen warnings, and manufacturer certifications prior to purchase or consumption.</p>
-    </div>
-
-    <!-- Section 9 -->
-    <div class="section" id="s9">
-      <h2>9. Disclaimer of Warranties</h2>
-      <div class="legal-cap">
-        GRABWISE IS PROVIDED STRICTLY ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. TO THE FULLEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW, WISELYRISE SOLUTIONS DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT.
-      </div>
-      <p>WiselyRise Solutions makes no representation or warranty that: (a) GrabWise will meet all your requirements; (b) operation will be uninterrupted, timely, secure, or bug-free; (c) cloud synchronization will be instantaneous under degraded network conditions; or (d) data stored locally or in the cloud will never be lost or corrupted due to device failures or third-party cloud outages.</p>
-    </div>
-
-    <!-- Section 10 -->
-    <div class="section" id="s10">
-      <h2>10. Limitation of Liability</h2>
-      <div class="legal-cap">
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WISELYRISE SOLUTIONS, ITS FOUNDER, OFFICERS, DIRECTORS, EMPLOYEES, CONTRACTORS, OR AGENTS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES (INCLUDING LOSS OF DATA, LOSS OF GOODWILL, SERVICE INTERRUPTION, DEVICE DAMAGE, GROCERY PURCHASING ERRORS, OR PERSONAL INCONVENIENCE) ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE GRABWISE.
-      </div>
-      <p>IN ALL CASES, THE TOTAL AGGREGATE LIABILITY OF WISELYRISE SOLUTIONS UNDER THESE TERMS OR RELATING TO GRABWISE SHALL BE LIMITED TO AND SHALL NOT EXCEED THE TOTAL AMOUNT ACTUALLY PAID BY YOU TO WISELYRISE FOR USE OF THE SERVICE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR FIVE HUNDRED INDIAN RUPEES (INR 500 / APPROXIMATELY USD $10), WHICHEVER IS GREATER.</p>
-    </div>
-
-    <!-- Section 11 -->
-    <div class="section" id="s11">
-      <h2>11. Indemnification</h2>
-      <p>You agree to defend, indemnify, and hold harmless WiselyRise Solutions, its affiliates, officers, and employees from and against any claims, liabilities, damages, losses, costs, and expenses (including reasonable legal fees) arising out of or in any way connected with: (a) your access to or misuse of GrabWise; (b) your violation of these Terms; or (c) any content you upload or transmit that infringes any intellectual property, privacy, or other right of any person or entity.</p>
-    </div>
-
-    <!-- Section 12 -->
-    <div class="section" id="s12">
-      <h2>12. Service Modifications & Account Termination</h2>
-      <p>WiselyRise Solutions reserves the right to modify, suspend, or discontinue any feature, preset catalog, or synchronization capability of GrabWise at any time with or without notice.</p>
-      <p>You may terminate your use of GrabWise at any time by deleting your household and data via <em>Profile & Settings → Delete Account & Cloud Data</em> and uninstalling the application. WiselyRise may suspend or terminate your access to cloud synchronization services immediately if you violate these Terms or misuse backend infrastructure.</p>
-    </div>
-
-    <!-- Section 13 -->
-    <div class="section" id="s13">
-      <h2>13. Governing Law & Dispute Resolution</h2>
-      <p>These Terms and any dispute or claim arising out of or related to them shall be governed by and construed in accordance with the laws of the <strong>Republic of India</strong>, without giving effect to any principles of conflicts of law.</p>
-      <p>You agree that any legal action, suit, or proceeding arising out of or relating to GrabWise or these Terms shall be instituted exclusively in the competent civil courts located in <strong>Chennai, Tamil Nadu, India</strong>, and you hereby consent and submit to the personal and exclusive jurisdiction of such courts.</p>
-    </div>
-
-    <!-- Section 14 -->
-    <div class="section" id="s14">
-      <h2>14. Changes to These Terms</h2>
-      <p>We reserve the right to revise or update these Terms at our discretion. Any modifications will be effective immediately upon posting the revised Terms with an updated "Effective Date" on this page. We encourage you to review this page periodically. Your continued use of GrabWise after any revisions signifies your acceptance of the updated Terms.</p>
-    </div>
-
-    <!-- Section 15 -->
-    <div class="section" id="s15">
-      <h2>15. Publisher & Contact Information</h2>
-      <p>For questions, legal inquiries, feedback, or notices regarding these Terms, please contact us:</p>
       <ul>
-        <li><strong>Legal Entity:</strong> WiselyRise Solutions</li>
-        <li><strong>Official Email:</strong> <a href="mailto:contact@wiselyrise.in" style="color:var(--green)">contact@wiselyrise.in</a></li>
-        <li><strong>Developer Website:</strong> <a href="https://wiselyrise.in" target="_blank" style="color:var(--green)">https://wiselyrise.in</a></li>
-        <li><strong>Web Application:</strong> <a href="https://grabwise.web.app" style="color:var(--green)">https://grabwise.web.app</a></li>
-        <li><strong>Jurisdiction:</strong> Tamil Nadu, India</li>
+        <li><strong>Optional Annual Pro Plan:</strong> GrabWise Pro is offered via Google Play Billing (currently <code>₹499/year</code>, product ID <code>grabwise_pro_yearly</code>) with an optional <strong>30-day free trial</strong> inside the app.</li>
+        <li><strong>Billing &amp; Cancellation:</strong> Payments, renewals, refunds, and cancellations are managed directly through your Google Play Store account settings under Google Play's subscription terms. You can cancel anytime before renewal.</li>
+        <li><strong>Household Pass Benefit:</strong> An active GrabWise Pro subscription unlocks Pro features (Multi-Household Spaces, Recurring Routines, Festive Mega-Checklists with guest scaling, WhatsApp Kirana Export, and Pantry Freshness Tracker) for approved members sharing that household space while the organizer's Pro pass remains active.</li>
+        <li><strong>Promo &amp; VIP Passes:</strong> Promotional passes remain valid for their stated window and have no cash redemption value.</li>
       </ul>
-    </div>
+    </section>
+
+    <section class="section" id="s5">
+      <h2>5. Acceptable Use &amp; User Conduct</h2>
+      <p>You agree to use GrabWise solely for lawful household and personal grocery coordination and agree NOT to:</p>
+      <ul>
+        <li>Reverse engineer, decompile, or extract proprietary parsers (such as <code>SmartGroceryParser</code>) or source code except where permitted by mandatory law.</li>
+        <li>Probe, brute-force, scrape, or disrupt Firebase Cloud Firestore security rules or the household invite code directory.</li>
+        <li>Upload unlawful, infringing, harassing, or malicious content through item names, notes, or custom photos.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="s6">
+      <h2>6. Intellectual Property &amp; Proprietary Rights</h2>
+      <p>All rights in GrabWise—including application design, Dual-Mode workflows, Focus Shop UI, custom produce illustrations, bilingual staple dictionaries (English, தமிழ், हिन्दी, and Tanglish mappings), and the GrabWise and WiselyRise marks—belong exclusively to <strong>WiselyRise Solutions</strong>. We grant you a limited, revocable, non-transferable license for personal household use.</p>
+    </section>
+
+    <section class="section" id="s7">
+      <h2>7. User-Generated Content &amp; Reference Photos</h2>
+      <p>You retain full ownership of any product photos or notes you add. When syncing items to a shared cloud household, you grant WiselyRise Solutions a limited license solely to compress, host, and relay that content to authorized members of your household.</p>
+    </section>
+
+    <section class="section" id="s8">
+      <h2>8. Third-Party Store Names &amp; Nominative Fair Use</h2>
+      <div class="info-box">
+        <strong>Trademark Notice:</strong> Store identifiers appearing in presets or user-created store chips (such as DMart, Reliance Smart, Uzhavar Sandhai, Zepto, Blinkit, or local market names) are used solely for nominative user organization. WiselyRise Solutions has no affiliation or endorsement with those retailers.
+      </div>
+    </section>
+
+    <section class="section" id="s9">
+      <h2>9. Health, Dietary, Freshness &amp; Allergen Disclaimer</h2>
+      <div class="warn-box">
+        <strong>Health &amp; Shelf-Life Warning:</strong> GrabWise is an organizational tool and does NOT provide nutritional, allergen, medical, or food-safety guarantees.
+      </div>
+      <p>Pantry Freshness shelf-life estimates, Festive guest-scaled quantities, and catalog defaults are convenience estimates only. Always inspect physical packaging, expiration dates, and allergen labels before purchasing or consuming any item.</p>
+    </section>
+
+    <section class="section" id="s10">
+      <h2>10. Disclaimer of Warranties</h2>
+      <div class="legal-cap">
+        GRABWISE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. WE DO NOT GUARANTEE UNINTERRUPTED CLOUD SYNC UNDER DEGRADED NETWORK CONDITIONS.
+      </div>
+    </section>
+
+    <section class="section" id="s11">
+      <h2>11. Limitation of Liability</h2>
+      <div class="legal-cap">
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WISELYRISE SOLUTIONS SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM USE OF GRABWISE. AGGREGATE LIABILITY SHALL NOT EXCEED THE AMOUNT PAID BY YOU TO WISELYRISE IN THE PRECEDING TWELVE (12) MONTHS OR INR 500, WHICHEVER IS GREATER.
+      </div>
+    </section>
+
+    <section class="section" id="s12">
+      <h2>12. Indemnification</h2>
+      <p>You agree to indemnify and hold harmless WiselyRise Solutions against claims arising from your misuse of GrabWise, breach of these Terms, or content uploaded in violation of third-party rights.</p>
+    </section>
+
+    <section class="section" id="s13">
+      <h2>13. Service Modifications &amp; Account Termination</h2>
+      <p>You may stop using GrabWise and wipe all local and cloud data anytime via <em>Profile &amp; Settings → Delete Account &amp; Cloud Data</em>. WiselyRise may update features or suspend abusive access to cloud sync infrastructure when required to protect service integrity.</p>
+    </section>
+
+    <section class="section" id="s14">
+      <h2>14. Governing Law &amp; Dispute Resolution</h2>
+      <p>These Terms are governed by the laws of the <strong>Republic of India</strong>, with exclusive jurisdiction vested in competent courts in <strong>Tamil Nadu, India</strong> (Chennai / Erode as applicable).</p>
+    </section>
+
+    <section class="section" id="s15">
+      <h2>15. Changes to Terms &amp; Contact Information</h2>
+      <p>Updates take effect when posted on this page with a revised Effective Date. Contact us anytime:</p>
+      <ul>
+        <li><strong>Legal Entity:</strong> WiselyRise Solutions (Sivagiri, Erode, Tamil Nadu, India)</li>
+        <li><strong>Email:</strong> <a href="mailto:contact@wiselyrise.in"><strong>contact@wiselyrise.in</strong></a></li>
+        <li><strong>Developer Website:</strong> <a href="https://wiselyrise.in">wiselyrise.in</a></li>
+      </ul>
+    </section>
 
     <div class="contact-box">
-      <h2>Have a Question About Our Terms?</h2>
-      <p>We believe in transparent, straightforward software for families. Get in touch with our team directly.</p>
-      <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a>
+      <h2>Questions About Our Terms?</h2>
+      <p>We keep our terms straightforward and family-friendly. Reach out directly anytime.</p>
+      <div class="contact-actions">
+        <a class="contact-btn" href="mailto:contact@wiselyrise.in">✉️ contact@wiselyrise.in</a>
+        <button class="contact-btn" onclick="openContactModal('grabwise')">💬 Open Support Form</button>
+      </div>
     </div>
 
-  </div>
+  </main>
 
   <footer>
     <p>
-      <strong>GrabWise</strong> is an independent product developed and published by <a href="https://wiselyrise.in" target="_blank">WiselyRise Solutions</a> &nbsp;·&nbsp;
-      <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="terms.html">Terms of Service</a> &nbsp;·&nbsp;
-      <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a>
+      <strong>GrabWise</strong> by <a href="https://wiselyrise.in">WiselyRise Solutions</a> &nbsp;·&nbsp;
+      <a href="/grabwise/">Home</a> &nbsp;·&nbsp;
+      <a href="/grabwise/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="/grabwise/terms.html">Terms of Service</a>
     </p>
-    <p style="margin-top:10px;">© 2026 WiselyRise Solutions. All rights reserved.</p>
+    <p style="margin-top:8px;">© 2026 WiselyRise Solutions. All rights reserved. · Package ID: <code>com.grabwise.app</code></p>
   </footer>
 
+  <script src="../shared/contact-modal.js"></script>
 </body>
 </html>
