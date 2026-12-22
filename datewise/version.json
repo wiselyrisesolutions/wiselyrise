@@ -20,8 +20,8 @@
   },
   "pro_offer": {
     "active": true,
-    "discount_percent": 90,
+    "discount_percent": 50,
     "badge": "Launch Special",
-    "ends_at": "2027-01-01T00:00:00Z"
+    "ends_at": "2028-01-01T00:00:00Z"
   }
 }
