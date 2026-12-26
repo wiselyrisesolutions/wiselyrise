@@ -1,6 +1,6 @@
 {
-  "latest_build": 10,
-  "latest_version": "1.0.10",
+  "latest_build": 12,
+  "latest_version": "1.0.12",
   "min_build": 1,
   "changelog": "Live family sync, voice add, and store-wise aisle planning improvements.",
   "changelog_l10n": {
