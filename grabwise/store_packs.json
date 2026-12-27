@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "regions": [
+    {
+      "id": "everyday",
+      "name": "Everyday Types",
+      "flag": "🌐",
+      "countryCodes": [],
+      "stores": [
+        { "id": "supermarket", "name": "Supermarket", "color": "#1E56A0", "iconKey": "mall" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" },
+        { "id": "farmers_market", "name": "Farmers Market", "color": "#16A34A", "iconKey": "eco" },
+        { "id": "bakery", "name": "Bakery", "color": "#D97706", "iconKey": "bakery" },
+        { "id": "butcher_seafood", "name": "Butcher & Seafood", "color": "#BA0C2F", "iconKey": "basket" },
+        { "id": "pharmacy", "name": "Pharmacy", "color": "#E11D48", "iconKey": "medication" },
+        { "id": "wholesale_club", "name": "Wholesale Club", "color": "#475569", "iconKey": "cart" },
+        { "id": "online_delivery", "name": "Online Delivery", "color": "#7C3AED", "iconKey": "shipping" }
+      ]
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "flag": "🇮🇳",
+      "countryCodes": ["IN"],
+      "stores": [
+        { "id": "dmart", "name": "DMart", "color": "#1E56A0", "iconKey": "mall" },
+        { "id": "reliance_smart", "name": "Reliance Smart", "color": "#0066B2", "iconKey": "mall" },
+        { "id": "lulu_hypermarket", "name": "Lulu Hypermarket", "color": "#16A34A", "iconKey": "mall" },
+        { "id": "spar", "name": "SPAR", "color": "#007A33", "iconKey": "store" },
+        { "id": "star_bazaar", "name": "Star Bazaar", "color": "#0284C7", "iconKey": "mall" },
+        { "id": "spencers", "name": "Spencer's", "color": "#C2410C", "iconKey": "store" },
+        { "id": "more_supermarket", "name": "More Supermarket", "color": "#005DAA", "iconKey": "store" },
+        { "id": "nilgiris", "name": "Nilgiris", "color": "#15803D", "iconKey": "basket" },
+        { "id": "ratnadeep", "name": "Ratnadeep", "color": "#D97706", "iconKey": "store" },
+        { "id": "natures_basket", "name": "Nature's Basket", "color": "#166534", "iconKey": "eco" },
+        { "id": "metro_wholesale", "name": "Metro Wholesale", "color": "#003B73", "iconKey": "cart" },
+        { "id": "bigbasket", "name": "BigBasket", "color": "#65A30D", "iconKey": "shipping" },
+        { "id": "blinkit", "name": "Blinkit", "color": "#EAB308", "iconKey": "shipping" },
+        { "id": "zepto", "name": "Zepto", "color": "#7C3AED", "iconKey": "shipping" },
+        { "id": "swiggy_instamart", "name": "Swiggy Instamart", "color": "#EA580C", "iconKey": "shipping" },
+        { "id": "jiomart", "name": "JioMart", "color": "#0057A8", "iconKey": "shipping" },
+        { "id": "amazon_fresh", "name": "Amazon Fresh", "color": "#0D9488", "iconKey": "shipping" },
+        { "id": "apollo_pharmacy", "name": "Apollo Pharmacy", "color": "#E11D48", "iconKey": "medication" },
+        { "id": "medplus", "name": "MedPlus", "color": "#BE123C", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" },
+        { "id": "farmers_market", "name": "Farmers Market", "color": "#16A34A", "iconKey": "eco" }
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "United Kingdom",
+      "flag": "🇬🇧",
+      "countryCodes": ["GB"],
+      "stores": [
+        { "id": "tesco", "name": "Tesco", "color": "#00539F", "iconKey": "mall" },
+        { "id": "sainsburys", "name": "Sainsbury's", "color": "#EA580C", "iconKey": "cart" },
+        { "id": "asda", "name": "Asda", "color": "#65A30D", "iconKey": "mall" },
+        { "id": "morrisons", "name": "Morrisons", "color": "#15803D", "iconKey": "store" },
+        { "id": "waitrose", "name": "Waitrose", "color": "#166534", "iconKey": "eco" },
+        { "id": "aldi", "name": "Aldi", "color": "#001489", "iconKey": "store" },
+        { "id": "lidl", "name": "Lidl", "color": "#0050AA", "iconKey": "store" },
+        { "id": "ocado", "name": "Ocado", "color": "#7C3AED", "iconKey": "shipping" },
+        { "id": "coop", "name": "Co-op", "color": "#0284C7", "iconKey": "basket" },
+        { "id": "boots", "name": "Boots", "color": "#1E56A0", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "flag": "🇪🇺",
+      "countryCodes": ["DE", "FR", "ES", "IT", "NL", "BE", "AT", "PT", "IE", "PL", "SE", "NO", "DK", "FI", "CH"],
+      "stores": [
+        { "id": "lidl", "name": "Lidl", "color": "#0050AA", "iconKey": "store" },
+        { "id": "aldi", "name": "Aldi", "color": "#001489", "iconKey": "store" },
+        { "id": "carrefour", "name": "Carrefour", "color": "#004691", "iconKey": "mall" },
+        { "id": "spar", "name": "SPAR", "color": "#007A33", "iconKey": "store" },
+        { "id": "rewe", "name": "Rewe", "color": "#CC0000", "iconKey": "basket" },
+        { "id": "edeka", "name": "Edeka", "color": "#EAB308", "iconKey": "store" },
+        { "id": "kaufland", "name": "Kaufland", "color": "#BA0C2F", "iconKey": "mall" },
+        { "id": "auchan", "name": "Auchan", "color": "#E11D48", "iconKey": "mall" },
+        { "id": "mercadona", "name": "Mercadona", "color": "#16A34A", "iconKey": "cart" },
+        { "id": "albert_heijn", "name": "Albert Heijn", "color": "#0284C7", "iconKey": "store" },
+        { "id": "intermarche", "name": "Intermarché", "color": "#DC2626", "iconKey": "basket" },
+        { "id": "dm", "name": "DM", "color": "#005DAA", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "countryCodes": ["US"],
+      "stores": [
+        { "id": "costco", "name": "Costco", "color": "#005DAA", "iconKey": "mall" },
+        { "id": "walmart", "name": "Walmart", "color": "#0071CE", "iconKey": "cart" },
+        { "id": "trader_joes", "name": "Trader Joe's", "color": "#BA0C2F", "iconKey": "eco" },
+        { "id": "target", "name": "Target", "color": "#CC0000", "iconKey": "mall" },
+        { "id": "whole_foods", "name": "Whole Foods", "color": "#006747", "iconKey": "eco" },
+        { "id": "kroger", "name": "Kroger", "color": "#0C2340", "iconKey": "store" },
+        { "id": "aldi", "name": "Aldi", "color": "#001489", "iconKey": "store" },
+        { "id": "safeway", "name": "Safeway", "color": "#DC2626", "iconKey": "cart" },
+        { "id": "publix", "name": "Publix", "color": "#15803D", "iconKey": "store" },
+        { "id": "heb", "name": "H-E-B", "color": "#E11D48", "iconKey": "mall" },
+        { "id": "cvs", "name": "CVS", "color": "#CC0000", "iconKey": "medication" },
+        { "id": "walgreens", "name": "Walgreens", "color": "#00539F", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "flag": "🇨🇦",
+      "countryCodes": ["CA"],
+      "stores": [
+        { "id": "loblaws", "name": "Loblaws", "color": "#DC2626", "iconKey": "mall" },
+        { "id": "costco", "name": "Costco", "color": "#005DAA", "iconKey": "mall" },
+        { "id": "walmart", "name": "Walmart", "color": "#0071CE", "iconKey": "cart" },
+        { "id": "no_frills", "name": "No Frills", "color": "#EAB308", "iconKey": "store" },
+        { "id": "metro", "name": "Metro", "color": "#CC0000", "iconKey": "store" },
+        { "id": "sobeys", "name": "Sobeys", "color": "#16A34A", "iconKey": "cart" },
+        { "id": "freshco", "name": "FreshCo", "color": "#15803D", "iconKey": "eco" },
+        { "id": "superstore", "name": "Real Canadian Superstore", "color": "#00539F", "iconKey": "mall" },
+        { "id": "shoppers", "name": "Shoppers Drug Mart", "color": "#E11D48", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "flag": "🇦🇺",
+      "countryCodes": ["AU"],
+      "stores": [
+        { "id": "woolworths", "name": "Woolworths", "color": "#16A34A", "iconKey": "mall" },
+        { "id": "coles", "name": "Coles", "color": "#DC2626", "iconKey": "cart" },
+        { "id": "aldi", "name": "Aldi", "color": "#001489", "iconKey": "store" },
+        { "id": "iga", "name": "IGA", "color": "#CC0000", "iconKey": "store" },
+        { "id": "costco", "name": "Costco", "color": "#005DAA", "iconKey": "mall" },
+        { "id": "chemist_warehouse", "name": "Chemist Warehouse", "color": "#00539F", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "uae",
+      "name": "UAE / Middle East",
+      "flag": "🇦🇪",
+      "countryCodes": ["AE", "SA", "QA", "OM", "KW", "BH"],
+      "stores": [
+        { "id": "carrefour", "name": "Carrefour", "color": "#004691", "iconKey": "mall" },
+        { "id": "lulu_hypermarket", "name": "Lulu Hypermarket", "color": "#16A34A", "iconKey": "mall" },
+        { "id": "spinneys", "name": "Spinneys", "color": "#15803D", "iconKey": "eco" },
+        { "id": "spar", "name": "SPAR", "color": "#007A33", "iconKey": "store" },
+        { "id": "choithrams", "name": "Choithrams", "color": "#005DAA", "iconKey": "store" },
+        { "id": "nesto", "name": "Nesto", "color": "#DC2626", "iconKey": "mall" },
+        { "id": "union_coop", "name": "Union Coop", "color": "#1E56A0", "iconKey": "cart" },
+        { "id": "noon_minutes", "name": "Noon Minutes", "color": "#EAB308", "iconKey": "shipping" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "Singapore / SE Asia",
+      "flag": "🇸🇬",
+      "countryCodes": ["SG", "MY"],
+      "stores": [
+        { "id": "fairprice", "name": "FairPrice", "color": "#DC2626", "iconKey": "mall" },
+        { "id": "cold_storage", "name": "Cold Storage", "color": "#15803D", "iconKey": "eco" },
+        { "id": "sheng_siong", "name": "Sheng Siong", "color": "#0284C7", "iconKey": "store" },
+        { "id": "giant", "name": "Giant", "color": "#16A34A", "iconKey": "mall" },
+        { "id": "redmart", "name": "RedMart", "color": "#EA580C", "iconKey": "shipping" },
+        { "id": "don_don_donki", "name": "Don Don Donki", "color": "#00539F", "iconKey": "cart" },
+        { "id": "watsons", "name": "Watsons", "color": "#0D9488", "iconKey": "medication" },
+        { "id": "guardian", "name": "Guardian", "color": "#E11D48", "iconKey": "medication" },
+        { "id": "local_store", "name": "Local Store", "color": "#0D9488", "iconKey": "store" }
+      ]
+    }
+  ]
+}
