@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get GrabWise — Smart Household Grocery App</title>
+  <meta name="description" content="Download GrabWise by WiselyRise Solutions. Smarter groceries. Zero forgotten items." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GrabWise — Smarter Groceries" />
+  <meta property="og:description" content="Shared household grocery lists, voice add, and store-wise shop mode. Download GrabWise free." />
+  <meta property="og:url" content="https://wiselyrise.in/grabwise/get" />
+  <meta property="og:image" content="https://wiselyrise.in/grabwise/assets/icons/app_icon.png" />
+  <link rel="canonical" href="https://wiselyrise.in/grabwise/get.html" />
+  <link rel="icon" type="image/png" href="/grabwise/assets/icons/app_icon.png" />
+  <meta name="theme-color" content="#076645" />
+  <script>
+    (function () {
+      var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.grabwise.app';
+      var APP_STORE_URL = 'https://apps.apple.com/app/grabwise/id6400000000';
+      var IOS_LIVE = false; // Flip to true and update APP_STORE_URL once iOS launches
+
+      var ua = navigator.userAgent || '';
+      var isIPadOS = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
+      var isAndroid = /Android/i.test(ua);
+
+      if (isIOS && IOS_LIVE) {
+        window.location.replace(APP_STORE_URL);
+      } else if (isAndroid) {
+        window.location.replace(PLAY_URL);
+      }
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: #F3F8F4;
+      color: #12301F;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 1px solid #E0EAE2;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(18, 48, 31, 0.08);
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      display: block;
+      box-shadow: 0 6px 18px rgba(7, 102, 69, 0.22);
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+    p.tagline {
+      font-size: 14px;
+      color: #5D7063;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #1E7B4F;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #16633F; }
+    .btn-secondary {
+      background: #F3F8F4;
+      color: #12301F;
+      border: 1px solid #E0EAE2;
+    }
+    .note {
+      font-size: 12px;
+      color: #8F9E94;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+    .ios-note {
+      font-size: 12.5px;
+      color: #5D7063;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" />
+    <h1>GrabWise</h1>
+    <p class="tagline">Smarter Groceries. Zero Forgotten Items.</p>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.grabwise.app">Download on Google Play</a>
+    <a class="btn btn-secondary" href="https://grabwise.web.app">Open Web App</a>
+    <p class="ios-note">iOS App Store — coming soon</p>
+    <p class="note">By <a href="https://wiselyrise.in" style="color:#1E7B4F;text-decoration:none;font-weight:600">WiselyRise Solutions</a></p>
+  </main>
+</body>
+</html>
