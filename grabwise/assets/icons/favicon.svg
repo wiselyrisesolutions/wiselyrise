@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="gwBgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064C33"/>
+      <stop offset="48%" stop-color="#0C8A61"/>
+      <stop offset="100%" stop-color="#0FC08C"/>
+    </linearGradient>
+    <radialGradient id="gwGlow" cx="82%" cy="14%" r="65%">
+      <stop offset="0%" stop-color="#22DF9E" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0C8A61" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="rounded-icon">
+    <rect width="1024" height="1024" rx="224" fill="url(#gwBgGrad)"/>
+    <rect width="1024" height="1024" rx="224" fill="url(#gwGlow)"/>
+    <g id="glyph">
+    <!-- Shopping bag outline (gap at top-right for handle loop) -->
+    <path d="M562 299 L348 299 C308 299 286 322 279 362 L249 716 C244 762 269 794 316 794 L708 794 C755 794 780 762 775 716 L745 362 C738 322 716 299 676 299 L652 299"
+          fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Loop handle dipping cleanly into bag -->
+    <path d="M415 299 L415 232 C415 178 458 148 512 148 C566 148 608 178 608 232 L608 362"
+          fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Turmeric gold checkmark -->
+    <path d="M364 434 L402 474 L462 405"
+          fill="none" stroke="#F5A623" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Three checklist bars -->
+    <line x1="504" y1="450" x2="646" y2="450" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+    <line x1="380" y1="550" x2="644" y2="550" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+    <line x1="380" y1="651" x2="644" y2="651" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/></g>
+  </g>
+</svg>

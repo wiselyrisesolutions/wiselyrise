@@ -1,12 +1,12 @@
 {
-  "latest_build": 12,
-  "latest_version": "1.0.12",
+  "latest_build": 16,
+  "latest_version": "1.0.16",
   "min_build": 1,
-  "changelog": "Live family sync, voice add, and store-wise aisle planning improvements.",
+  "changelog": "👨‍👩‍👧‍👦 Live family sync\n🎤 Voice add\n🛒 Store-wise aisle planning improvements",
   "changelog_l10n": {
-    "en": "Live family sync, voice add, and store-wise aisle planning improvements.",
-    "ta": "நேரலை குடும்ப ஒத்திசைவு, குரல் சேர்ப்பு மற்றும் கடை வாரியான திட்டமிடல் மேம்பாடுகள்.",
-    "hi": "लाइव फ़ैमिली सिंक, वॉइस ऐड और स्टोर-वाइज़ प्लानिंग में सुधार।"
+    "en": "👨‍👩‍👧‍👦 Live family sync\n🎤 Voice add\n🛒 Store-wise aisle planning improvements",
+    "ta": "👨‍👩‍👧‍👦 நேரலை குடும்ப ஒத்திசைவு\n🎤 குரல் சேர்ப்பு\n🛒 கடை வாரியான திட்டமிடல் மேம்பாடுகள்",
+    "hi": "👨‍👩‍👧‍👦 लाइव फ़ैमिली सिंक\n🎤 वॉइस ऐड\n🛒 स्टोर-वाइज़ प्लानिंग में सुधार"
   },
   "store_url": "https://play.google.com/store/apps/details?id=com.grabwise.app"
 }
