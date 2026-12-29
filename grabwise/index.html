@@ -1080,14 +1080,14 @@
 
     // 2. Single-phone 5-stage continuous morphing engine
     const ITEMS = [
-      { name: 'Carrot', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/carrot.png' },
-      { name: 'Cucumber', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/cucumber.png' },
-      { name: 'Garlic', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/garlic.png' },
-      { name: 'Ginger', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ginger.png' },
-      { name: 'Lady Finger', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ladifinger.png' },
-      { name: 'Onion (Red)', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/big_onion_red.png' },
-      { name: 'Potato', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/potato.png' },
-      { name: 'Tomato', qty: 1, step: 0.5, unit: 'kg', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/tomoto_red.png' },
+      { name: 'Carrot', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/carrot.png' },
+      { name: 'Cucumber', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/cucumber.png' },
+      { name: 'Garlic', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/garlic.png' },
+      { name: 'Ginger', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ginger.png' },
+      { name: 'Lady Finger', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ladifinger.png' },
+      { name: 'Onion (Red)', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/big_onion_red.png' },
+      { name: 'Potato', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/potato.png' },
+      { name: 'Tomato', qty: 1, step: 0.5, unit: 'kg', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/tomoto_red.png' },
     ];
 
     const ph = $('ph');
@@ -1332,9 +1332,9 @@
 
     // 4. Two-Way Animated Family Sync Story (Home adds -> Store grabs -> Home sees bought + "Couldn't find" push alert!)
     const SYNC_ITEMS = [
-      { name: 'Fresh Milk', sub: '2 pkt · Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/dairy_breakfast/milk_carton.png' },
-      { name: 'Coriander Leaves', sub: '1 bunch · Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/coriander_leaves.png' },
-      { name: 'Tomato', sub: '1 kg · Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+(location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/tomoto_red.png' },
+      { name: 'Fresh Milk', sub: '2 pkt · Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/dairy_breakfast/milk_carton.png' },
+      { name: 'Coriander Leaves', sub: '1 bunch · Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/coriander_leaves.png' },
+      { name: 'Tomato', sub: '1 kg · Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/tomoto_red.png' },
     ];
     const homeList = $('sync-home-list'), storeList = $('sync-store-list'), pkt = $('bridge-packet'), pushBanner = $('sync-push'), bState = $('bridge-state');
 
