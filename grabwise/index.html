@@ -62,7 +62,7 @@
       --surface: #FFFFFF;
       --ink: #12301F;
       --ink-2: #52685B;
-      --ink-3: #809488;
+      --ink-3: #566B5F;
       --line: #DAE7DE;
       --leaf: #1E7B4F;
       --leaf-dark: #0F5136;
@@ -85,7 +85,7 @@
         --surface: #172C21;
         --ink: #E8F4EC;
         --ink-2: #9FB5A7;
-        --ink-3: #6C8576;
+        --ink-3: #8FA798;
         --line: #233E30;
         --leaf: #2AA86C;
         --leaf-soft: rgba(42, 168, 108, 0.16);
@@ -110,7 +110,9 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
     img { display: block; max-width: 100%; }
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid #0F5136; outline-offset: 3px; }
+    .pin :focus-visible, .sec-deep :focus-visible, .plan.pro :focus-visible, footer :focus-visible, .lightbox :focus-visible { outline-color: var(--gold); }
+    @media (prefers-color-scheme: dark) { :focus-visible { outline-color: var(--gold); } }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
     /* Subtle top progress rail (NO % read badge) */
@@ -229,13 +231,14 @@
     /* ============================================================
        THE SINGLE MORPHING PHONE (Upgraded Capsule Dock + List −/+ + Focus Store Pill!)
     ============================================================ */
-    .phone-slot { display: flex; justify-content: center; align-items: center; }
+    .phone-slot { position: relative; height: 100%; min-height: 0; display: flex; justify-content: center; align-items: center; }
     .ph {
       width: 332px; height: 682px; flex-shrink: 0;
       background: #F3F8F4; color: #12301F;
       border: 11px solid #15251C; border-radius: 48px;
-      position: relative; overflow: hidden;
+      position: absolute; overflow: hidden;
       box-shadow: var(--shadow-lg), 0 0 0 1.5px rgba(255,255,255,0.16) inset;
+      transform-origin: center center;
       will-change: transform;
     }
     .ph-cam {
@@ -323,6 +326,7 @@
       display: grid; place-items: center; line-height: 1;
       box-shadow: 0 1px 3px rgba(0,0,0,0.09);
     }
+    .it .stepper button:disabled { opacity: 0.35; cursor: default; }
     .it .stepper span { padding: 0 4px; font-size: 11px; white-space: nowrap; }
     .it .act {
       border-radius: 999px; background: #1E7B4F; color: #FFFFFF;
@@ -379,6 +383,7 @@
     }
     .m4 .cur img { left: 60px; top: 26px; width: 158px; height: 154px; background: #FFFFFF; border-radius: 22px; }
     .m4 .cur b { left: 16px; right: 16px; top: 196px; width: auto; text-align: center; font-size: 24px; }
+    .m4.all-done .it.cur b { text-decoration: none; }
     .m4 .cur small { opacity: 0; }
     .m4 .cur .store-pill { opacity: 1; top: 236px; }
     .m4 .cur .stepper {
@@ -503,11 +508,12 @@
        3. REAL ANDROID SCREENSHOTS — FANNED LAYOUT (PURE WHITE BG)
     ============================================================ */
     .reel {
+      position: relative;
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
       perspective: 1200px;
     }
     .reel-item { display: flex; flex-direction: column; gap: 10px; }
-    .reel-frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); transition: transform .26s ease, box-shadow .26s ease; backface-visibility: hidden; cursor: zoom-in; }
+    .reel-frame { display: block; width: 100%; padding: 0; background: transparent; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); transition: transform .26s ease, box-shadow .26s ease; backface-visibility: hidden; cursor: zoom-in; }
     .reel-item:nth-child(odd) .reel-frame { transform: translateY(10px) rotate(-1.2deg); }
     .reel-item:nth-child(even) .reel-frame { transform: translateY(-6px) rotate(1.2deg); }
     .reel-item:hover .reel-frame { transform: translateY(-10px) rotate(0deg) scale(1.03); box-shadow: 0 24px 48px rgba(18,48,31,0.16); }
@@ -743,7 +749,7 @@
     details.faq[open] summary::after { content: "−"; }
     details.faq p { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
 
-    /* Footer (Deep Emerald — NO Sivagiri, Erode!) */
+    /* Footer (Deep Emerald) */
     footer {
       background: #0F5136; color: #FFFFFF;
       text-align: center; padding: 84px 24px 40px;
@@ -763,10 +769,9 @@
       .btn-gold-sm { padding: 7px 14px; font-size: 12.5px; }
       .stage-grid {
         grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
         padding: 50px 6px 10px;
         gap: 8px; align-items: center;
-        transition: padding-top .26s ease;
       }
       .pin.nav-away .stage-grid { padding-top: 14px; }
       .say-col { gap: 6px; padding: 0 8px; align-items: center; text-align: center; }
@@ -781,11 +786,12 @@
       .say em { display: inline; }
       .say p, .say .btn-gold, .hero-meta-row, .btn-web, .scroll-cue { display: none; }
       .phone-slot {
-        height: 100%; width: 100%;
+        position: relative;
+        height: 100%; width: 100%; min-height: 0;
         display: flex; align-items: center; justify-content: center;
         overflow: visible;
       }
-      .ph { border-width: 8px; border-radius: 40px; transform-origin: center center; }
+      .ph { position: absolute; border-width: 8px; border-radius: 40px; transform-origin: center center; }
       .voice-card, .sync-story, .sync-pillars, .plans { grid-template-columns: 1fr; }
       .tour { height: 420vh; }
       section.sec { padding: 64px 0; }
@@ -954,19 +960,19 @@
         <p class="band-sub">From your first tap in the catalog to checking off items in the aisle.</p>
       </div>
       <div class="reel">
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="Welcome" loading="lazy" /></div><div class="reel-cap">Welcome</div></div>
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="List Mode" loading="lazy" /></div><div class="reel-cap">List Mode</div></div>
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="Shop Mode" loading="lazy" /></div><div class="reel-cap">Shop Mode</div></div>
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="Focus Mode" loading="lazy" /></div><div class="reel-cap">Focus Mode</div></div>
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="Veg Catalog" loading="lazy" /></div><div class="reel-cap">Veg Catalog</div></div>
-        <div class="reel-item"><div class="reel-frame"><img src="/grabwise/assets/screenshots/Screen-06.png" alt="Fruits Catalog" loading="lazy" /></div><div class="reel-cap">Fruits Catalog</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Welcome screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="Welcome" loading="lazy" /></button><div class="reel-cap">Welcome</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View List Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="List Mode" loading="lazy" /></button><div class="reel-cap">List Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Shop Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="Shop Mode" loading="lazy" /></button><div class="reel-cap">Shop Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Focus Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="Focus Mode" loading="lazy" /></button><div class="reel-cap">Focus Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Veg Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="Veg Catalog" loading="lazy" /></button><div class="reel-cap">Veg Catalog</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Fruits Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-06.png" alt="Fruits Catalog" loading="lazy" /></button><div class="reel-cap">Fruits Catalog</div></div>
       </div>
       <div class="reel-dots" id="reel-dots" aria-label="Screenshot carousel pagination"></div>
     </div>
   </section>
 
   <!-- Full-screen Screenshot Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Screenshot viewer">
     <button class="lb-close" id="lb-close" aria-label="Close">×</button>
     <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">‹</button>
     <img class="lb-img" id="lb-img" alt="" />
@@ -1100,7 +1106,7 @@
     </div>
   </section>
 
-  <!-- FOOTER (No Sivagiri, Erode!) -->
+  <!-- FOOTER -->
   <footer>
     <h2>Next grocery run? <em>Know what to grab.</em></h2>
     <a class="btn-gold" href="/grabwise/get.html">Get GrabWise</a>
@@ -1115,6 +1121,7 @@
 
   <script>
     const $ = id => document.getElementById(id);
+    const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 1. Subtle drifting gravity veggies behind emerald stage
     (function () {
@@ -1155,8 +1162,8 @@
     const ITEMS = [
       { name: 'Carrot', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/carrot.png' },
       { name: 'Cucumber', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/cucumber.png' },
-      { name: 'Garlic', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/garlic.png' },
-      { name: 'Ginger', qty: 250, step: 100, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ginger.png' },
+      { name: 'Garlic', qty: 250, step: 50, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/garlic.png' },
+      { name: 'Ginger', qty: 250, step: 50, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ginger.png' },
       { name: 'Lady Finger', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/ladifinger.png' },
       { name: 'Onion (Red)', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/big_onion_red.png' },
       { name: 'Potato', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/potato.png' },
@@ -1194,16 +1201,19 @@
     });
 
     function fmtQty(it) {
-      if (it.unit === 'g' && it.qty >= 1000) return `${(it.qty / 1000).toFixed(it.qty % 1000 === 0 ? 0 : 2)} kg`;
+      if (it.unit === 'g' && it.qty >= 1000) return `${Number((it.qty / 1000).toFixed(2))} kg`;
       const v = Number.isInteger(it.qty) ? it.qty : Number(it.qty.toFixed(1));
       return `${v} ${it.unit}`;
     }
 
     function updateQty(i, dir) {
       const it = ITEMS[i];
-      it.qty = Math.max(it.step, +(it.qty + dir * it.step).toFixed(2));
+      const maxQty = it.unit === 'g' ? 20000 : 20;
+      it.qty = Math.min(maxQty, Math.max(it.step, +(it.qty + dir * it.step).toFixed(2)));
       const label = fmtQty(it);
       nodes[i].querySelector('.qtxt').textContent = label;
+      nodes[i].querySelector('.dec').disabled = it.qty <= it.step;
+      nodes[i].querySelector('.inc').disabled = it.qty >= maxQty;
       if (mode !== 2) nodes[i].querySelector('.meta').textContent = label;
     }
 
@@ -1220,7 +1230,7 @@
       });
     }
 
-    let mode = -1, autoGrab = null, autoPick = null;
+    let mode = -1, autoGrab = null, autoPick = null, phoneScale = 1, lastTourP = 0;
     const TITLES = ['My List', 'Catalog', 'My List', 'Shop Mode', 'Focus'];
     const CUES = [
       'Scroll to open Catalog',
@@ -1233,17 +1243,32 @@
     const sayDivs = [...$('say').children];
     const dockSpans = [...$('ph-dock').children];
 
+    function syncCelebrate(p) {
+      const allGot = nodes.every(n => n.classList.contains('got'));
+      nodes.forEach(n => n.querySelector('.act').classList.remove('celebrate'));
+      if (mode === 4 && p > 0.90 && !allGot) {
+        ph.querySelector('.it.cur .act')?.classList.add('celebrate');
+      }
+    }
+
     function refreshStats() {
+      const total = ITEMS.length;
       const got = nodes.filter(n => n.classList.contains('got')).length;
       const picked = nodes.filter(n => n.classList.contains('picked')).length;
+      const allGot = got === total;
       nodes.forEach(n => n.classList.remove('cur'));
       (nodes.find(n => !n.classList.contains('got')) || nodes[0]).classList.add('cur');
+      ph.classList.toggle('all-done', allGot);
 
       if (mode === 0) { $('ph-count').textContent = '0 items'; $('ph-prog').style.width = '0%'; }
-      else if (mode === 1) { $('ph-count').textContent = picked + ' added'; $('ph-prog').style.width = (picked / 8 * 100) + '%'; }
-      else if (mode === 2) { $('ph-count').textContent = '8 items'; $('ph-prog').style.width = '100%'; }
-      else if (mode === 3) { $('ph-count').textContent = got + ' of 8'; $('ph-prog').style.width = (got / 8 * 100) + '%'; }
-      else { $('ph-count').textContent = (got + 1) + ' of 8'; $('ph-prog').style.width = (got / 8 * 100) + '%'; }
+      else if (mode === 1) { $('ph-count').textContent = picked + ' added'; $('ph-prog').style.width = (picked / total * 100) + '%'; }
+      else if (mode === 2) { $('ph-count').textContent = total + ' items'; $('ph-prog').style.width = '100%'; }
+      else if (mode === 3) { $('ph-count').textContent = got + ' of ' + total; $('ph-prog').style.width = (got / total * 100) + '%'; }
+      else {
+        $('ph-count').textContent = allGot ? (total + ' of ' + total + ' ✓') : ((got + 1) + ' of ' + total);
+        $('ph-prog').style.width = (got / total * 100) + '%';
+      }
+      syncCelebrate(lastTourP);
     }
 
     function setMode(m) {
@@ -1270,29 +1295,50 @@
         nodes.forEach(n => { n.classList.remove('got', 'picked'); n.querySelector('.plus').textContent = '+'; });
       }
       if (m === 1) {
-        nodes.forEach(n => { n.classList.remove('got', 'picked'); n.querySelector('.plus').textContent = '+'; });
-        let idx = 0;
-        autoPick = setInterval(() => {
-          if (idx < nodes.length) {
-            nodes[idx].classList.add('picked');
-            nodes[idx].querySelector('.plus').textContent = '✓';
-            idx++; refreshStats();
-          } else clearInterval(autoPick);
-        }, 210);
+        nodes.forEach(n => n.classList.remove('got'));
+        const alreadyPicked = nodes.some(n => n.classList.contains('picked'));
+        if (!alreadyPicked) {
+          if (REDUCED_MOTION) {
+            nodes.forEach(n => { n.classList.add('picked'); n.querySelector('.plus').textContent = '✓'; });
+          } else {
+            let idx = 0;
+            autoPick = setInterval(() => {
+              if (idx < nodes.length) {
+                nodes[idx].classList.add('picked');
+                nodes[idx].querySelector('.plus').textContent = '✓';
+                idx++; refreshStats();
+              } else clearInterval(autoPick);
+            }, 210);
+          }
+        }
       }
       if (m === 2) {
         nodes.forEach(n => { n.classList.remove('got'); n.classList.add('picked'); n.querySelector('.plus').textContent = '✓'; });
       }
       if (m === 3) {
         let count = nodes.filter(n => n.classList.contains('got')).length;
-        autoGrab = setInterval(() => {
-          if (count < 3) {
+        if (REDUCED_MOTION) {
+          while (count < 3) {
             const next = nodes.find(n => !n.classList.contains('got'));
-            if (next) { next.classList.add('got'); count++; refreshStats(); }
-          } else clearInterval(autoGrab);
-        }, 850);
+            if (!next) break;
+            next.classList.add('got'); count++;
+          }
+        } else {
+          autoGrab = setInterval(() => {
+            if (count < 3) {
+              const next = nodes.find(n => !n.classList.contains('got'));
+              if (next) { next.classList.add('got'); count++; refreshStats(); }
+            } else clearInterval(autoGrab);
+          }, 850);
+        }
       }
       refreshStats();
+    }
+
+    function applyPhoneTransform(p) {
+      const tilt = REDUCED_MOTION ? 0 : Math.sin(p * Math.PI * 2) * 2.2;
+      const bobY = REDUCED_MOTION ? 0 : Math.sin(p * Math.PI * 4) * -6;
+      ph.style.transform = `translateY(${bobY}px) rotate(${tilt}deg) scale(${phoneScale})`;
     }
 
     function onScroll() {
@@ -1303,30 +1349,21 @@
       const tour = $('tour'), rect = tour.getBoundingClientRect();
       const span = Math.max(1, tour.offsetHeight - innerHeight);
       const p = Math.max(0, Math.min(0.9999, -rect.top / span));
+      lastTourP = p;
 
       $('stage-fill').style.width = (p * 100) + '%';
       $('ring1').style.transform = `translate3d(${-p * 60}px, ${p * 36}px, 0) scale(${1 + p * 0.08})`;
       $('ring2').style.transform = `translate3d(${p * 48}px, ${-p * 28}px, 0) scale(${1 - p * 0.05})`;
-      const tilt = Math.sin(p * Math.PI * 2) * 2.2;
-      const bobY = Math.sin(p * Math.PI * 4) * -6;
-      ph.style.transform = `translateY(${bobY}px) rotate(${tilt}deg)`;
 
-      const prevMode = mode;
       const nextMode = Math.min(4, Math.floor(p * 5));
       setMode(nextMode);
       // On mobile, slide away top app bar during Catalog/List/Shop/Focus to give more space to the mockup
       const pinEl = document.querySelector('.pin');
       const shouldHideNav = innerWidth <= 900 && nextMode >= 1;
-      const navChanged = pinEl.classList.contains('nav-away') !== shouldHideNav;
       pinEl.classList.toggle('nav-away', shouldHideNav);
-      if (innerWidth <= 900 && (mode !== prevMode || navChanged)) requestAnimationFrame(fitPhone);
-
-      // Subtle Focus Mode Grab tick celebration right as user approaches Voice section!
-      const curAct = ph.querySelector('.it.cur .act');
-      if (curAct) {
-        if (p > 0.90) curAct.classList.add('celebrate');
-        else curAct.classList.remove('celebrate');
-      }
+      fitPhone();
+      applyPhoneTransform(p);
+      syncCelebrate(p);
     }
 
     function fitPhone() {
@@ -1334,16 +1371,18 @@
       if (small) {
         const navHidden = document.querySelector('.pin').classList.contains('nav-away');
         const sayCol = document.querySelector('.say-col');
-        const usedH = sayCol ? sayCol.getBoundingClientRect().height : 96;
-        const topChrome = navHidden ? 38 : 88;
-        const availH = Math.max(360, innerHeight - usedH - topChrome);
-        const availW = innerWidth - 26;
-        const zH = availH / 682;
-        const zW = availW / 332;
-        ph.style.zoom = Math.min(1.06, Math.max(0.62, Math.min(zH, zW)));
+        const usedH = sayCol ? sayCol.getBoundingClientRect().height : 84;
+        // Include stage-grid padding (top+bottom), gap, bob (±6px), and 2.2° rotation box growth
+        const topChrome = navHidden ? 48 : 84;
+        const availH = Math.max(160, innerHeight - usedH - topChrome);
+        const availW = Math.max(160, innerWidth - 36);
+        phoneScale = Math.min(1.06, Math.max(0.38, Math.min(availH / 682, availW / 332)));
       } else {
-        ph.style.zoom = Math.min(1, Math.max(0.65, (innerHeight - 96) / 682));
+        const availH = Math.max(240, innerHeight - 112);
+        phoneScale = Math.min(1, Math.max(0.55, availH / 682));
       }
+      ph.style.zoom = '';
+      applyPhoneTransform(lastTourP);
     }
 
     function jumpToStage(idx) {
@@ -1386,42 +1425,59 @@
     };
     const vLangOrder = ['en', 'ta', 'hi'];
     const vBtns = [...document.querySelectorAll('.voice-langs button')];
-    let vTimer, vCycle = null, vStarted = false;
+    let vTimer = null, vCycle = null, vStarted = false, vUserPicked = false, vInView = false, vIdx = 0;
     function showVoice(lang) {
       clearInterval(vTimer);
       vBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.l === lang));
       const data = VOICE[lang];
       const wave = $('voice-wave');
-      wave.classList.add('listening');
-      const words = data.phrase.split(' ');
-      let i = 0; $('heard').textContent = '';
-      vTimer = setInterval(() => {
-        $('heard').textContent += (i ? ' ' : '') + words[i++];
-        if (i >= words.length) {
-          clearInterval(vTimer);
-          wave.classList.remove('listening');
-        }
-      }, 175);
+      if (REDUCED_MOTION) {
+        wave.classList.remove('listening');
+        $('heard').textContent = data.phrase;
+      } else {
+        wave.classList.add('listening');
+        const words = data.phrase.split(' ');
+        let i = 0; $('heard').textContent = '';
+        vTimer = setInterval(() => {
+          $('heard').textContent += (i ? ' ' : '') + words[i++];
+          if (i >= words.length) {
+            clearInterval(vTimer);
+            wave.classList.remove('listening');
+          }
+        }, 175);
+      }
       $('voice-parsed').innerHTML = data.items.map(([n, q, img]) =>
         `<div class="vp-item"><img src="${img}" alt=""><div><strong>${n}</strong><span>${q}</span></div><span class="vp-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>`
       ).join('');
     }
+    function stopVoiceCycle() { clearInterval(vCycle); vCycle = null; }
+    function startVoiceCycle() {
+      if (REDUCED_MOTION || vUserPicked || vCycle || document.hidden) return;
+      vCycle = setInterval(() => {
+        vIdx = (vIdx + 1) % vLangOrder.length;
+        showVoice(vLangOrder[vIdx]);
+      }, 3600);
+    }
     vBtns.forEach(b => b.onclick = () => {
-      clearInterval(vCycle); vCycle = null;
+      vUserPicked = true; vStarted = true;
+      stopVoiceCycle();
       showVoice(b.dataset.l);
     });
     const vIO = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !vStarted) {
-        vStarted = true;
-        let idx = 0;
-        showVoice(vLangOrder[idx]);
-        vCycle = setInterval(() => {
-          idx = (idx + 1) % vLangOrder.length;
-          showVoice(vLangOrder[idx]);
-        }, 3600);
+      vInView = entries[0].isIntersecting;
+      if (vInView && !vUserPicked) {
+        if (!vStarted) { vStarted = true; showVoice(vLangOrder[vIdx]); }
+        startVoiceCycle();
+      } else {
+        stopVoiceCycle();
       }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
     vIO.observe($('voice'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopVoiceCycle();
+      else if (vInView && !vUserPicked) startVoiceCycle();
+    });
+    if (REDUCED_MOTION) showVoice('en');
 
     // 4. Two-Way Animated Family Sync Story (Home adds -> Store grabs -> Home sees bought + "Couldn't find" push alert!)
     const SYNC_ITEMS = [
@@ -1469,17 +1525,52 @@
       bState.textContent = 'Home → Store syncing';
     }
 
+    let syncTimers = [], syncLoop = null, syncInView = false;
+    function syncLater(fn, ms) { syncTimers.push(setTimeout(fn, ms)); }
+    function stopSync() {
+      syncTimers.forEach(clearTimeout);
+      syncTimers = [];
+      clearInterval(syncLoop);
+      syncLoop = null;
+    }
+
+    function applySyncSnapshot() {
+      resetSyncRows();
+      homeRows.forEach(r => r.classList.add('in'));
+      storeRows.forEach(r => r.classList.add('in'));
+      storeRows[0].classList.add('bought');
+      storeRows[0].querySelector('.sm-pill').className = 'sm-pill done';
+      storeRows[0].querySelector('.sm-pill').textContent = 'Done';
+      homeRows[0].classList.add('bought');
+      homeRows[0].querySelector('.sm-sub').textContent = 'Grabbed by Arun ✓';
+      homeRows[0].querySelector('.sm-pill').className = 'sm-pill done';
+      homeRows[0].querySelector('.sm-pill').textContent = 'Bought';
+      storeRows[1].classList.add('missing');
+      storeRows[1].querySelector('.sm-pill').className = 'sm-pill miss';
+      storeRows[1].querySelector('.sm-pill').textContent = 'Not found';
+      homeRows[1].classList.add('missing');
+      homeRows[1].querySelector('.sm-sub').textContent = 'Flagged at store';
+      homeRows[1].querySelector('.sm-pill').className = 'sm-pill miss';
+      homeRows[1].querySelector('.sm-pill').textContent = 'Alert';
+      pushBanner.classList.add('show');
+      $('sync-home-lbl').textContent = '1 alert';
+      $('sync-store-lbl').textContent = '1 grabbed';
+      bState.textContent = 'Real-time two-way sync';
+    }
+
     function runSyncDemo() {
+      syncTimers.forEach(clearTimeout);
+      syncTimers = [];
       resetSyncRows();
       // Beat 1: Priya adds all 3 items at home -> pulse forwards -> Arun sees them live
       SYNC_ITEMS.forEach((_, idx) => {
         const t = idx * 820;
-        setTimeout(() => { homeRows[idx].classList.add('in'); sendPulse('fwd'); }, t + 200);
-        setTimeout(() => { storeRows[idx].classList.add('in'); }, t + 560);
+        syncLater(() => { homeRows[idx].classList.add('in'); sendPulse('fwd'); }, t + 200);
+        syncLater(() => { storeRows[idx].classList.add('in'); }, t + 560);
       });
 
       // Beat 2: Arun grabs Fresh Milk -> pulse backwards -> Priya sees Milk crossed off!
-      setTimeout(() => {
+      syncLater(() => {
         bState.textContent = 'Store → Home · Grabbed';
         $('sync-store-lbl').textContent = '1 grabbed';
         storeRows[0].classList.add('bought');
@@ -1487,7 +1578,7 @@
         storeRows[0].querySelector('.sm-pill').textContent = 'Done';
         sendPulse('rev');
       }, 3300);
-      setTimeout(() => {
+      syncLater(() => {
         homeRows[0].classList.add('bought');
         homeRows[0].querySelector('.sm-sub').textContent = 'Grabbed by Arun ✓';
         homeRows[0].querySelector('.sm-pill').className = 'sm-pill done';
@@ -1496,14 +1587,14 @@
       }, 3820);
 
       // Beat 3: Arun flags Coriander Leaves "Couldn't find" -> alert pulse -> Push notification on Priya's card!
-      setTimeout(() => {
+      syncLater(() => {
         bState.textContent = 'Store → Home · Push Alert';
         storeRows[1].classList.add('missing');
         storeRows[1].querySelector('.sm-pill').className = 'sm-pill miss';
         storeRows[1].querySelector('.sm-pill').textContent = 'Not found';
         sendPulse('alert');
       }, 5100);
-      setTimeout(() => {
+      syncLater(() => {
         homeRows[1].classList.add('missing');
         homeRows[1].querySelector('.sm-sub').textContent = 'Flagged at store';
         homeRows[1].querySelector('.sm-pill').className = 'sm-pill miss';
@@ -1513,15 +1604,23 @@
       }, 5620);
     }
 
-    let syncStarted = false;
+    function startSync() {
+      if (REDUCED_MOTION) { applySyncSnapshot(); return; }
+      if (syncLoop || document.hidden) return;
+      runSyncDemo();
+      syncLoop = setInterval(runSyncDemo, 8800);
+    }
+
     const sIO = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !syncStarted) {
-        syncStarted = true;
-        runSyncDemo();
-        setInterval(runSyncDemo, 8800);
-      }
-    }, { threshold: 0.30 });
+      syncInView = entries[0].isIntersecting;
+      if (syncInView) startSync();
+      else stopSync();
+    }, { threshold: 0.12 });
     sIO.observe($('sync'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopSync();
+      else if (syncInView) startSync();
+    });
 
     // 5. Calm scroll-aware FAQ auto-expand (single active center item + 420ms cooldown; stops once user clicks!)
     const faqSec = $('faq');
@@ -1565,7 +1664,12 @@
         b.type = 'button';
         b.setAttribute('aria-label', 'View ' + it.querySelector('.reel-cap').textContent);
         if (i === 0) b.classList.add('on');
-        b.onclick = () => it.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        b.onclick = () => {
+          const rRect = reel.getBoundingClientRect();
+          const iRect = it.getBoundingClientRect();
+          const target = reel.scrollLeft + (iRect.left - rRect.left) - (reel.clientWidth - it.offsetWidth) / 2;
+          reel.scrollTo({ left: target, behavior: 'smooth' });
+        };
         dotsWrap.appendChild(b);
         return b;
       });
@@ -1575,11 +1679,12 @@
         if (dotRaf) return;
         dotRaf = requestAnimationFrame(() => {
           dotRaf = null;
-          const center = reel.scrollLeft + reel.clientWidth / 2;
+          const rRect = reel.getBoundingClientRect();
+          const center = rRect.left + reel.clientWidth / 2;
           let best = 0, bestDist = Infinity;
           items.forEach((it, i) => {
-            const c = it.offsetLeft + it.offsetWidth / 2;
-            const d = Math.abs(c - center);
+            const ir = it.getBoundingClientRect();
+            const d = Math.abs((ir.left + ir.width / 2) - center);
             if (d < bestDist) { bestDist = d; best = i; }
           });
           rDots.forEach((d, i) => d.classList.toggle('on', i === best));
@@ -1587,35 +1692,67 @@
       }, { passive: true });
 
       const lb = $('lightbox'), lbImg = $('lb-img'), lbCap = $('lb-cap');
-      let curIdx = 0, tx = 0;
-      function openLb(i) {
+      const lbFocusable = [$('lb-close'), $('lb-prev'), $('lb-next')];
+      let curIdx = 0, tx = 0, ty = 0, lastFocus = null, touchActive = false;
+      function setLbImg(i) {
         curIdx = (i + items.length) % items.length;
         const img = items[curIdx].querySelector('img');
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
         lbCap.textContent = `${curIdx + 1} / ${items.length} · ${items[curIdx].querySelector('.reel-cap').textContent}`;
-        lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
+      }
+      function openLb(i) {
+        const wasOpen = lb.classList.contains('open');
+        setLbImg(i);
+        if (!wasOpen) {
+          lastFocus = document.activeElement;
+          const sbw = window.innerWidth - document.documentElement.clientWidth;
+          if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+          document.body.style.overflow = 'hidden';
+          lb.removeAttribute('inert');
+          lb.setAttribute('aria-hidden', 'false');
+          lb.classList.add('open');
+          $('lb-close').focus();
+        }
       }
       function closeLb() {
+        if (!lb.classList.contains('open')) return;
         lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        lb.setAttribute('inert', '');
         document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
       }
       items.forEach((it, i) => it.querySelector('.reel-frame').addEventListener('click', () => openLb(i)));
       $('lb-close').onclick = closeLb;
-      $('lb-prev').onclick = () => openLb(curIdx - 1);
-      $('lb-next').onclick = () => openLb(curIdx + 1);
+      $('lb-prev').onclick = () => setLbImg(curIdx - 1);
+      $('lb-next').onclick = () => setLbImg(curIdx + 1);
       lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
       document.addEventListener('keydown', (e) => {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLb();
-        if (e.key === 'ArrowLeft') openLb(curIdx - 1);
-        if (e.key === 'ArrowRight') openLb(curIdx + 1);
+        else if (e.key === 'ArrowLeft') setLbImg(curIdx - 1);
+        else if (e.key === 'ArrowRight') setLbImg(curIdx + 1);
+        else if (e.key === 'Tab') {
+          const idx = lbFocusable.indexOf(document.activeElement);
+          if (e.shiftKey && idx <= 0) { e.preventDefault(); lbFocusable[lbFocusable.length - 1].focus(); }
+          else if (!e.shiftKey && (idx === -1 || idx === lbFocusable.length - 1)) { e.preventDefault(); lbFocusable[0].focus(); }
+        }
       });
-      lb.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchstart', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        touchActive = true;
+        tx = e.changedTouches[0].clientX;
+        ty = e.changedTouches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener('touchcancel', () => { touchActive = false; }, { passive: true });
       lb.addEventListener('touchend', (e) => {
+        if (!touchActive) return;
+        touchActive = false;
         const dx = e.changedTouches[0].clientX - tx;
-        if (Math.abs(dx) > 48) openLb(curIdx + (dx < 0 ? 1 : -1));
+        const dy = e.changedTouches[0].clientY - ty;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) setLbImg(curIdx + (dx < 0 ? 1 : -1));
       }, { passive: true });
     })();
   </script>
