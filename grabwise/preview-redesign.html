@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrabWise — Interactive Scroll Story Preview | WiselyRise</title>
+  <meta name="description" content="Creative scroll-driven redesign preview for GrabWise — offline-first shared grocery companion." />
+  <link rel="icon" type="image/png" href="assets/icons/app_icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F3F8F4;
+      --bg-soft: #EBF4EE;
+      --surface: #FFFFFF;
+      --ink: #0D2618;
+      --ink-2: #4A6355;
+      --ink-3: #7A9184;
+      --line: #DAE7DE;
+      --leaf: #197A4B;
+      --leaf-dark: #105535;
+      --leaf-bright: #22C574;
+      --leaf-soft: rgba(25, 122, 75, 0.10);
+      --gold: #F2B705;
+      --gold-soft: #FEF5D7;
+      --gold-ink: #7A4306;
+      --chilli: #D6402E;
+      --chilli-soft: #FCEBE8;
+      --deep: linear-gradient(155deg, #0D2E1D 0%, #091D13 56%, #145437 100%);
+      --nav-bg: rgba(243, 248, 244, 0.84);
+      --shadow-sm: 0 4px 14px rgba(13, 38, 24, 0.06);
+      --shadow-md: 0 18px 42px rgba(13, 38, 24, 0.10), 0 3px 10px rgba(13, 38, 24, 0.04);
+      --shadow-lg: 0 34px 80px rgba(10, 32, 20, 0.20), 0 10px 26px rgba(10, 32, 20, 0.08);
+      --f-disp: 'Bricolage Grotesque', 'Outfit', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+      --f-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+    }
+
+    body.dark {
+      --bg: #0B150F;
+      --bg-soft: #101E16;
+      --surface: #15251C;
+      --ink: #E8F3EC;
+      --ink-2: #9EB5A7;
+      --ink-3: #6C8677;
+      --line: #233C2E;
+      --leaf: #29A86B;
+      --leaf-dark: #1E8A56;
+      --leaf-soft: rgba(41, 168, 107, 0.15);
+      --gold-soft: rgba(242, 183, 5, 0.14);
+      --gold-ink: #FCD34D;
+      --chilli-soft: rgba(214, 64, 46, 0.18);
+      --nav-bg: rgba(11, 21, 15, 0.84);
+      --shadow-sm: 0 4px 14px rgba(0,0,0,0.3);
+      --shadow-md: 0 18px 42px rgba(0,0,0,0.38);
+      --shadow-lg: 0 34px 80px rgba(0,0,0,0.52);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+    body {
+      font-family: var(--f-body); background: var(--bg); color: var(--ink);
+      line-height: 1.56; -webkit-font-smoothing: antialiased;
+      max-width: 100%; overflow-x: clip;
+    }
+    h1, h2, h3, h4 { font-family: var(--f-disp); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ============ SCROLL PROGRESS BAR ("CART PROGRESS") ============ */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #197A4B, #22C574, #F2B705);
+      z-index: 100; transition: width 0.06s linear;
+    }
+
+    /* ============ NAVBAR ============ */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 12px rgba(13,38,24,0.18); }
+    .brand-txt { font-family: var(--f-disp); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .brand-txt span { color: var(--leaf); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--leaf); }
+    .nav-r { display: flex; align-items: center; gap: 8px; }
+    .pill-cart-pct {
+      font-size: 11.5px; font-weight: 700; color: var(--leaf);
+      background: var(--leaf-soft); padding: 6px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); display: grid; place-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 700;
+      border: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn-primary {
+      background: var(--leaf); color: #fff;
+      box-shadow: 0 12px 28px rgba(25,122,75,0.30);
+    }
+    .btn-primary:hover { background: var(--leaf-dark); transform: translateY(-2px); }
+    .btn-ghost-l {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    }
+    .btn-ghost-l:hover { border-color: var(--leaf); color: var(--leaf); }
+
+    /* ============ HERO WITH SCROLL-REACTIVE 3D PHONE ============ */
+    .hero {
+      position: relative; overflow: hidden; padding: 52px 0 76px;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(34,197,116,0.14) 0%, transparent 45%),
+        radial-gradient(circle at 14% 78%, rgba(242,183,5,0.10) 0%, transparent 38%),
+        var(--bg);
+    }
+    #gravity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .hero-fade { position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(transparent, var(--bg)); z-index: 2; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 4; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+    .hero-grid > * { min-width: 0; }
+
+    .lang-row {
+      display: inline-flex; padding: 4px; gap: 3px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: .15s;
+    }
+    .lang-btn.active { background: var(--ink); color: var(--bg); }
+
+    .hero h1 {
+      font-size: clamp(42px, 5.8vw, 72px); font-weight: 800;
+      line-height: 0.98; letter-spacing: -0.045em; margin-bottom: 22px;
+    }
+    .hero h1 .green { color: var(--leaf); }
+    .hero h1 .mark {
+      position: relative; display: inline-block; z-index: 1;
+    }
+    .hero h1 .mark::after {
+      content: ""; position: absolute; left: -2px; right: -2px; bottom: 5px; height: 13px;
+      background: rgba(242, 183, 5, 0.42); border-radius: 6px; z-index: -1;
+      transform: rotate(-1.2deg);
+    }
+    .hero-lead { font-size: 18px; color: var(--ink-2); max-width: 500px; margin-bottom: 26px; font-weight: 500; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-trust { font-size: 13px; font-weight: 600; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22,163,74,0.18); animation: pulse 2.2s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.7; } }
+
+    /* Hero 3D floating stage */
+    .hero-stage { position: relative; height: 520px; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
+    .hero-phone-main {
+      width: 262px; border-radius: 40px; padding: 8px;
+      background: linear-gradient(155deg, #2D4035, #0B140F);
+      box-shadow: var(--shadow-lg);
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative; z-index: 4;
+    }
+    .hero-phone-main .scr { border-radius: 32px; overflow: hidden; background: #fff; }
+    .hero-phone-main img { width: 100%; display: block; }
+    .hero-phone-side {
+      position: absolute; width: 196px; border-radius: 32px; padding: 6px;
+      background: linear-gradient(155deg, #2D4035, #0B140F);
+      box-shadow: var(--shadow-md);
+      will-change: transform; z-index: 2;
+    }
+    .hero-phone-side .scr { border-radius: 26px; overflow: hidden; background: #fff; }
+    .hero-phone-side.left { left: 10px; top: 82px; }
+    .hero-phone-side.right { right: 10px; top: 108px; }
+
+    /* Floating live micro-chips around hero phone */
+    .float-chip {
+      position: absolute; z-index: 8;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 7px;
+      white-space: nowrap;
+      animation: bob 4.5s ease-in-out infinite;
+    }
+    .float-chip.c1 { top: -8px; left: 12px; }
+    .float-chip.c2 { bottom: -10px; right: 4px; animation-delay: -1.8s; }
+    .float-chip.c3 { bottom: 38px; left: -18px; animation-delay: -3.1s; background: var(--gold); color: #0D2618; border-color: var(--gold); }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    /* ============ DUAL OPPOSITE-DIRECTION PRODUCE MARQUEE ============ */
+    .marquee-band {
+      padding: 20px 0; background: var(--deep); overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: grid; gap: 12px;
+    }
+    .mq-row { display: flex; width: max-content; gap: 12px; }
+    .mq-row.fwd { animation: mqFwd 32s linear infinite; }
+    .mq-row.rev { animation: mqRev 36s linear infinite; }
+    @keyframes mqFwd { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes mqRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .mq-chip {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px 7px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+      color: #ECF7F0; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .mq-chip img { width: 28px; height: 28px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
+    .mq-chip em { font-style: normal; color: #FCD34D; font-weight: 700; }
+
+    /* ============ SECTION 2: CHAOS -> CALM SCROLL MORPH ============ */
+    .morph-section {
+      position: relative;
+      height: 1220px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .morph-sticky {
+      position: sticky; top: 64px; height: min(760px, calc(100vh - 64px));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; overflow: hidden;
+    }
+    .morph-kicker {
+      font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--leaf); margin-bottom: 10px;
+    }
+    .morph-title {
+      font-size: clamp(28px, 4.2vw, 48px); font-weight: 800; letter-spacing: -0.04em;
+      text-align: center; line-height: 1.08; margin-bottom: 10px;
+    }
+    .morph-sub {
+      font-size: 15.5px; color: var(--ink-2); text-align: center; margin-bottom: 26px;
+      max-width: 520px;
+    }
+    .morph-stage {
+      position: relative; width: 100%; max-width: 560px; height: 340px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .chaos-bubble {
+      position: absolute; padding: 12px 16px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 13.5px; font-weight: 600; color: var(--ink);
+      box-shadow: var(--shadow-md); max-width: 240px;
+      will-change: transform, opacity;
+      transition: opacity 0.1s linear;
+    }
+    .chaos-bubble.bad { background: var(--chilli-soft); border-color: rgba(214,64,46,0.3); color: #8A2216; }
+    .chaos-bubble small { display: block; font-size: 10.5px; opacity: 0.7; margin-top: 2px; }
+    .calm-card {
+      position: relative; width: 100%; max-width: 390px;
+      background: var(--surface); border: 1.5px solid var(--leaf);
+      border-radius: 26px; padding: 18px;
+      box-shadow: 0 30px 70px rgba(25, 122, 75, 0.20);
+      will-change: transform, opacity;
+      z-index: 6;
+    }
+    .calm-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--ink);
+    }
+    .calm-hdr span.sync { font-size: 11px; color: var(--leaf); background: var(--leaf-soft); padding: 4px 10px; border-radius: 999px; }
+    .calm-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px 10px; border-radius: 14px; background: var(--bg);
+      margin-bottom: 8px; border: 1px solid var(--line);
+    }
+    .calm-row:last-child { margin-bottom: 0; }
+    .calm-row img { width: 38px; height: 38px; object-fit: contain; background: #fff; border-radius: 9px; padding: 3px; }
+    .calm-row div { flex: 1; font-size: 13px; font-weight: 700; }
+    .calm-row small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-2); }
+    .calm-badge { font-size: 10.5px; font-weight: 800; background: var(--gold-soft); color: var(--gold-ink); padding: 3px 8px; border-radius: 99px; }
+    .morph-hint {
+      margin-top: 22px; font-size: 12.5px; font-weight: 700; color: var(--ink-3);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ============ SECTION 3: OFFLINE AISLE TAP CHALLENGE ============ */
+    .challenge-sec { padding: 86px 0; background: var(--bg); }
+    .challenge-card {
+      background: var(--deep); color: #FFFFFF;
+      border-radius: 32px; padding: 44px;
+      display: grid; grid-template-columns: 1fr 0.95fr; gap: 38px; align-items: center;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .signal-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(214, 64, 46, 0.22); border: 1px solid rgba(255, 130, 115, 0.45);
+      color: #FECACA; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .challenge-card h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 12px; }
+    .challenge-card p { color: rgba(232,245,236,0.82); font-size: 15.5px; margin-bottom: 18px; }
+    .challenge-status {
+      font-family: var(--f-disp); font-size: 20px; font-weight: 800; color: #FCD34D;
+      min-height: 30px;
+    }
+    .mini-phone {
+      background: #FFFFFF; color: #0D2618; border-radius: 26px; padding: 14px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.40);
+    }
+    .mini-hdr { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #4A6355; padding: 2px 4px 10px; }
+    .mini-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      padding: 10px 12px; border-radius: 14px; margin-bottom: 8px;
+      background: #F4F9F5; border: 1.5px solid #DFECE2; transition: transform .16s, background .2s, border-color .2s;
+    }
+    .mini-item:hover { border-color: #197A4B; }
+    .mini-item.checked { background: #E3F5EB; border-color: #197A4B; transform: scale(0.985); }
+    .mini-item img { width: 38px; height: 38px; object-fit: contain; background: #fff; border-radius: 9px; padding: 3px; }
+    .mini-item .info { flex: 1; font-size: 13.5px; font-weight: 700; }
+    .mini-item.checked .info { text-decoration: line-through; opacity: 0.65; }
+    .mini-item .info small { display: block; font-size: 11px; color: #5D7063; font-weight: 600; }
+    .mini-chk {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #197A4B; color: #fff; display: grid; place-items: center;
+      font-size: 14px; font-weight: 800; transition: transform .2s;
+    }
+    .mini-item.checked .mini-chk { transform: scale(1.1); background: #105535; }
+    .mini-reset {
+      width: 100%; margin-top: 6px; padding: 9px; border-radius: 12px;
+      border: 1px dashed #BBD2C3; background: transparent; color: #4A6355;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* ============ SECTION 4: STICKY STORY + VOICE PLAYGROUND ============ */
+    .story-sec { padding: 84px 0; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-hd { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--leaf-soft); color: var(--leaf);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .sec-title { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -0.036em; line-height: 1.08; margin-bottom: 12px; }
+    .sec-sub { font-size: 16px; color: var(--ink-2); }
+
+    .story-grid { display: grid; grid-template-columns: 1fr 0.85fr; gap: 48px; align-items: start; }
+    .story-steps { display: grid; gap: 18px; }
+    .step-card {
+      padding: 26px 28px; border-radius: 24px;
+      background: var(--surface); border: 1.5px solid var(--line);
+      cursor: pointer; transition: border-color .22s, box-shadow .22s, transform .22s;
+    }
+    .step-card.active {
+      border-color: var(--leaf); box-shadow: var(--shadow-md); transform: translateX(6px);
+    }
+    .step-num { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: var(--leaf); text-transform: uppercase; margin-bottom: 6px; }
+    .step-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .step-card p { font-size: 14.5px; color: var(--ink-2); }
+    .voice-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .v-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    }
+    .v-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .sticky-phone-wrap { position: sticky; top: 96px; display: flex; justify-content: center; }
+    .story-phone {
+      width: 300px; border-radius: 44px; padding: 11px;
+      background: linear-gradient(155deg, #2D4035, #0B140F);
+      box-shadow: var(--shadow-lg);
+    }
+    .story-scr {
+      border-radius: 34px; overflow: hidden; background: #F4F9F5;
+      aspect-ratio: 900 / 1918; position: relative;
+    }
+    .story-scr img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.03); transition: opacity .35s ease, transform .35s ease;
+    }
+    .story-scr img.show { opacity: 1; transform: scale(1); }
+
+    /* ============ SECTION 5: FANNED REAL SCREENSHOT REEL ============ */
+    .reel-sec { padding: 84px 0; background: var(--bg); }
+    .reel {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+      perspective: 1200px;
+    }
+    .reel-item { display: flex; flex-direction: column; gap: 10px; transition: transform .28s ease; }
+    .reel-item:nth-child(odd) { transform: translateY(10px) rotate(-1deg); }
+    .reel-item:nth-child(even) { transform: translateY(-6px) rotate(1deg); }
+    .reel-item:hover { transform: translateY(-12px) rotate(0deg) scale(1.04); z-index: 6; }
+    .reel-frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+    .reel-cap { text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    @media (max-width: 1060px) {
+      .reel { display: flex; overflow-x: auto; gap: 14px; padding: 12px 4px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .reel::-webkit-scrollbar { display: none; }
+      .reel-item { flex: 0 0 220px; scroll-snap-align: center; transform: none !important; }
+    }
+
+    /* ============ SECTION 6: SLOT-ROLL 8-CHAR PRIVACY SYNC ============ */
+    .sync-sec { padding: 0 0 84px; background: var(--bg); }
+    .sync-box {
+      background: var(--deep); color: #fff; border-radius: 32px; padding: 48px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .sync-box h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin: 12px 0; }
+    .sync-box p { color: rgba(232,245,236,0.82); font-size: 15.5px; margin-bottom: 18px; }
+    .sync-ul { display: grid; gap: 10px; font-size: 14px; color: #E8F5EC; }
+    .sync-ul div { display: flex; gap: 10px; }
+    .code-slot {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px; padding: 30px 20px; text-align: center;
+    }
+    .slot-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 18px 0 14px; }
+    .slot-tile {
+      width: 34px; height: 48px; border-radius: 10px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      display: grid; place-items: center; font-family: ui-monospace, monospace;
+      font-size: 21px; font-weight: 800; color: #FFFFFF;
+      transition: transform .22s ease;
+    }
+    .slot-tile.flip { transform: rotateX(360deg) scale(1.08); background: rgba(242,183,5,0.26); color: #FCD34D; }
+    .roll-btn {
+      padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 13.5px; font-weight: 700;
+    }
+    .roll-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* ============ SECTION 7: INTERACTIVE FAMILY COST PRICING ============ */
+    .price-sec { padding: 84px 0; background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fam-toggle {
+      display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      margin-top: 18px;
+    }
+    .fam-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .fam-btn.active { background: var(--ink); color: var(--bg); }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 920px; margin: 0 auto; }
+    .p-card {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 28px;
+      padding: 34px; box-shadow: var(--shadow-sm);
+    }
+    .p-card.pro {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--surface) 46%);
+      box-shadow: var(--shadow-md);
+    }
+    .p-big { font-family: var(--f-disp); font-size: 48px; font-weight: 800; letter-spacing: -0.04em; margin: 8px 0 4px; }
+    .p-big small { font-size: 16px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+    .p-calc { font-size: 13.5px; font-weight: 800; color: var(--leaf); margin-bottom: 14px; }
+    .p-ul { list-style: none; display: grid; gap: 11px; margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+    .p-ul li { display: flex; gap: 10px; }
+    .p-ul li::before { content: "✓"; color: var(--leaf); font-weight: 800; }
+    .p-ul strong { color: var(--ink); }
+
+    /* ============ FAQ + CTA + FOOTER ============ */
+    .faq-sec { padding: 80px 0; background: var(--bg); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
+    details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+    details.faq[open] { border-color: var(--leaf); }
+    details.faq summary {
+      font-family: var(--f-disp); font-size: 16.5px; font-weight: 700; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--leaf); font-size: 22px; line-height: 1; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); }
+
+    .cta-band { background: var(--deep); color: #fff; text-align: center; padding: 84px 24px; }
+    .cta-band h2 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.04em; max-width: 700px; margin: 0 auto 14px; line-height: 1.06; }
+    .cta-band p { color: rgba(232,245,236,0.82); font-size: 17px; margin: 0 auto 28px; max-width: 500px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 40px 0 28px; font-size: 13.5px; color: var(--ink-2); }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600; }
+    .foot-links a:hover { color: var(--leaf); }
+
+    .sticky-mob {
+      display: none; position: fixed; inset: auto 0 0 0; z-index: 70;
+      padding: 10px 14px 14px; background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line); gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .pill-cart-pct { display: none; }
+      .hero-grid, .challenge-card, .story-grid, .sync-box, .price-grid { grid-template-columns: 1fr; }
+      .hero-stage { height: 420px; }
+      .hero-phone-main { width: 224px; }
+      .hero-phone-side { width: 158px; }
+      .hero-phone-side.left { left: 4px; top: 72px; }
+      .hero-phone-side.right { right: 4px; top: 90px; }
+      .float-chip.c3 { display: none; }
+      .sticky-phone-wrap { position: static; margin-top: 12px; }
+      .challenge-card, .sync-box { padding: 30px 22px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .nav-r .btn-sm { display: none; }
+      .hero { padding: 28px 0 50px; }
+      .hero-ctas .btn { width: 100%; }
+      .float-chip.c1 { top: 10px; left: 4px; font-size: 11px; padding: 6px 10px; }
+      .float-chip.c2 { bottom: 18px; right: 4px; font-size: 11px; padding: 6px 10px; }
+      .morph-section { height: 1080px; }
+      .morph-stage { height: 320px; }
+      .slot-tile { width: 29px; height: 40px; font-size: 16px; }
+      .slot-row { gap: 4px; }
+      .sticky-mob { display: flex; }
+      .sticky-mob .btn { flex: 1; padding: 11px 12px; font-size: 13.5px; }
+      body { padding-bottom: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scroll-bar"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">
+        <img src="assets/icons/app_icon.png" alt="GrabWise" />
+        <span class="brand-txt">Grab<span>Wise</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#morph">Why</a></li>
+        <li><a href="#challenge">Try Offline</a></li>
+        <li><a href="#story">How It Works</a></li>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-r">
+        <span class="pill-cart-pct" id="cart-pct">🛒 0% read</span>
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">Get App →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO: GRAVITY CANVAS + SCROLL-REACTIVE 3D REAL PHONES -->
+  <section class="hero" id="top">
+    <canvas id="gravity-canvas" aria-hidden="true"></canvas>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <div class="lang-row">
+            <button class="lang-btn active" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            <button class="lang-btn" data-lang="hi">हिन्दी</button>
+          </div>
+          <h1 id="hero-h1">
+            Stop calling home<br>from <span class="green">aisle 4.</span><br>
+            Shop <span class="mark">together.</span>
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            460+ visual groceries, voice dictation in English, Tamil &amp; Hindi, and a calm offline Shop Mode — zero ads, zero clutter.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">▶ Download on Google Play</a>
+            <a class="btn btn-ghost-l" href="#challenge">Try 5-Second Demo ↓</a>
+          </div>
+          <div class="hero-trust">
+            <span><i class="live-dot"></i> Free on 1 device forever</span>
+            <span>· 9 store packs</span>
+            <span>· Offline-first</span>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <div class="float-chip c1">● Synced from Home</div>
+          <div class="float-chip c2">Zero Ads · 0 Bars OK</div>
+          <div class="float-chip c3">★ Exact Brand</div>
+
+          <div class="hero-phone-side left" id="hp-left">
+            <div class="scr"><img src="assets/screens_raw/list_cleaned_900x1918.png" alt="List Mode" /></div>
+          </div>
+          <div class="hero-phone-main" id="hp-main">
+            <div class="scr"><img src="assets/screens_raw/shop_cleaned_900x1918.png" alt="Shop Mode" /></div>
+          </div>
+          <div class="hero-phone-side right" id="hp-right">
+            <div class="scr"><img src="assets/screens_raw/focus_cleaned_900x1918.png" alt="Focus Mode" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DUAL OPPOSITE-DIRECTION PRODUCE MARQUEE -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="mq-row fwd" id="mq-top"></div>
+    <div class="mq-row rev" id="mq-bot"></div>
+  </div>
+
+  <!-- 3. SCROLL-DRIVEN CHAOS -> CALM MORPH -->
+  <section class="morph-section" id="morph">
+    <div class="morph-sticky">
+      <div class="morph-kicker">Scroll To See It Happen</div>
+      <h2 class="morph-title" id="morph-title">From scattered chats<br>to one calm list.</h2>
+      <p class="morph-sub">No more digging through 40 messages while holding a shopping basket.</p>
+
+      <div class="morph-stage">
+        <div class="chaos-bubble bad" id="cb1" style="top:10px;left:0px;">“get atta 5kg.. exact brand NOT brown pack!”<small>9:14 AM · Chat</small></div>
+        <div class="chaos-bubble" id="cb2" style="top:40px;right:0px;">“did u pick coriander?? 🌿”<small>10:02 AM · Missed call</small></div>
+        <div class="chaos-bubble bad" id="cb3" style="bottom:32px;left:12px;">“Call me when u reach the supermarket 😭”<small>10:15 AM · Chat</small></div>
+        <div class="chaos-bubble" id="cb4" style="bottom:14px;right:8px;">“which tomatoes did we need again?”<small>10:21 AM · Sticky note</small></div>
+
+        <div class="calm-card" id="calm-card">
+          <div class="calm-hdr">
+            <span>🛒 GrabWise · Ready to Shop</span>
+            <span class="sync">● Live Synced</span>
+          </div>
+          <div class="calm-row">
+            <img src="assets/staples/wheat_atta.png" alt="" />
+            <div>Chakki Atta · 5 kg<small>Supermarket</small></div>
+            <span class="calm-badge">Exact</span>
+          </div>
+          <div class="calm-row">
+            <img src="assets/vegetables/tomato.png" alt="" />
+            <div>Country Tomato · 1 kg<small>Farmers Market</small></div>
+          </div>
+          <div class="calm-row">
+            <img src="assets/vegetables/coriander_leaves.png" alt="" />
+            <div>Coriander Leaves · 1 bunch<small>Farmers Market</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="morph-hint" id="morph-hint">↓ Keep scrolling to collapse the chaos</div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE "ZERO-SIGNAL BASEMENT AISLE" TAP CHALLENGE -->
+  <section class="challenge-sec" id="challenge">
+    <div class="wrap">
+      <div class="challenge-card">
+        <div>
+          <div class="signal-pill">⚠ Signal: 0 Bars · Basement Aisle</div>
+          <h2>Tap all 4 items.<br>Feel the speed.</h2>
+          <p>GrabWise is offline-first. Check items off with your thumb — zero spinners, zero loading, zero calls back home.</p>
+          <div class="challenge-status" id="ch-status">4 items left to grab</div>
+        </div>
+        <div class="mini-phone">
+          <div class="mini-hdr"><span>Shop Mode · Offline</span><span id="ch-timer">Ready</span></div>
+          <div id="ch-list"></div>
+          <button class="mini-reset" id="ch-reset">↻ Reset Aisle Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STICKY SCROLL STORY (REAL APP SCREENS SYNCED TO STEPS!) -->
+  <section class="story-sec" id="story">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">How It Flows</span>
+        <h2 class="sec-title">Four Screens. One Calm Routine.</h2>
+        <p class="sec-sub">Tap any step (or scroll past it) to preview the real GrabWise screen on the right.</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-steps">
+          <div class="step-card active" data-step="0">
+            <div class="step-num">01 · Zero-Typing Catalog</div>
+            <h3>Tap Produce. Not Keyboards.</h3>
+            <p>463 preloaded studio-lit items across vegetables, fruits, staples, dairy &amp; pooja — with local units like grams, kg, packets, and bunches.</p>
+            <div class="voice-pills">
+              <span class="v-pill active">Vegetables · 39</span>
+              <span class="v-pill">Fruits · 51</span>
+              <span class="v-pill">460+ Total</span>
+            </div>
+          </div>
+          <div class="step-card" data-step="1">
+            <div class="step-num">02 · List Mode</div>
+            <h3>Organize Before You Leave Home.</h3>
+            <p>Group by store type (<strong>Supermarket</strong>, <strong>Local Store</strong>, <strong>Farmers Market</strong> — 9 regional packs), set Exact Brand rules, and park extras in Wishlist.</p>
+          </div>
+          <div class="step-card" data-step="2">
+            <div class="step-num">03 · Shop Mode</div>
+            <h3>High-Contrast In-Store Cockpit.</h3>
+            <p>Big thumb-friendly Grab buttons, live cart progress, instant undo recovery, and zero accidental typing while pushing a trolley.</p>
+          </div>
+          <div class="step-card" data-step="3">
+            <div class="step-num">04 · Focus Mode</div>
+            <h3>One Item at a Time. Fastest Run Ever.</h3>
+            <p>Full-screen calm card with reference photo check and a one-tap “Could not find in store” flag so home knows immediately.</p>
+          </div>
+        </div>
+
+        <div class="sticky-phone-wrap">
+          <div class="story-phone">
+            <div class="story-scr" id="story-scr">
+              <img src="assets/screens_raw/veg_cleaned_900x1918.png" class="show" alt="Veg Catalog" />
+              <img src="assets/screens_raw/list_cleaned_900x1918.png" alt="List Mode" />
+              <img src="assets/screens_raw/shop_cleaned_900x1918.png" alt="Shop Mode" />
+              <img src="assets/screens_raw/focus_cleaned_900x1918.png" alt="Focus Mode" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FANNED REAL SCREENSHOT REEL -->
+  <section class="reel-sec" id="screens">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Real Android Captures</span>
+        <h2 class="sec-title">Calm on the Eyes. Crisp in Every Light.</h2>
+        <p class="sec-sub">Swipe through all 6 screens straight from GrabWise.</p>
+      </div>
+      <div class="reel">
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-01.png" alt="Welcome" loading="lazy" /></div><div class="reel-cap">Welcome</div></div>
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-02.png" alt="List Mode" loading="lazy" /></div><div class="reel-cap">List Mode</div></div>
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-03.png" alt="Shop Mode" loading="lazy" /></div><div class="reel-cap">Shop Mode</div></div>
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-04.png" alt="Focus Mode" loading="lazy" /></div><div class="reel-cap">Focus Mode</div></div>
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-05.png" alt="Veg Catalog" loading="lazy" /></div><div class="reel-cap">Veg Catalog</div></div>
+        <div class="reel-item"><div class="reel-frame"><img src="assets/screenshots/Screen-06.png" alt="Fruits Catalog" loading="lazy" /></div><div class="reel-cap">Fruits Catalog</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PRIVACY & SLOT-ROLL 8-CHAR CODE -->
+  <section class="sync-sec" id="sync">
+    <div class="wrap">
+      <div class="sync-box">
+        <div>
+          <span class="eyebrow" style="background:rgba(242,183,5,0.2);color:#FCD34D;">Privacy By Design</span>
+          <h2>No Phone Numbers.<br>Just 8 Characters.</h2>
+          <p>Start privately offline in one tap. Invite family later with a Pro Household Pass — one code connects everyone instantly.</p>
+          <div class="sync-ul">
+            <div><span>✓</span><span>Automatic brute-force lockout shield on wrong guesses.</span></div>
+            <div><span>✓</span><span>Optional organizer approval before anyone enters your list.</span></div>
+            <div><span>✓</span><span>Optional Google Sign-In only for cloud backup &amp; web sync.</span></div>
+          </div>
+        </div>
+        <div class="code-slot">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;color:#6EE7B7;text-transform:uppercase;">1.1 Trillion+ Unique Codes</div>
+          <div class="slot-row" id="slot-row"></div>
+          <button class="roll-btn" id="roll-btn">↻ Roll New Sample Code</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HONEST INTERACTIVE PRICING -->
+  <section class="price-sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">Simple Pricing</span>
+        <h2 class="sec-title">Free on 1 Device. 1 Pass Covers Everyone.</h2>
+        <p class="sec-sub">No ads. No per-member fees. See what Pro costs per person:</p>
+        <div class="fam-toggle" role="group">
+          <button class="fam-btn" data-n="1">Just Me</button>
+          <button class="fam-btn" data-n="2">Couple (2)</button>
+          <button class="fam-btn active" data-n="4">Family (4)</button>
+          <button class="fam-btn" data-n="6">Home (6)</button>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="p-card">
+          <span class="eyebrow" style="margin-bottom:8px;">GrabWise Free</span>
+          <div class="p-big">₹0 <small>forever</small></div>
+          <div class="p-calc">Single-device · Offline-first</div>
+          <ul class="p-ul">
+            <li><strong>460+ visual grocery catalog</strong> &amp; custom items</li>
+            <li>List Mode, Shop Mode &amp; Focus Mode</li>
+            <li>Voice Basket (English, தமிழ், हिन्दी)</li>
+            <li>Smart units, Wishlist &amp; zero ads</li>
+          </ul>
+        </div>
+        <div class="p-card pro">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="eyebrow" style="background:var(--gold);color:#0D2618;margin:0;">GrabWise Pro</span>
+            <span style="font-size:12px;font-weight:800;color:var(--leaf);">30-Day Free Trial</span>
+          </div>
+          <div class="p-big">₹499 <small>/ year</small></div>
+          <div class="p-calc" id="per-person">≈ ₹10 / person / month (shared across 4)</div>
+          <ul class="p-ul">
+            <li><strong>Live 8-char Family Sync</strong> &amp; real-time alerts</li>
+            <li><strong>Household Pass:</strong> invited members join free</li>
+            <li>Cloud Backup &amp; Android ↔ Web parity</li>
+            <li>Unlimited Spaces &amp; synced reference photos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. COMPACT FAQ -->
+  <section class="faq-sec" id="faq">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="sec-title">Quick Answers</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Does my spouse or parent need to pay too?</summary>
+          <p>No. One ₹499/year GrabWise Pro plan includes a <strong>Household Pass</strong> — everyone you invite joins and syncs for free.</p>
+        </details>
+        <details class="faq">
+          <summary>Does it work with zero mobile network?</summary>
+          <p>Yes. Lists, photos, and check-offs work 100% offline in basement stores and sync automatically once signal returns.</p>
+        </details>
+        <details class="faq">
+          <summary>Which languages and stores are supported?</summary>
+          <p>English, Tamil (தமிழ்), and Hindi (हिन्दी) — plus 9 regional store packs (Everyday Types, India, UK, Europe, US, Canada, Australia, UAE &amp; Singapore).</p>
+        </details>
+        <details class="faq">
+          <summary>What about iPhone / iOS?</summary>
+          <p>GrabWise Web works smoothly in Safari on iPhone right now while our native iOS app is on the roadmap.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CTA -->
+  <section class="cta-band">
+    <h2>Next grocery run? Zero calls. Zero forgotten items.</h2>
+    <p>Start free in seconds on Android or Web.</p>
+    <div class="cta-row">
+      <a class="btn" style="background:#fff;color:#0D2618;" href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">▶ Download on Google Play</a>
+      <a class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);" href="https://grabwise.web.app" target="_blank" rel="noopener">Open Web App</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div class="brand"><img src="assets/icons/app_icon.png" alt="" /><span class="brand-txt">Grab<span>Wise</span></span></div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://wiselyrise.in">WiselyRise Solutions</a>
+        <a href="mailto:contact@wiselyrise.in">Contact</a>
+      </div>
+      <div>© 2026 WiselyRise Solutions</div>
+    </div>
+  </footer>
+
+  <div class="sticky-mob">
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.grabwise.app" target="_blank" rel="noopener">▶ Google Play</a>
+    <a class="btn btn-ghost-l" href="https://grabwise.web.app" target="_blank" rel="noopener">Web App</a>
+  </div>
+
+  <script>
+    // Dark mode
+    document.getElementById('theme-btn').onclick = (e) => {
+      const d = document.body.classList.toggle('dark');
+      e.currentTarget.textContent = d ? '☀️' : '🌙';
+    };
+
+    // Hero languages
+    const hCopy = {
+      en: { h: 'Stop calling home<br>from <span class="green">aisle 4.</span><br>Shop <span class="mark">together.</span>', p: '460+ visual groceries, voice dictation in English, Tamil & Hindi, and a calm offline Shop Mode — zero ads, zero clutter.' },
+      ta: { h: 'கடையிலிருந்து போன்<br><span class="green">செய்ய வேண்டாம்.</span><br>ஒன்றாக <span class="mark">வாங்குங்கள்.</span>', p: '460+ படங்களுடன் கூடிய மளிகை பட்டியல், தமிழ்/ஆங்கிலம்/இந்தி குரல் சேர்ப்பு — ஆஃப்லைனில், விளம்பரமின்றி.' },
+      hi: { h: 'दुकान से बार-बार<br><span class="green">कॉल बंद करें.</span><br>साथ मिलकर <span class="mark">खरीदें.</span>', p: '460+ विज़ुअल सामान, हिन्दी/अंग्रेज़ी/तमिल वॉइस इनपुट और ऑफ़लाइन शॉप मोड — बिना किसी विज्ञापन के।' }
+    };
+    document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.lang-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('hero-h1').innerHTML = hCopy[b.dataset.lang].h;
+      document.getElementById('hero-lead').textContent = hCopy[b.dataset.lang].p;
+    });
+
+    // Dual opposite produce marquee
+    const mqDataTop = [
+      ['vegetables/tomato.png', 'Tomato', 'தக்காளி'],
+      ['fruits/mango.png', 'Mango', 'आम'],
+      ['vegetables/carrot.png', 'Carrot', 'கேரட்'],
+      ['vegetables/big_onion_red.png', 'Red Onion', 'प्याज'],
+      ['vegetables/coriander_leaves.png', 'Coriander', 'கொத்தமல்லி'],
+      ['fruits/apple_red.png', 'Apple', 'सेब'],
+      ['vegetables/cucumber.png', 'Cucumber', 'வெள்ளரி'],
+    ];
+    const mqDataBot = [
+      ['dairy_breakfast/milk_carton.png', 'Fresh Milk', 'பால்'],
+      ['staples/wheat_atta.png', 'Chakki Atta', 'आटा'],
+      ['dairy_breakfast/cow_ghee.png', 'Cow Ghee', 'நெய்'],
+      ['vegetables/ladifinger.png', 'Lady Finger', 'भिंडी'],
+      ['fruits/banana_yellow.png', 'Banana', 'வாழைப்பழம்'],
+      ['nuts_dryfruits/nut_cashew.png', 'Cashews', 'काजू'],
+      ['vegetables/garlic.png', 'Garlic', 'பூண்டு'],
+    ];
+    const buildMq = (arr) => [...arr, ...arr].map(([src, en, loc]) =>
+      `<span class="mq-chip"><img src="assets/${src}" alt=""/>${en} <em>· ${loc}</em></span>`
+    ).join('');
+    document.getElementById('mq-top').innerHTML = buildMq(mqDataTop);
+    document.getElementById('mq-bot').innerHTML = buildMq(mqDataBot);
+
+    // Subtle Gravity Veggie Canvas with gentle scroll parallax
+    (function () {
+      const canvas = document.getElementById('gravity-canvas');
+      const hero = document.getElementById('top');
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const files = ['tomato.png','carrot.png','avacado.png','broccoli.png','brinjal.png','corn.png','milk.png','red_onion.png','potato.png','garlic.png','apple.png','leaf_1.png','leaf_2.png','leaf_3.png'];
+      const imgs = files.map(f => { const i = new Image(); i.src = 'assets/webhero/' + f; return i; });
+      let w = 0, h = 0; const pts = [];
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = hero.clientWidth; h = hero.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      for (let i = 0; i < 16; i++) {
+        pts.push({ xr: ((i + 0.5) / 16) + (Math.random() - 0.5) * 0.04, y: Math.random() * 680, spd: 0.36 + Math.random() * 0.44, sz: i >= 13 ? 22 : 30 + Math.random() * 14, ph: Math.random() * 6.28, rot: Math.random() * 6.28, rs: (Math.random() - 0.5) * 0.012, op: 0.30, idx: i % imgs.length });
+      }
+      function tick(ts) {
+        ctx.clearRect(0, 0, w, h);
+        const t = (ts || 0) * 0.001;
+        pts.forEach(p => {
+          const im = imgs[p.idx];
+          if (im.complete && im.naturalWidth) {
+            ctx.save(); ctx.globalAlpha = p.op;
+            ctx.translate(p.xr * w + Math.sin(t + p.ph) * 9, p.y);
+            ctx.rotate(p.rot);
+            ctx.drawImage(im, -p.sz / 2, -p.sz / 2, p.sz, p.sz);
+            ctx.restore();
+          }
+          if (!reduced) { p.y += p.spd; p.rot += p.rs; if (p.y > h + p.sz) p.y = -p.sz; }
+        });
+        if (!reduced) requestAnimationFrame(tick);
+      }
+      window.addEventListener('resize', resize); resize(); requestAnimationFrame(tick);
+    })();
+
+    // Scroll-driven choreography: Progress bar + Hero 3D parallax + Chaos->Calm Morph!
+    const bar = document.getElementById('scroll-bar');
+    const pct = document.getElementById('cart-pct');
+    const hpMain = document.getElementById('hp-main');
+    const hpL = document.getElementById('hp-left');
+    const hpR = document.getElementById('hp-right');
+    const morphSec = document.getElementById('morph');
+    const cbs = [1,2,3,4].map(n => document.getElementById('cb' + n));
+    const calm = document.getElementById('calm-card');
+    const morphHint = document.getElementById('morph-hint');
+
+    function onScroll() {
+      const sy = window.scrollY;
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(100, Math.round((sy / maxS) * 100));
+      bar.style.width = p + '%';
+      pct.textContent = p >= 96 ? '🛒 Checkout ready!' : `🛒 ${p}% read`;
+
+      // Hero 3D phone parallax
+      const hp = Math.min(1, sy / 600);
+      hpMain.style.transform = `translateY(${-hp * 26}px) rotateY(${hp * -6}deg)`;
+      hpL.style.transform = `translateY(${hp * 32}px) rotate(${-9 - hp * 4}deg) translateX(${-hp * 12}px)`;
+      hpR.style.transform = `translateY(${hp * 22}px) rotate(${9 + hp * 4}deg) translateX(${hp * 12}px)`;
+
+      // Chaos -> Calm scroll morph
+      const rect = morphSec.getBoundingClientRect();
+      const total = Math.max(1, morphSec.offsetHeight - Math.min(760, window.innerHeight - 64));
+      const raw = (-rect.top) / total;
+      const mp = Math.max(0, Math.min(1, raw));
+      const dirs = [[-140, -90, -14], [140, -70, 12], [-150, 95, 11], [150, 80, -12]];
+      cbs.forEach((el, i) => {
+        const [dx, dy, dr] = dirs[i];
+        const fade = Math.max(0, 1 - mp * 1.6);
+        el.style.opacity = fade;
+        el.style.transform = `translate(${dx * mp}px, ${dy * mp}px) rotate(${dr * (1 - mp * 0.6)}deg) scale(${1 - mp * 0.25})`;
+      });
+      const calmP = Math.max(0, Math.min(1, (mp - 0.12) / 0.55));
+      calm.style.opacity = 0.22 + calmP * 0.78;
+      calm.style.transform = `scale(${0.86 + calmP * 0.14}) translateY(${(1 - calmP) * 28}px)`;
+      morphHint.textContent = calmP > 0.85 ? '✓ Pure calm. Zero calls needed.' : '↓ Keep scrolling to collapse the chaos';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Offline Aisle Tap Challenge
+    const chItems = [
+      { name: 'Country Tomato', sub: '1 kg · Farmers Market', img: 'assets/vegetables/tomato.png', done: false },
+      { name: 'Chakki Atta', sub: '5 kg · Exact Brand', img: 'assets/staples/wheat_atta.png', done: false },
+      { name: 'Fresh Milk', sub: '2 pkt · Local Store', img: 'assets/dairy_breakfast/milk_carton.png', done: false },
+      { name: 'Coriander Leaves', sub: '1 bunch · Farmers Market', img: 'assets/vegetables/coriander_leaves.png', done: false },
+    ];
+    let t0 = null;
+    function renderCh() {
+      const left = chItems.filter(x => !x.done).length;
+      document.getElementById('ch-list').innerHTML = chItems.map((x, i) => `
+        <button class="mini-item ${x.done ? 'checked' : ''}" onclick="tapCh(${i})">
+          <img src="${x.img}" alt="" />
+          <div class="info">${x.name}<small>${x.sub}</small></div>
+          <span class="mini-chk">${x.done ? '✓' : '+'}</span>
+        </button>`).join('');
+      const st = document.getElementById('ch-status');
+      const tm = document.getElementById('ch-timer');
+      if (left === 0 && t0) {
+        const secs = ((performance.now() - t0) / 1000).toFixed(1);
+        st.textContent = `🎉 Done in ${secs}s! Zero signal. Zero calls.`;
+        tm.textContent = `${secs}s ✓`;
+      } else {
+        st.textContent = `${left} item${left === 1 ? '' : 's'} left to grab`;
+        tm.textContent = t0 ? 'Timing...' : 'Ready';
+      }
+    }
+    window.tapCh = (i) => {
+      if (!t0) t0 = performance.now();
+      chItems[i].done = !chItems[i].done;
+      renderCh();
+    };
+    document.getElementById('ch-reset').onclick = () => {
+      t0 = null; chItems.forEach(x => x.done = false); renderCh();
+    };
+    renderCh();
+
+    // Sticky Story step switcher (tap + scroll observer)
+    const steps = [...document.querySelectorAll('.step-card')];
+    const scrImgs = [...document.querySelectorAll('#story-scr img')];
+    function activateStep(idx) {
+      steps.forEach((s, i) => s.classList.toggle('active', i === idx));
+      scrImgs.forEach((im, i) => im.classList.toggle('show', i === idx));
+    }
+    steps.forEach((s, i) => s.onclick = () => activateStep(i));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) activateStep(Number(e.target.dataset.step));
+      });
+    }, { rootMargin: '-40% 0px -45% 0px', threshold: 0.1 });
+    steps.forEach(s => io.observe(s));
+
+    // Slot-roll 8-char code generator
+    const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    function rollCode(animate = true) {
+      let s = ''; for (let i = 0; i < 8; i++) s += ALPH[Math.floor(Math.random() * ALPH.length)];
+      const row = document.getElementById('slot-row');
+      row.innerHTML =
+        s.slice(0,4).split('').map(c => `<span class="slot-tile">${c}</span>`).join('') +
+        '<span style="color:#6EE7B7;font-weight:900;">−</span>' +
+        s.slice(4).split('').map(c => `<span class="slot-tile">${c}</span>`).join('');
+      if (animate) {
+        [...row.querySelectorAll('.slot-tile')].forEach((t, i) => {
+          setTimeout(() => { t.classList.add('flip'); setTimeout(() => t.classList.remove('flip'), 240); }, i * 45);
+        });
+      }
+    }
+    document.getElementById('roll-btn').onclick = () => rollCode(true);
+    rollCode(false);
+
+    // Interactive Family Cost Calculator
+    document.querySelectorAll('.fam-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.fam-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const n = Number(b.dataset.n);
+      const pm = Math.max(1, Math.round(499 / 12 / n));
+      document.getElementById('per-person').textContent = n === 1
+        ? `≈ ₹${pm} / month (annual billing)`
+        : `≈ ₹${pm} / person / month (shared across ${n})`;
+    });
+  </script>
+</body>
+</html>

@@ -745,30 +745,37 @@
     .voice-phrase-chip:hover { border-color: var(--leaf); }
 
     /* ============================================================
-       5-UP PLAY STORE SCREENSHOT GALLERY (No ugly desktop scrollbar)
+       6-UP PLAY STORE SCREENSHOT GALLERY (No ugly desktop scrollbar)
     ============================================================ */
+    .web-showcase-banner {
+      border-radius: 26px; overflow: hidden;
+      margin-bottom: 28px;
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-card);
+    }
+    .web-showcase-banner img { width: 100%; height: auto; display: block; }
     .shots-rail {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
     }
     .shot-card { display: flex; flex-direction: column; gap: 10px; }
     .shot-frame {
-      border-radius: 22px; overflow: hidden;
+      border-radius: 20px; overflow: hidden;
       border: 1px solid var(--divider);
       box-shadow: var(--shadow-card);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .shot-frame:hover { transform: translateY(-6px); box-shadow: var(--shadow-hero); }
     .shot-frame img { width: 100%; height: auto; display: block; }
-    .shot-caption { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
-    @media (max-width: 1080px) {
+    .shot-caption { text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+    @media (max-width: 1120px) {
       .shots-rail {
         display: flex; overflow-x: auto; padding: 6px 4px 12px;
         scroll-snap-type: x mandatory; scrollbar-width: none;
       }
       .shots-rail::-webkit-scrollbar { display: none; }
-      .shot-card { flex: 0 0 236px; scroll-snap-align: start; }
+      .shot-card { flex: 0 0 220px; scroll-snap-align: start; }
     }
 
     /* ============================================================
@@ -1233,7 +1240,7 @@
   </section>
 
   <!-- ============================================================
-       REDESIGNED 5-UP APP SCREENSHOT GALLERY
+       REDESIGNED 6-UP REAL APP SCREENSHOT GALLERY + WIDE BANNER
   ============================================================ -->
   <section class="sec" id="store-screenshots">
     <div class="sec-inner">
@@ -1244,30 +1251,38 @@
         </div>
         <h2 class="sec-title">Inside GrabWise at a Glance</h2>
         <p class="sec-sub">
-          Designed around Produce Mist clarity, crisp cutout photography, store-tinted aisles, and zero clutter.
+          Real screenshots from GrabWise — Produce Mist clarity, crisp studio produce photography, distraction-free Shop &amp; Focus Mode, and zero clutter.
         </p>
+      </div>
+
+      <div class="web-showcase-banner reveal">
+        <img src="/grabwise/assets/screenshots/web_feature_banner_wide.png" alt="GrabWise Real App Flow — List Mode, Shop Mode, and Focus Mode" width="2400" height="900" loading="lazy" />
       </div>
 
       <div class="shots-rail">
         <div class="shot-card reveal">
-          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="GrabWise Visual Catalog Screen" /></div>
-          <div class="shot-caption">01 · Zero-Typing Catalog</div>
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="GrabWise Welcome and Instant Setup Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">01 · Welcome &amp; Setup</div>
         </div>
         <div class="shot-card reveal d1">
-          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="GrabWise Shop and Focus Mode Screen" /></div>
-          <div class="shot-caption">02 · Shop &amp; Focus Mode</div>
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="GrabWise List Mode Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">02 · List Mode</div>
         </div>
         <div class="shot-card reveal d2">
-          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="GrabWise Voice Grocery Basket Screen" /></div>
-          <div class="shot-caption">03 · Voice Grocery Basket</div>
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="GrabWise Shop Mode Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">03 · Shop Mode</div>
         </div>
         <div class="shot-card reveal d3">
-          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="GrabWise Welcome and 8-Char Sync Screen" /></div>
-          <div class="shot-caption">04 · 8-Char Family Sync</div>
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="GrabWise Focus Mode Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">04 · Focus Mode</div>
         </div>
         <div class="shot-card reveal">
-          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="GrabWise Trips and Festive Pro Screen" /></div>
-          <div class="shot-caption">05 · Trips &amp; Festive Pro</div>
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="GrabWise Vegetables Catalog Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">05 · Catalog (Veg)</div>
+        </div>
+        <div class="shot-card reveal d1">
+          <div class="shot-frame"><img src="/grabwise/assets/screenshots/Screen-06.png" alt="GrabWise Fruits Catalog Screen" width="1080" height="1920" loading="lazy" /></div>
+          <div class="shot-caption">06 · Catalog (Fruits)</div>
         </div>
       </div>
     </div>

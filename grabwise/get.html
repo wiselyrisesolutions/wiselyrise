@@ -4,33 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get GrabWise — Smart Household Grocery App</title>
-  <meta name="description" content="Download GrabWise by WiselyRise Solutions. Smarter groceries. Zero forgotten items." />
+  <meta name="description" content="Join a shared grocery space or download GrabWise by WiselyRise Solutions. Smarter groceries. Zero forgotten items." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GrabWise — Smarter Groceries" />
-  <meta property="og:description" content="Shared household grocery lists, voice add, and store-wise shop mode. Download GrabWise free." />
+  <meta property="og:title" content="GrabWise — Shared Grocery Lists" />
+  <meta property="og:description" content="Shared household grocery lists, voice add, and store-wise shop mode. Open your invite or get GrabWise free." />
   <meta property="og:url" content="https://wiselyrise.in/grabwise/get" />
   <meta property="og:image" content="https://wiselyrise.in/grabwise/assets/icons/app_icon.png" />
-  <link rel="canonical" href="https://wiselyrise.in/grabwise/get.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GrabWise — Shared Grocery Lists" />
+  <meta name="twitter:description" content="Shared household grocery lists, voice add, and store-wise shop mode. Open your invite or get GrabWise free." />
+  <meta name="twitter:image" content="https://wiselyrise.in/grabwise/assets/icons/app_icon.png" />
+  <link rel="canonical" href="https://wiselyrise.in/grabwise/get" />
   <link rel="icon" type="image/png" href="/grabwise/assets/icons/app_icon.png" />
   <meta name="theme-color" content="#076645" />
-  <script>
-    (function () {
-      var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.grabwise.app';
-      var APP_STORE_URL = 'https://apps.apple.com/app/grabwise/id6400000000';
-      var IOS_LIVE = false; // Flip to true and update APP_STORE_URL once iOS launches
-
-      var ua = navigator.userAgent || '';
-      var isIPadOS = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
-      var isIOS = /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
-      var isAndroid = /Android/i.test(ua);
-
-      if (isIOS && IOS_LIVE) {
-        window.location.replace(APP_STORE_URL);
-      } else if (isAndroid) {
-        window.location.replace(PLAY_URL);
-      }
-    })();
-  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -71,8 +57,68 @@
       font-size: 14px;
       color: #5D7063;
       line-height: 1.45;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
+    .invite-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #F3F8F4;
+      border: 1.5px dashed #8BBFA0;
+    }
+    .invite-box.visible { display: block; }
+    .invite-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #4D6A57;
+      margin-bottom: 6px;
+    }
+    .invite-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #0E4D2F;
+      margin-bottom: 10px;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #C6DEC9;
+      background: #FFFFFF;
+      color: #1E7B4F;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+    }
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied {
+      background: #1E7B4F;
+      border-color: #1E7B4F;
+      color: #FFFFFF;
+    }
+    .status-note {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FFF6E6;
+      border: 1px solid #F2D7A4;
+      color: #7A5000;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .status-note.visible { display: block; }
     .btn {
       display: block;
       width: 100%;
@@ -82,7 +128,7 @@
       font-size: 14.5px;
       font-weight: 700;
       margin-bottom: 10px;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -95,28 +141,254 @@
       color: #12301F;
       border: 1px solid #E0EAE2;
     }
-    .note {
-      font-size: 12px;
-      color: #8F9E94;
-      margin-top: 12px;
-      line-height: 1.4;
-    }
-    .ios-note {
+    .btn-secondary:hover { background: #E9F2EB; }
+    .helper-note {
       font-size: 12.5px;
       color: #5D7063;
       margin-top: 6px;
+      line-height: 1.4;
+    }
+    .note {
+      font-size: 12px;
+      color: #8F9E94;
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+    .note a {
+      color: #1E7B4F;
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <main class="card">
     <img class="logo" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" />
-    <h1>GrabWise</h1>
-    <p class="tagline">Smarter Groceries. Zero Forgotten Items.</p>
-    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.grabwise.app">Download on Google Play</a>
-    <a class="btn btn-secondary" href="https://grabwise.web.app">Open Web App</a>
-    <p class="ios-note">iOS App Store — coming soon</p>
-    <p class="note">By <a href="https://wiselyrise.in" style="color:#1E7B4F;text-decoration:none;font-weight:600">WiselyRise Solutions</a></p>
+    <h1 id="page-title">GrabWise</h1>
+    <p class="tagline" id="page-tagline">Smarter Groceries. Zero Forgotten Items.</p>
+
+    <div class="status-note" id="status-note" role="status" aria-live="polite"></div>
+
+    <section class="invite-box" id="invite-box" aria-label="Household Share Code">
+      <div class="invite-label">Share Code</div>
+      <div class="invite-code" id="invite-code"></div>
+      <button type="button" class="copy-btn" id="copy-btn">Copy code</button>
+    </section>
+
+    <a class="btn btn-primary" id="primary-btn" href="https://play.google.com/store/apps/details?id=com.grabwise.app">Download on Google Play</a>
+    <a class="btn btn-secondary" id="secondary-btn" href="https://grabwise.web.app/">Open Web App</a>
+
+    <p class="helper-note" id="helper-note">iOS App Store — coming soon</p>
+    <p class="note">By <a href="https://wiselyrise.in">WiselyRise Solutions</a></p>
   </main>
+
+  <script>
+    (function () {
+      var PLAY_BASE = 'https://play.google.com/store/apps/details?id=com.grabwise.app';
+      var APP_STORE_URL = 'https://apps.apple.com/app/grabwise/id6400000000';
+      var WEB_BASE = 'https://grabwise.web.app/';
+      var IOS_LIVE = false; // Flip to true and update APP_STORE_URL once iOS launches
+
+      var BLOCKED_CODES = {
+        GRA8W15E: true,
+        GRABWISE: true
+      };
+      var BLOCKED_SUBSTRINGS = [
+        'FUCK', 'SHIT', 'DAMN', 'HELL', 'CRAP', 'DICK', 'COCK',
+        'PISS', 'SLUT', 'KILL', 'HATE', 'NAZI', 'BULL'
+      ];
+
+      function readRawCodeParam() {
+        try {
+          var search = window.location.search || '';
+          if (typeof URLSearchParams === 'function') {
+            var params = new URLSearchParams(search);
+            if (params.has('code')) {
+              return { present: true, value: params.get('code') || '' };
+            }
+          } else if (/[?&]code=/.test(search)) {
+            var m = search.match(/[?&]code=([^&]*)/);
+            if (m) {
+              return { present: true, value: decodeURIComponent(m[1].replace(/\+/g, ' ')) };
+            }
+          }
+
+          var hash = window.location.hash || '';
+          var qIdx = hash.indexOf('?');
+          if (qIdx !== -1) {
+            var fragQuery = hash.slice(qIdx + 1);
+            if (typeof URLSearchParams === 'function') {
+              var fp = new URLSearchParams(fragQuery);
+              if (fp.has('code')) {
+                return { present: true, value: fp.get('code') || '' };
+              }
+            }
+          }
+        } catch (_) {
+          return { present: true, value: '' };
+        }
+        return { present: false, value: '' };
+      }
+
+      function normalizeInviteCode(raw) {
+        if (typeof raw !== 'string') return '';
+        var clean = raw.replace(/-/g, '').trim().toUpperCase();
+        if (!/^[A-Z0-9]{8}$/.test(clean)) return '';
+        if (BLOCKED_CODES[clean]) return '';
+        for (var i = 0; i < BLOCKED_SUBSTRINGS.length; i++) {
+          if (clean.indexOf(BLOCKED_SUBSTRINGS[i]) !== -1) return '';
+        }
+        return clean;
+      }
+
+      function formatInviteCode(clean) {
+        return clean.slice(0, 4) + '-' + clean.slice(4);
+      }
+
+      function copyText(text, onResult) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { onResult(true); },
+            function () { fallbackCopy(text, onResult); }
+          );
+          return;
+        }
+        fallbackCopy(text, onResult);
+      }
+
+      function fallbackCopy(text, onResult) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          onResult(Boolean(ok));
+        } catch (_) {
+          onResult(false);
+        }
+      }
+
+      function selectCodeText() {
+        try {
+          var el = document.getElementById('invite-code');
+          if (!el || !window.getSelection) return;
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (_) {}
+      }
+
+      var ua = navigator.userAgent || '';
+      var isIPadOS = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
+      var isAndroid = /Android/i.test(ua);
+
+      var rawParam = readRawCodeParam();
+      var code = rawParam.present ? normalizeInviteCode(rawParam.value) : '';
+      var hasValidCode = code.length === 8;
+      var formattedCode = hasValidCode ? formatInviteCode(code) : '';
+
+      var playUrl = hasValidCode
+        ? PLAY_BASE + '&referrer=' + encodeURIComponent('code=' + code)
+        : PLAY_BASE;
+      var webUrl = hasValidCode
+        ? WEB_BASE + '#/join?code=' + code
+        : WEB_BASE;
+
+      var titleEl = document.getElementById('page-title');
+      var taglineEl = document.getElementById('page-tagline');
+      var statusNoteEl = document.getElementById('status-note');
+      var inviteBoxEl = document.getElementById('invite-box');
+      var inviteCodeEl = document.getElementById('invite-code');
+      var copyBtnEl = document.getElementById('copy-btn');
+      var primaryBtnEl = document.getElementById('primary-btn');
+      var secondaryBtnEl = document.getElementById('secondary-btn');
+      var helperNoteEl = document.getElementById('helper-note');
+
+      if (hasValidCode) {
+        // Invite flow: always populate the smart invite card (safe fallback + no lost code)
+        document.title = 'Join Space on GrabWise';
+        titleEl.textContent = 'Join on GrabWise';
+        taglineEl.textContent = 'Use this Share Code to join the shared grocery space.';
+        inviteCodeEl.textContent = formattedCode;
+        inviteBoxEl.className = 'invite-box visible';
+
+        var resetTimer = null;
+        copyBtnEl.addEventListener('click', function () {
+          copyText(formattedCode, function (ok) {
+            if (resetTimer) clearTimeout(resetTimer);
+            if (ok) {
+              copyBtnEl.textContent = 'Copied!';
+              copyBtnEl.className = 'copy-btn copied';
+              resetTimer = setTimeout(function () {
+                copyBtnEl.textContent = 'Copy code';
+                copyBtnEl.className = 'copy-btn';
+              }, 2200);
+            } else {
+              selectCodeText();
+              copyBtnEl.textContent = 'Tap & copy above';
+            }
+          });
+        });
+
+        if (isAndroid) {
+          // Do not auto-redirect Android users on invite links: users who already have
+          // GrabWise installed would land on Google Play and lose the Share Code until
+          // App Links / Play Install Referrer are configured.
+          primaryBtnEl.href = playUrl;
+          primaryBtnEl.textContent = 'Get GrabWise on Google Play';
+          secondaryBtnEl.href = webUrl;
+          secondaryBtnEl.textContent = 'Continue on Web';
+          helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+        } else if (isIOS && IOS_LIVE) {
+          primaryBtnEl.href = APP_STORE_URL;
+          primaryBtnEl.textContent = 'Get GrabWise on App Store';
+          secondaryBtnEl.href = webUrl;
+          secondaryBtnEl.textContent = 'Continue on Web';
+          helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+        } else {
+          // iOS (pre-App Store launch) and Desktop: open Web join flow directly.
+          primaryBtnEl.href = webUrl;
+          primaryBtnEl.textContent = 'Join on Web App';
+          secondaryBtnEl.href = playUrl;
+          secondaryBtnEl.textContent = 'Download on Google Play';
+          helperNoteEl.textContent = 'Opening GrabWise in your browser…';
+          window.location.replace(webUrl);
+        }
+      } else {
+        // Plain download flow (no valid code)
+        if (rawParam.present) {
+          statusNoteEl.textContent = 'This invite link looks incomplete or invalid. You can still open or download GrabWise below.';
+          statusNoteEl.className = 'status-note visible';
+        }
+
+        primaryBtnEl.href = playUrl;
+        secondaryBtnEl.href = webUrl;
+
+        if (isIOS && IOS_LIVE) {
+          primaryBtnEl.href = APP_STORE_URL;
+          primaryBtnEl.textContent = 'Download on App Store';
+          window.location.replace(APP_STORE_URL);
+        } else if (isAndroid && !rawParam.present) {
+          window.location.replace(PLAY_BASE);
+        } else if (isIOS) {
+          primaryBtnEl.href = webUrl;
+          primaryBtnEl.textContent = 'Open Web App';
+          secondaryBtnEl.href = playUrl;
+          secondaryBtnEl.textContent = 'Download on Google Play';
+          helperNoteEl.textContent = 'iOS App Store — coming soon';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
