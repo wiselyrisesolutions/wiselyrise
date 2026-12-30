@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WiselyRise — Build Smart. Rise Higher. | Software Studio</title>
-  <meta name="description" content="WiselyRise is an independent software studio based in Sivagiri, Erode, Tamil Nadu. We build, test, fix, and improve mobile and web software. Creators of DateWise, GramWise, KeyWise, and PixWise.">
+  <meta name="description" content="WiselyRise is an independent software studio based in Sivagiri, Erode, Tamil Nadu. We build, test, fix, and improve mobile and web software. Creators of DateWise, GramWise, KeyWise, PixWise, and GrabWise.">
   <meta property="og:title" content="WiselyRise — Build Smart. Rise Higher.">
   <meta property="og:description" content="WiselyRise is an independent software studio based in Sivagiri, Erode, Tamil Nadu. Mobile App QA, Flutter Development, Bug Fixing & Custom Software. Creators of privacy-first apps on Google Play.">
   <meta property="og:type" content="website">
@@ -466,6 +466,30 @@
       background: rgba(7,15,28,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(0,204,168,0.35); color: var(--teal);
     }
+    .app-card-status.testing {
+      background: rgba(7,15,28,0.88);
+      border-color: rgba(232,160,80,0.55);
+      color: #F5B86E;
+    }
+    .app-card-status.testing::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #F5B86E; box-shadow: 0 0 8px rgba(245,184,110,0.8);
+      animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+    }
+    .app-card--featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      position: relative;
+    }
+    .app-card--featured .app-card-media { height: 100%; min-height: 280px; }
+    .app-card--featured .app-card-media img {
+      object-fit: cover; object-position: center top; padding: 0; filter: none;
+    }
+    .app-card--featured .app-card-body { padding: 34px 36px; justify-content: center; }
+    .app-card--featured .app-card-header { margin-bottom: 14px; }
+    .app-card--featured .app-feature-desc { margin-bottom: 18px; }
+    .app-card.app-card--featured .app-feature-tags { margin-top: 0; padding-top: 0; margin-bottom: 22px; }
+    .app-card--featured .app-card-status.testing { top: 20px; right: 20px; }
     .app-card-body { padding: 26px 26px 24px; display: flex; flex-direction: column; flex: 1; }
     .app-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .app-card-icon { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
@@ -484,6 +508,7 @@
     .app-feature-name .wise.purple { color: #9D4EDD; }
     .app-feature-name .wise.gold { color: #D4A56A; }
     .app-feature-name .wise.green { color: #2D8659; }
+    .app-feature-name .wise.emerald { color: #2AA86C; }
     .app-feature-name .wise.teal { color: var(--teal); }
     .app-feature-desc {
       font-size: 14.5px; font-weight: 300; color: rgba(255,255,255,0.6);
@@ -498,6 +523,7 @@
     .app-feature-tag-blue { background: rgba(0,153,238,0.12); border-color: rgba(0,153,238,0.25); color: var(--blue); }
     .app-feature-tag-teal { background: rgba(0,204,168,0.12); border-color: rgba(0,204,168,0.25); color: var(--teal); }
     .app-feature-tag-gold { background: rgba(201,168,76,0.14); border-color: rgba(201,168,76,0.32); color: #D4A56A; }
+    .app-feature-tag-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #F5B86E; }
 
     /* ── SECTION 4: BUSINESS SOLUTIONS (LINEAR EDITORIAL) ── */
     .solutions-section {
@@ -804,6 +830,10 @@
     }
     @media (max-width: 680px) {
       .apps-grid { grid-template-columns: 1fr; }
+      .app-card--featured { grid-template-columns: 1fr; }
+      .app-card--featured .app-card-media { height: 228px; min-height: 0; }
+      .app-card--featured .app-card-body { padding: 26px 26px 24px; }
+      .app-card--featured .app-card-status.testing { display: none; }
       .solutions-grid { grid-template-columns: 1fr; }
       .lifecycle-grid { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: 1fr; }
@@ -841,7 +871,7 @@
       animation: waPing 2s cubic-bezier(0, 0, 0.2, 1) infinite; pointer-events: none;
     }
     @keyframes waPing { 0%{transform:scale(1);opacity:0.8;} 75%,100%{transform:scale(1.55);opacity:0;} }
-    @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float__ring { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float__ring, .app-card-status.testing::before { animation: none; } }
     @media (max-width: 480px) { .wa-float { width: 50px; height: 50px; right: 14px; bottom: 14px; } .wa-float__icon { width: 25px; height: 25px; } }
   </style>
 </head>
@@ -1161,6 +1191,28 @@
         <span class="app-card-cta">Explore KeyWise <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
     </a>
+
+    <!-- GrabWise (Internal Testing) -->
+    <a href="/grabwise" class="app-card app-card--featured reveal" style="--accent:#2AA86C; --accent-soft:rgba(42,168,108,0.16)">
+      <span class="app-card-status testing">Internal Testing</span>
+      <div class="app-card-media">
+        <img src="/grabwise/assets/screenshots/web_hero_card.png" alt="GrabWise app preview" loading="lazy">
+      </div>
+      <div class="app-card-body">
+        <div class="app-card-header">
+          <img class="app-card-icon" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise icon">
+          <div class="app-feature-name"><span class="wise emerald">Grab</span><span class="wise">Wise</span></div>
+        </div>
+        <p class="app-feature-desc">Offline-first household grocery companion built for families. 460+ illustrated items, real-time family sync, voice add in English, Tamil &amp; Hindi, and distraction-free Focus Mode &mdash; zero ads.</p>
+        <div class="app-feature-tags">
+          <span class="app-feature-tag app-feature-tag-amber">Internal Testing</span>
+          <span class="app-feature-tag app-feature-tag-teal">Offline-First</span>
+          <span class="app-feature-tag">Family Sync</span>
+          <span class="app-feature-tag">EN &middot; தமிழ் &middot; हिन्दी</span>
+        </div>
+        <span class="app-card-cta">Explore GrabWise <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -1401,6 +1453,7 @@
       <a href="/gramwise">GramWise</a>
       <a href="/keywise">KeyWise</a>
       <a href="/pixwise">PixWise</a>
+      <a href="/grabwise">GrabWise</a>
     </div>
     <div class="footer-links-group">
       <h4>Company</h4>
