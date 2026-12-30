@@ -133,7 +133,7 @@
     }
     .pin {
       position: sticky; top: 0;
-      height: 100vh; height: 100svh;
+      height: 100vh; height: 100dvh;
       overflow: hidden; color: #FFFFFF;
       background: radial-gradient(circle at 74% 34%, #2B9B67 0%, #196F48 38%, #0C3926 84%);
     }
@@ -185,12 +185,18 @@
     }
     .stage-grid > * { min-width: 0; }
 
-    .say-col { display: flex; flex-direction: column; gap: 20px; }
+    .say-col { position: relative; z-index: 10; display: flex; flex-direction: column; gap: 20px; }
     .step-rail {
+      position: relative; overflow: hidden;
       display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
       padding: 5px; border-radius: 999px;
       background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
       backdrop-filter: blur(8px);
+    }
+    .rail-progress {
+      display: none; position: absolute; left: 0; bottom: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, #34D399, #FFD24D);
+      pointer-events: none; border-radius: 0 2px 2px 0;
     }
     .step-dot {
       font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.72);
@@ -231,7 +237,7 @@
     /* ============================================================
        THE SINGLE MORPHING PHONE (Upgraded Capsule Dock + List −/+ + Focus Store Pill!)
     ============================================================ */
-    .phone-slot { position: relative; height: 100%; min-height: 0; display: flex; justify-content: center; align-items: center; }
+    .phone-slot { position: relative; z-index: 2; height: 100%; min-height: 0; display: flex; justify-content: center; align-items: center; }
     .ph {
       width: 332px; height: 682px; flex-shrink: 0;
       background: #F3F8F4; color: #12301F;
@@ -279,6 +285,12 @@
       display: inline-block; background: #1E7B4F; color: #FFFFFF;
       font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
     }
+    .empty-scroll-hint {
+      display: none; margin-top: 18px; font-size: 12px; font-weight: 700;
+      color: #1E7B4F; letter-spacing: 0.2px; opacity: 0.85;
+      animation: hintBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes hintBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
     .ph.m0 .empty-state { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
 
     /* Real-App-Style Bottom Floating Action Capsule */
@@ -500,8 +512,8 @@
     @keyframes vpIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .vp-item img { width: 46px; height: 46px; object-fit: contain; background: #fff; border-radius: 11px; padding: 4px; flex-shrink: 0; }
     .vp-item strong { display: block; font-size: 15px; }
-    .vp-item span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
-    .vp-ok { margin-left: auto; flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; }
+    .vp-item > div span { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .vp-ok { margin-left: auto; flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--leaf); color: #FFFFFF; display: grid; place-items: center; }
     .vp-ok svg { width: 14px; height: 14px; display: block; }
 
     /* ============================================================
@@ -774,26 +786,28 @@
         gap: 8px; align-items: center;
       }
       .pin.nav-away .stage-grid { padding-top: 14px; }
-      .say-col { gap: 6px; padding: 0 8px; align-items: center; text-align: center; }
-      .step-rail { padding: 3px; gap: 2px; align-self: center; }
+      .say-col { position: relative; z-index: 10; gap: 6px; padding: 0 8px; align-items: center; text-align: center; }
+      .step-rail { padding: 3px 3px 5px; gap: 2px; align-self: center; }
+      .rail-progress { display: block; }
       .step-dot { font-size: 10.5px; padding: 4px 8px; }
       .say { min-height: 0; width: 100%; }
-      .say > div { text-align: center; }
+      .say > div { text-align: center; transition: opacity .26s ease, transform .26s cubic-bezier(.22,.8,.24,1), visibility .26s; }
       .say h1, .say h2 {
         font-size: clamp(19px, 5vw, 24px);
         line-height: 1.16; letter-spacing: -0.02em;
       }
       .say em { display: inline; }
       .say p, .say .btn-gold, .hero-meta-row, .btn-web, .scroll-cue { display: none; }
+      .empty-scroll-hint { display: block; }
       .phone-slot {
-        position: relative;
+        position: relative; z-index: 2;
         height: 100%; width: 100%; min-height: 0;
         display: flex; align-items: center; justify-content: center;
-        overflow: visible;
+        overflow: hidden;
       }
       .ph { position: absolute; border-width: 8px; border-radius: 40px; transform-origin: center center; }
       .voice-card, .sync-story, .sync-pillars, .plans { grid-template-columns: 1fr; }
-      .tour { height: 420vh; }
+      .tour { height: 290vh; }
       section.sec { padding: 64px 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -836,6 +850,7 @@
             <button class="step-dot" data-jump="2">List</button>
             <button class="step-dot" data-jump="3">Shop</button>
             <button class="step-dot" data-jump="4">Focus</button>
+            <i class="rail-progress" id="rail-progress" aria-hidden="true"></i>
           </div>
 
           <div class="say" id="say">
@@ -892,6 +907,7 @@
               <h4>All caught up!</h4>
               <p>Your list is empty. Pick groceries from the visual catalog or add by voice.</p>
               <button class="empty-cta" id="btn-browse-cat">+ Browse Catalog</button>
+              <div class="empty-scroll-hint" id="empty-scroll-hint">↓ Scroll to see it fill</div>
             </div>
 
             <!-- Real-app-style bottom floating action capsule -->
@@ -960,12 +976,12 @@
         <p class="band-sub">From your first tap in the catalog to checking off items in the aisle.</p>
       </div>
       <div class="reel">
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Welcome screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="Welcome" loading="lazy" /></button><div class="reel-cap">Welcome</div></div>
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View List Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="List Mode" loading="lazy" /></button><div class="reel-cap">List Mode</div></div>
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Shop Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="Shop Mode" loading="lazy" /></button><div class="reel-cap">Shop Mode</div></div>
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Focus Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="Focus Mode" loading="lazy" /></button><div class="reel-cap">Focus Mode</div></div>
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Veg Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="Veg Catalog" loading="lazy" /></button><div class="reel-cap">Veg Catalog</div></div>
-        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Fruits Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-06.png" alt="Fruits Catalog" loading="lazy" /></button><div class="reel-cap">Fruits Catalog</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Welcome screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-01.png" alt="Welcome" decoding="async" /></button><div class="reel-cap">Welcome</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View List Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-02.png" alt="List Mode" decoding="async" /></button><div class="reel-cap">List Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Shop Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-03.png" alt="Shop Mode" decoding="async" /></button><div class="reel-cap">Shop Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Focus Mode screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-04.png" alt="Focus Mode" decoding="async" /></button><div class="reel-cap">Focus Mode</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Veg Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-05.png" alt="Veg Catalog" decoding="async" /></button><div class="reel-cap">Veg Catalog</div></div>
+        <div class="reel-item"><button type="button" class="reel-frame" aria-label="View Fruits Catalog screenshot fullscreen"><img src="/grabwise/assets/screenshots/Screen-06.png" alt="Fruits Catalog" decoding="async" /></button><div class="reel-cap">Fruits Catalog</div></div>
       </div>
       <div class="reel-dots" id="reel-dots" aria-label="Screenshot carousel pagination"></div>
     </div>
@@ -1347,18 +1363,34 @@
       $('top-progress').style.width = Math.min(100, (sy / maxDoc) * 100) + '%';
 
       const tour = $('tour'), rect = tour.getBoundingClientRect();
-      const span = Math.max(1, tour.offsetHeight - innerHeight);
+      const pinEl = document.querySelector('.pin');
+      const pinH = pinEl.clientHeight || innerHeight;
+      const span = Math.max(1, tour.offsetHeight - pinH);
       const p = Math.max(0, Math.min(0.9999, -rect.top / span));
       lastTourP = p;
 
       $('stage-fill').style.width = (p * 100) + '%';
+      const rp = $('rail-progress');
+      if (rp) rp.style.width = (p * 100) + '%';
       $('ring1').style.transform = `translate3d(${-p * 60}px, ${p * 36}px, 0) scale(${1 + p * 0.08})`;
       $('ring2').style.transform = `translate3d(${p * 48}px, ${-p * 28}px, 0) scale(${1 - p * 0.05})`;
+
+      // Continuous thumb-linked preview response during stage 0 (Empty)
+      const emptyHint = $('empty-scroll-hint');
+      if (emptyHint) emptyHint.style.opacity = String(Math.max(0, 1 - p * 18));
+      const emptyCard = ph.querySelector('.empty-state');
+      if (emptyCard && p > 0 && p < 0.20 && !REDUCED_MOTION) {
+        const ep = p / 0.20;
+        emptyCard.style.transition = 'opacity .3s ease';
+        emptyCard.style.transform = `translateY(${(-ep * 28).toFixed(1)}px) scale(${(1 - ep * 0.06).toFixed(3)})`;
+      } else if (emptyCard) {
+        emptyCard.style.transition = '';
+        emptyCard.style.transform = '';
+      }
 
       const nextMode = Math.min(4, Math.floor(p * 5));
       setMode(nextMode);
       // On mobile, slide away top app bar during Catalog/List/Shop/Focus to give more space to the mockup
-      const pinEl = document.querySelector('.pin');
       const shouldHideNav = innerWidth <= 900 && nextMode >= 1;
       pinEl.classList.toggle('nav-away', shouldHideNav);
       fitPhone();
@@ -1367,19 +1399,18 @@
     }
 
     function fitPhone() {
+      const slot = document.querySelector('.phone-slot');
+      const sr = slot ? slot.getBoundingClientRect() : null;
       const small = innerWidth <= 900;
-      if (small) {
-        const navHidden = document.querySelector('.pin').classList.contains('nav-away');
-        const sayCol = document.querySelector('.say-col');
-        const usedH = sayCol ? sayCol.getBoundingClientRect().height : 84;
-        // Include stage-grid padding (top+bottom), gap, bob (±6px), and 2.2° rotation box growth
-        const topChrome = navHidden ? 48 : 84;
-        const availH = Math.max(160, innerHeight - usedH - topChrome);
-        const availW = Math.max(160, innerWidth - 36);
-        phoneScale = Math.min(1.06, Math.max(0.38, Math.min(availH / 682, availW / 332)));
+      if (sr && sr.height > 80 && sr.width > 80) {
+        // Measure the real rendered .phone-slot cell (works accurately whether Chrome URL bar is shown or collapsed)
+        const availH = Math.max(160, sr.height - (small ? 22 : 20));
+        const availW = Math.max(160, sr.width - (small ? 30 : 28));
+        const maxScale = small ? 1.06 : 1;
+        phoneScale = Math.min(maxScale, Math.max(0.36, Math.min(availH / 682, availW / 332)));
       } else {
-        const availH = Math.max(240, innerHeight - 112);
-        phoneScale = Math.min(1, Math.max(0.55, availH / 682));
+        const pinH = document.querySelector('.pin')?.clientHeight || innerHeight;
+        phoneScale = Math.min(1, Math.max(0.42, (pinH - 112) / 682));
       }
       ph.style.zoom = '';
       applyPhoneTransform(lastTourP);
@@ -1387,7 +1418,8 @@
 
     function jumpToStage(idx) {
       const tour = $('tour');
-      const span = Math.max(1, tour.offsetHeight - innerHeight);
+      const pinH = document.querySelector('.pin')?.clientHeight || innerHeight;
+      const span = Math.max(1, tour.offsetHeight - pinH);
       scrollTo({ top: tour.offsetTop + ((idx + 0.15) / 5) * span, behavior: 'smooth' });
     }
     dots.forEach(btn => btn.onclick = () => jumpToStage(Number(btn.dataset.jump)));
@@ -1398,6 +1430,9 @@
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', () => { fitPhone(); onScroll(); });
+    if (window.visualViewport) {
+      visualViewport.addEventListener('resize', () => { fitPhone(); onScroll(); });
+    }
 
     // 3. Auto-animating Voice Playback (English -> Tamil -> Hindi on scroll into view!)
     const VOICE = {
