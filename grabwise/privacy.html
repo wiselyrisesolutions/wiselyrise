@@ -283,7 +283,7 @@
       <div class="hero-tag">🔒 Privacy &amp; Data Governance</div>
       <h1>Privacy Policy</h1>
       <p>GrabWise is built privacy-first: offline by default, zero advertising SDKs, anonymous 8-character family invites, and transparent cloud controls.</p>
-      <div class="effective">Effective Date: December 29, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
+      <div class="effective">Effective Date: December 30, 2026 &nbsp;·&nbsp; Publisher: WiselyRise Solutions</div>
     </div>
   </header>
 
@@ -361,16 +361,16 @@
       <ul>
         <li><strong>Household Identifiers:</strong> A randomly generated household ID, user-chosen space name (e.g., "Cozy Kitchen" or "Coconut"), and an 8-character alphanumeric join code formatted as <code>XXXX-XXXX</code>.</li>
         <li><strong>List &amp; Trip Items:</strong> Item names, quantities, units, store tags, brand preference flags, notes, trip luggage intent (<code>Pack &amp; Take</code> / <code>Bring Back</code>), and purchase timestamps.</li>
-        <li><strong>Push Notification Tokens:</strong> If you enable notifications, a Firebase Cloud Messaging (FCM) device token is stored under <code>users/{uid}/fcmTokens</code> solely to deliver household join-request ("Knock"), approval, and "couldn't find" alerts.</li>
-        <li><strong>Anonymous Session UID:</strong> A Firebase Authentication anonymous UID used strictly by Firestore Security Rules to verify household membership without requiring emails or phone numbers.</li>
+        <li><strong>Push Notification Tokens:</strong> If you enable notifications, a device push token is stored securely solely to deliver household join-request ("Knock"), approval, and "couldn't find" alerts.</li>
+        <li><strong>Anonymous Session ID:</strong> A randomly generated anonymous session identifier used strictly by our cloud security rules to verify household membership without requiring emails or phone numbers.</li>
       </ul>
 
       <h3>C. Optional Google / Apple Sign-In &amp; Cross-Device Cloud Backup</h3>
       <p>If you choose to link a Google Account (or Apple Account where available on Apple platforms) for cross-device space continuity and Firebase cloud backup:</p>
       <ul>
         <li><strong>Data Collected:</strong> Your email address, display name, and authentication UID via standard OAuth 2.0.</li>
-        <li><strong>Synced Preferences &amp; Habit Summary:</strong> For active Pro accounts, your spaces registry, custom items, favorites, catalog preferences, and compact purchase habit statistics (<code>users/{uid}/purchaseStats</code> — purchase counts and average restock intervals only) are synced to Firebase Cloud Firestore (<code>asia-south1</code> / Mumbai, India).</li>
-        <li><strong>Account Migration:</strong> When linking an anonymous guest session to an existing cloud account (Google, or Apple where available), our server-side <code>migrateAnonymousAccount</code> function transfers your household ownership, invite codes, FCM tokens, purchase stats, and subscription binding atomically, then removes the orphaned anonymous user record.</li>
+        <li><strong>Synced Preferences &amp; Habit Summary:</strong> For active Pro accounts, your spaces registry, custom items, favorites, catalog preferences, and compact purchase habit statistics (purchase counts and average restock intervals only) are synced to our cloud database in the <code>asia-south1</code> region (Mumbai, India).</li>
+        <li><strong>Account Migration:</strong> When linking an anonymous guest session to an existing cloud account (Google, or Apple where available), our backend service transfers your household ownership, invite codes, notification tokens, purchase stats, and subscription binding atomically, then removes the orphaned anonymous user record.</li>
         <li><strong>Purpose:</strong> Restoring your Multi-Household Spaces, lists, preferences, and subscription status across devices. Never used for marketing or profiling.</li>
       </ul>
     </section>
@@ -392,7 +392,7 @@
       <h3>A. Voice Grocery Basket (Microphone Dictation)</h3>
       <ul>
         <li>Microphone permission is requested only when you tap the microphone control inside Voice Grocery Basket.</li>
-        <li>Speech transcription runs via your operating system's native speech service (Android Google Speech Recognition / iOS Speech Framework), parsed deterministically on-device by <code>SmartGroceryParser</code> across English, Tamil, Hindi, and Tanglish.</li>
+        <li>Speech transcription runs via your operating system's native speech service (Android Google Speech Recognition / iOS Speech Framework) and is parsed deterministically on-device across English, Tamil, Hindi, and Tanglish.</li>
         <li><strong>WiselyRise never records, uploads, or stores raw audio on any server.</strong></li>
       </ul>
 
@@ -409,9 +409,11 @@
         <strong>No Financial Data Stored by WiselyRise:</strong> All GrabWise Pro trials and annual subscriptions (product ID <code>grabwise_pro_yearly</code>, regional pricing shown in Play checkout — e.g. <code>₹499/year</code> in India) are processed securely through <strong>Google Play Billing</strong>. WiselyRise never collects or stores card numbers, UPI IDs, or bank credentials.
       </div>
       <ul>
-        <li>When you activate a free trial, redeem a promo code, or purchase GrabWise Pro, our backend Cloud Function (<code>verifyPlaySubscription</code>) verifies the purchase directly with Google Play Developer API. We store the subscription status, plan identifier (<code>grabwise_pro_yearly</code>), trial/paid expiry timestamps (<code>subscriptionExpiresAtTs</code>), order ID, renewal flag, and a <strong>SHA-256 hash</strong> of the purchase token (<code>play_subscription_tokens/{tokenHash}</code>) bound to your Firebase UID strictly to prevent token hijacking and unlock Pro features (Live Share Code &amp; Family Sync, Push Alerts, Household Pass, Cloud Backup &amp; Web Sync, Unlimited Household Spaces, and Synced Templates &amp; Photos).</li>
-        <li><strong>Real-Time Status Updates (RTDN):</strong> Google Play sends server-to-server renewal, cancellation, and expiration notifications via authenticated Google Cloud Pub/Sub to our <code>handlePlayRtdnWebhook</code> function so entitlements remain accurate across Android and Web.</li>
-        <li><strong>Household Pass Sync:</strong> When a household organizer holds an active Pro subscription, server-owned entitlement fields (<code>isOwnerPro</code>, expiry timestamp, plan type) are written to that shared household record so approved family members share Pro benefits automatically.</li>
+        <li>When you activate a free trial, redeem a promo code, or purchase GrabWise Pro, our backend verification service verifies the purchase directly with the Google Play Developer API. We store the subscription state, plan identifier (<code>grabwise_pro_yearly</code>), trial/paid expiry timestamps, order ID, renewal flag, region code, test-purchase flag, and a <strong>SHA-256 hash</strong> of the purchase token bound to your account identifier strictly for entitlement verification, fraud prevention, and unlocking Pro features (Live Share Code &amp; Family Sync, Push Alerts, Household Pass, Cloud Backup &amp; Web Sync, Unlimited Household Spaces, and Synced Templates &amp; Photos).</li>
+        <li><strong>Orphaned Token Reclaim After Account Deletion:</strong> If you delete or disconnect your cloud account, live accounts remain protected from cross-account token claiming; however, once the bound account no longer exists, the verified Google Play purchaser may reclaim that subscription token via <strong>Restore</strong> (or automatic on-device reconciliation) to continue using an active Google Play subscription.</li>
+        <li><strong>Temporary Anonymous Session for Offline Play Pro:</strong> If you disconnect your cloud account while holding an active Google Play subscription on your device, GrabWise may create a temporary anonymous session identifier solely to re-verify your active Google Play entitlement without linking an email or personal profile.</li>
+        <li><strong>Real-Time Status Updates:</strong> Google Play sends server-to-server renewal, cancellation, and expiration notifications via authenticated Google Cloud messaging to our backend service so entitlements remain accurate across Android and Web. Notifications for deleted accounts do not recreate user profiles.</li>
+        <li><strong>Household Pass Sync &amp; Visibility:</strong> When a household organizer holds an active Pro subscription, server-verified entitlement status (active status, expiry timestamp, and plan type) is synced to that shared household record so approved family members inherit Pro benefits automatically. Members can see the shared space's Household Pass status and shared list contents, but never the organizer's payment details or email address.</li>
       </ul>
     </section>
 
@@ -478,7 +480,7 @@
       <ul>
         <li><strong>Bought Item Cleanup:</strong> Configurable auto-cleanup for purchased items (Manual, 24h, 48h default, or 7 days).</li>
         <li><strong>Inactive Cloud Households:</strong> Households with zero activity for over 90 days are eligible for cleanup after extended inactivity.</li>
-        <li><strong>1-Tap In-App Erasure:</strong> Go to <em>Profile &amp; Settings → Account &amp; Household → Account, Sync &amp; Privacy → Delete Account &amp; Cloud Data</em> to clear your local data and purge your cloud household document, items, uploaded photos, purchase stats, FCM tokens, and Firebase Auth session immediately. Deleting your GrabWise account does <strong>not</strong> automatically cancel an active Google Play subscription—please cancel renewals separately in Google Play Store settings. Deactivated <code>inviteCodes</code> entries (<code>isActive: false</code>) may remain solely as non-personal anti-reuse tombstones so retired codes cannot be hijacked by strangers, and hashed server-only Play subscription verification records (<code>play_subscription_tokens</code>) may be retained solely for billing audit and fraud prevention.</li>
+        <li><strong>1-Tap Disconnect or Erasure:</strong> Go to <em>Profile &amp; Settings → Account &amp; Household → Account, Sync &amp; Privacy</em> to choose <em>Disconnect Cloud Account &amp; Go Offline</em> (removes cloud records while keeping local offline copies) or <em>Delete Account &amp; Cloud Data</em> (also wipes local data). Both purge your cloud household document, items, uploaded photos, purchase stats, notification tokens, and sign-in session. Neither option automatically cancels an active Google Play subscription—please cancel renewals separately in Google Play Store settings. Deactivated invite code entries may remain solely as non-personal anti-reuse tombstones so retired codes cannot be hijacked by strangers, and hashed server-only Play subscription verification records may be retained solely for billing audit, fraud prevention, and legitimate purchase restoration. Real-time billing updates for deleted accounts are skipped so deleted user profiles are not recreated.</li>
         <li><strong>Email Erasure Request:</strong> If you uninstalled the app, email <a href="mailto:contact@wiselyrise.in">contact@wiselyrise.in</a> with subject <em>"Data Erasure Request - GrabWise"</em> and your household code or linked Google email; we permanently remove cloud records within 30 days.</li>
       </ul>
     </section>
