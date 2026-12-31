@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -199,9 +199,15 @@
       pointer-events: none; border-radius: 0 2px 2px 0;
     }
     .step-dot {
-      font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.72);
-      padding: 5px 12px; border-radius: 999px; transition: all .25s ease;
+      position: relative; overflow: hidden;
+      font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.78);
+      padding: 5px 12px; border-radius: 999px; transition: color .2s ease, background-color .2s ease;
     }
+    .step-dot .seg-fill {
+      display: none; position: absolute; inset: 0; width: 0%;
+      background: var(--gold); border-radius: 999px; z-index: 0; pointer-events: none;
+    }
+    .step-dot span { position: relative; z-index: 1; }
     .step-dot.on { background: var(--gold); color: #12301F; }
 
     .say { display: grid; min-height: 280px; align-content: center; }
@@ -220,6 +226,14 @@
       display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
       font-size: 13.5px; font-weight: 600; color: rgba(226,244,233,0.85);
     }
+    .mobile-tags {
+      display: none;
+      align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+      color: rgba(230, 246, 236, 0.88);
+      white-space: nowrap; margin-top: 2px;
+    }
+    .mobile-tags .sep { margin: 0 7px; opacity: 0.55; }
     .plat-tag {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 4px 11px; border-radius: 999px;
@@ -266,14 +280,14 @@
     }
     .ph-prog i { display: block; height: 100%; width: 0%; background: var(--leaf); border-radius: 99px; transition: width .35s ease; }
 
-    /* Empty List State */
+    /* Empty List State — clean fast exit so it never ghosts over Catalog */
     .empty-state {
       position: absolute; left: 20px; right: 20px; top: 136px;
       text-align: center; padding: 44px 20px;
       background: #FFFFFF; border-radius: 26px; border: 1px dashed #C7DCCE;
       box-shadow: 0 8px 24px rgba(18,48,31,0.06);
-      opacity: 0; pointer-events: none; transform: translateY(18px) scale(0.96);
-      transition: all .48s cubic-bezier(.22,.8,.24,1); z-index: 12;
+      opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.97);
+      transition: opacity .14s ease, transform .20s ease; z-index: 12;
     }
     .empty-ico {
       width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 20px;
@@ -284,14 +298,31 @@
     .empty-cta {
       display: inline-block; background: #1E7B4F; color: #FFFFFF;
       font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+      transition: transform .18s ease, box-shadow .22s ease;
+    }
+    .empty-cta.press-cue {
+      transform: scale(0.94);
+      box-shadow: 0 0 0 8px rgba(30, 123, 79, 0.22), 0 0 0 16px rgba(30, 123, 79, 0.08);
     }
     .empty-scroll-hint {
       display: none; margin-top: 18px; font-size: 12px; font-weight: 700;
       color: #1E7B4F; letter-spacing: 0.2px; opacity: 0.85;
       animation: hintBounce 1.8s ease-in-out infinite;
     }
+    .empty-auto-note {
+      display: none; margin-top: 16px; font-size: 11.5px; font-weight: 700;
+      color: #1E7B4F; align-items: center; gap: 6px; opacity: 0.85;
+    }
+    .empty-auto-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #1E7B4F;
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.55); opacity: 0.45; } }
     @keyframes hintBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-    .ph.m0 .empty-state { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .ph.m0 .empty-state {
+      opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
+      transition: opacity .26s ease, transform .28s cubic-bezier(.22,.8,.24,1);
+    }
 
     /* Real-App-Style Bottom Floating Action Capsule */
     .ph-dock {
@@ -310,14 +341,34 @@
     .ph-dock span.on { background: #12301F; color: #FFFFFF; box-shadow: 0 4px 10px rgba(18,48,31,0.20); }
     .ph-dock svg { width: 13px; height: 13px; }
 
-    /* Morphing Item Cards — ultra-soft hairline border + airy shadow */
-    .it, .it > * { position: absolute; transition: all .60s cubic-bezier(.62, .02, .2, 1); }
+    /* Morphing Item Cards — explicit synced transitions (zero fast-scroll collisions) */
     .it {
+      position: absolute;
       background: #FFFFFF; border-radius: 16px;
       border: 1px solid rgba(18, 48, 31, 0.055);
       box-shadow: 0 2px 10px rgba(18, 48, 31, 0.045);
       overflow: hidden;
+      transition:
+        opacity .24s ease,
+        transform .38s cubic-bezier(.22,.8,.24,1),
+        left .38s cubic-bezier(.22,.8,.24,1),
+        top .38s cubic-bezier(.22,.8,.24,1),
+        width .38s cubic-bezier(.22,.8,.24,1),
+        height .38s cubic-bezier(.22,.8,.24,1),
+        border-radius .3s ease,
+        border-color .2s ease;
     }
+    .it > * {
+      position: absolute;
+      transition:
+        opacity .18s ease,
+        transform .32s cubic-bezier(.22,.8,.24,1),
+        left .36s cubic-bezier(.22,.8,.24,1),
+        top .36s cubic-bezier(.22,.8,.24,1),
+        width .36s cubic-bezier(.22,.8,.24,1),
+        height .36s cubic-bezier(.22,.8,.24,1);
+    }
+    .ph.snap .it, .ph.snap .it > *, .ph.snap .empty-state { transition: none !important; }
     .it img { object-fit: contain; background: #F7FBF8; border-radius: 11px; padding: 3px; }
     .it b { font-size: 13.5px; font-weight: 700; color: #12301F; white-space: nowrap; }
     .it small { font-size: 11px; font-weight: 600; color: #647A6C; white-space: nowrap; }
@@ -337,9 +388,16 @@
       background: #FFFFFF; color: #12301F; font-size: 14px; font-weight: 800;
       display: grid; place-items: center; line-height: 1;
       box-shadow: 0 1px 3px rgba(0,0,0,0.09);
+      transition: transform .16s ease, background-color .18s ease, color .18s ease, box-shadow .22s ease;
+    }
+    .it .stepper button.qty-tap {
+      background: #1E7B4F; color: #FFFFFF;
+      transform: scale(0.86);
+      box-shadow: 0 0 0 5px rgba(30, 123, 79, 0.24);
     }
     .it .stepper button:disabled { opacity: 0.35; cursor: default; }
-    .it .stepper span { padding: 0 4px; font-size: 11px; white-space: nowrap; }
+    .it .stepper span { padding: 0 4px; font-size: 11px; white-space: nowrap; transition: color .18s ease; }
+    .it .stepper span.qty-bump { color: #1E7B4F; }
     .it .act {
       border-radius: 999px; background: #1E7B4F; color: #FFFFFF;
       font-size: 12px; font-weight: 700;
@@ -767,40 +825,46 @@
 
     @media (max-width: 900px) {
       .nav-link { display: none; }
-      .hero-nav { padding: 10px 14px; transition: opacity .26s ease, transform .26s ease; }
-      .pin.nav-away .hero-nav { opacity: 0; transform: translateY(-100%); pointer-events: none; }
-      .nav-brand { font-size: 19px; gap: 8px; }
+      .tour { height: auto; }
+      .pin { position: relative; height: 100vh; height: 100dvh; min-height: 620px; max-height: 920px; }
+      .hero-nav { padding: 12px 16px 6px; }
+      .nav-brand { font-size: 18.5px; gap: 8px; }
       .nav-brand img { width: 30px; height: 30px; border-radius: 8px; }
       .btn-gold-sm { padding: 7px 14px; font-size: 12.5px; }
       .stage-grid {
         grid-template-columns: 1fr;
         grid-template-rows: auto minmax(0, 1fr);
-        padding: 50px 6px 10px;
-        gap: 8px; align-items: center;
+        padding: 50px 10px 10px;
+        gap: 6px; align-items: center;
       }
-      .pin.nav-away .stage-grid { padding-top: 14px; }
-      .say-col { position: relative; z-index: 10; gap: 6px; padding: 0 8px; align-items: center; text-align: center; }
-      .step-rail { padding: 3px 3px 5px; gap: 2px; align-self: center; }
-      .rail-progress { display: block; }
-      .step-dot { font-size: 10.5px; padding: 4px 8px; }
+      .say-col { position: relative; z-index: 10; gap: 6px; padding: 0 6px; align-items: center; text-align: center; }
+      .step-rail { padding: 3px; gap: 2px; align-self: center; }
+      .rail-progress { display: none; }
+      .step-dot { font-size: 10.5px; padding: 4px 8.5px; color: rgba(255,255,255,0.78); }
+      .step-dot .seg-fill { display: block; }
+      .step-dot.done { background: rgba(255, 210, 77, 0.24); color: #FFF8DD; }
+      .step-dot.on { color: #12301F; background: rgba(255, 210, 77, 0.30); }
+      .step-dot.on .seg-fill { width: var(--prog, 0%); }
       .say { min-height: 0; width: 100%; }
-      .say > div { text-align: center; transition: opacity .26s ease, transform .26s cubic-bezier(.22,.8,.24,1), visibility .26s; }
+      .say > div { text-align: center; transition: opacity .24s ease, transform .24s cubic-bezier(.22,.8,.24,1), visibility .24s; }
       .say h1, .say h2 {
         font-size: clamp(19px, 5vw, 24px);
-        line-height: 1.16; letter-spacing: -0.02em;
+        line-height: 1.15; letter-spacing: -0.02em;
       }
       .say em { display: inline; }
       .say p, .say .btn-gold, .hero-meta-row, .btn-web, .scroll-cue { display: none; }
-      .empty-scroll-hint { display: block; }
+      .mobile-tags { display: inline-flex; }
+      .empty-scroll-hint { display: none; }
+      .empty-auto-note { display: inline-flex; }
       .phone-slot {
         position: relative; z-index: 2;
         height: 100%; width: 100%; min-height: 0;
         display: flex; align-items: center; justify-content: center;
         overflow: hidden;
+        touch-action: pan-y;
       }
       .ph { position: absolute; border-width: 8px; border-radius: 40px; transform-origin: center center; }
       .voice-card, .sync-story, .sync-pillars, .plans { grid-template-columns: 1fr; }
-      .tour { height: 290vh; }
       section.sec { padding: 64px 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -838,11 +902,11 @@
       <div class="stage-grid">
         <div class="say-col">
           <div class="step-rail" role="tablist" aria-label="App flow steps">
-            <button class="step-dot on" data-jump="0">Empty</button>
-            <button class="step-dot" data-jump="1">Catalog</button>
-            <button class="step-dot" data-jump="2">List</button>
-            <button class="step-dot" data-jump="3">Shop</button>
-            <button class="step-dot" data-jump="4">Focus</button>
+            <button class="step-dot on" data-jump="0" role="tab" aria-selected="true"><i class="seg-fill"></i><span>Empty</span></button>
+            <button class="step-dot" data-jump="1" role="tab" aria-selected="false"><i class="seg-fill"></i><span>Catalog</span></button>
+            <button class="step-dot" data-jump="2" role="tab" aria-selected="false"><i class="seg-fill"></i><span>List</span></button>
+            <button class="step-dot" data-jump="3" role="tab" aria-selected="false"><i class="seg-fill"></i><span>Shop</span></button>
+            <button class="step-dot" data-jump="4" role="tab" aria-selected="false"><i class="seg-fill"></i><span>Focus</span></button>
             <i class="rail-progress" id="rail-progress" aria-hidden="true"></i>
           </div>
 
@@ -880,6 +944,10 @@
             </div>
           </div>
 
+          <div class="mobile-tags" aria-label="Key features">
+            Family Sync<span class="sep">·</span>Works Offline<span class="sep">·</span>Zero Ads
+          </div>
+
           <div class="scroll-cue">
             <span class="scroll-line"><i id="stage-fill"></i></span>
             <span id="cue-text">Scroll to open Catalog</span>
@@ -901,6 +969,7 @@
               <p>Your list is empty. Pick groceries from the visual catalog or add by voice.</p>
               <button class="empty-cta" id="btn-browse-cat">+ Browse Catalog</button>
               <div class="empty-scroll-hint" id="empty-scroll-hint">↓ Scroll to see it fill</div>
+              <div class="empty-auto-note"><span class="empty-auto-dot"></span>Opening catalog…</div>
             </div>
 
             <!-- Real-app-style bottom floating action capsule -->
@@ -1162,8 +1231,8 @@
       addEventListener('resize', resize); resize(); requestAnimationFrame(draw);
     })();
 
-    // 2. Single-phone 5-stage continuous morphing engine
-    const ITEMS = [
+    // 2. Single-phone 5-stage engine (Mobile: Stories autoplay | Desktop: hardened scroll tour)
+    const BASE_ITEMS = [
       { name: 'Carrot', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/carrot.png' },
       { name: 'Cucumber', qty: 500, step: 250, unit: 'g', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/cucumber.png' },
       { name: 'Garlic', qty: 250, step: 50, unit: 'g', store: 'Local Store', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/garlic.png' },
@@ -1173,8 +1242,40 @@
       { name: 'Potato', qty: 1, step: 0.5, unit: 'kg', store: 'Anywhere', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/potato.png' },
       { name: 'Tomato', qty: 1, step: 0.5, unit: 'kg', store: 'Farmers Market', img: (location.protocol==='file:'?'':'/grabwise/')+'assets/vegetables/tomoto_red.png' },
     ];
+    const ITEMS = BASE_ITEMS.map(it => ({ ...it }));
+
+    const mobileMQ = matchMedia('(max-width: 900px)');
+    const isMobileStory = () => mobileMQ.matches;
+    const STAGE_DURS = [2500, 3100, 3000, 3200, 3000];
 
     const ph = $('ph');
+    const browseBtn = $('btn-browse-cat');
+    let autoGrab = null, autoPick = null, stageTimers = [], resumeTimer = null;
+    let storyPlaying = !REDUCED_MOTION, stageStart = 0, elapsedBeforePause = 0, storyRaf = null;
+    let lastTourP = 0, lastScrollTs = 0, phoneScale = 1;
+
+    function clearStageTimers() {
+      clearInterval(autoGrab); autoGrab = null;
+      clearInterval(autoPick); autoPick = null;
+      stageTimers.forEach(clearTimeout);
+      stageTimers = [];
+      browseBtn.classList.remove('press-cue');
+      nodes.forEach(n => {
+        n.querySelector('.act').classList.remove('celebrate');
+        n.querySelector('.inc').classList.remove('qty-tap');
+        n.querySelector('.dec').classList.remove('qty-tap');
+        n.querySelector('.qtxt').classList.remove('qty-bump');
+      });
+    }
+    function scheduleStage(fn, ms) { stageTimers.push(setTimeout(fn, ms)); }
+
+    function pauseStoryBriefly() {
+      if (!isMobileStory() || REDUCED_MOTION) return;
+      pauseStory();
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => playStory(), 5000);
+    }
+
     const nodes = ITEMS.map((it, i) => {
       const el = document.createElement('div');
       el.className = 'it';
@@ -1189,14 +1290,16 @@
         `<span class="miss">? Could not find in store</span>`;
 
       el.querySelector('.plus').onclick = () => {
+        pauseStoryBriefly();
         el.classList.toggle('picked');
         el.querySelector('.plus').textContent = el.classList.contains('picked') ? '✓' : '+';
         refreshStats();
       };
-      el.querySelector('.dec').onclick = (e) => { e.stopPropagation(); updateQty(i, -1); };
-      el.querySelector('.inc').onclick = (e) => { e.stopPropagation(); updateQty(i, 1); };
+      el.querySelector('.dec').onclick = (e) => { e.stopPropagation(); clearStageTimers(); pauseStoryBriefly(); updateQty(i, -1); };
+      el.querySelector('.inc').onclick = (e) => { e.stopPropagation(); clearStageTimers(); pauseStoryBriefly(); updateQty(i, 1); };
       el.querySelector('.act').onclick = () => {
         clearInterval(autoGrab);
+        pauseStoryBriefly();
         el.classList.toggle('got');
         refreshStats();
       };
@@ -1210,6 +1313,17 @@
       return `${v} ${it.unit}`;
     }
 
+    function resetAllQty() {
+      ITEMS.forEach((it, i) => {
+        it.qty = BASE_ITEMS[i].qty;
+        const label = fmtQty(it);
+        nodes[i].querySelector('.qtxt').textContent = label;
+        nodes[i].querySelector('.dec').disabled = it.qty <= it.step;
+        nodes[i].querySelector('.inc').disabled = it.qty >= (it.unit === 'g' ? 20000 : 20);
+        if (mode !== 2) nodes[i].querySelector('.meta').textContent = label;
+      });
+    }
+
     function updateQty(i, dir) {
       const it = ITEMS[i];
       const maxQty = it.unit === 'g' ? 20000 : 20;
@@ -1219,6 +1333,19 @@
       nodes[i].querySelector('.dec').disabled = it.qty <= it.step;
       nodes[i].querySelector('.inc').disabled = it.qty >= maxQty;
       if (mode !== 2) nodes[i].querySelector('.meta').textContent = label;
+    }
+
+    function pulseQtyStep(idx, dir) {
+      if (mode !== 2 || (isMobileStory() && !storyPlaying)) return;
+      const btn = nodes[idx].querySelector(dir > 0 ? '.inc' : '.dec');
+      const qtxt = nodes[idx].querySelector('.qtxt');
+      btn.classList.add('qty-tap');
+      qtxt.classList.add('qty-bump');
+      updateQty(idx, dir);
+      scheduleStage(() => {
+        btn.classList.remove('qty-tap');
+        qtxt.classList.remove('qty-bump');
+      }, 340);
     }
 
     function layoutItems(m) {
@@ -1234,7 +1361,7 @@
       });
     }
 
-    let mode = -1, autoGrab = null, autoPick = null, phoneScale = 1, lastTourP = 0;
+    let mode = -1;
     const TITLES = ['My List', 'Catalog', 'My List', 'Shop Mode', 'Focus'];
     const CUES = [
       'Scroll to open Catalog',
@@ -1248,11 +1375,22 @@
     const dockSpans = [...$('ph-dock').children];
 
     function syncCelebrate(p) {
+      if (isMobileStory()) return;
       const allGot = nodes.every(n => n.classList.contains('got'));
       nodes.forEach(n => n.querySelector('.act').classList.remove('celebrate'));
       if (mode === 4 && p > 0.90 && !allGot) {
         ph.querySelector('.it.cur .act')?.classList.add('celebrate');
       }
+    }
+
+    function updateDotsProgress(pct) {
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i === mode);
+        d.classList.toggle('done', isMobileStory() && i < mode);
+        d.setAttribute('aria-selected', i === mode ? 'true' : 'false');
+        if (isMobileStory() && i === mode) d.style.setProperty('--prog', `${Math.max(0, Math.min(100, pct))}%`);
+        else d.style.setProperty('--prog', '0%');
+      });
     }
 
     function refreshStats() {
@@ -1275,15 +1413,20 @@
       syncCelebrate(lastTourP);
     }
 
-    function setMode(m) {
-      if (m === mode) return;
+    function setMode(m, { instant = false, force = false } = {}) {
+      if (m === mode && !force) return;
+      const jumpFar = mode >= 0 && Math.abs(m - mode) >= 2;
+      const snap = instant || (!isMobileStory() && jumpFar);
       mode = m;
-      clearInterval(autoGrab); clearInterval(autoPick);
-      ph.className = 'ph m' + m;
+      elapsedBeforePause = 0;
+      stageStart = performance.now();
+      clearStageTimers();
+
+      ph.className = 'ph m' + m + (snap ? ' snap' : '');
       $('ph-title').textContent = TITLES[m];
       $('cue-text').textContent = CUES[m];
       sayDivs.forEach((d, i) => d.classList.toggle('on', i === m));
-      dots.forEach((d, i) => d.classList.toggle('on', i === m));
+      updateDotsProgress(isMobileStory() && storyPlaying ? 0 : 100);
       dockSpans.forEach(s => s.classList.remove('on'));
       const activeDock = m === 1 ? 'catalog' : (m >= 3 ? 'shop' : 'list');
       dockSpans.find(s => s.dataset.dock === activeDock)?.classList.add('on');
@@ -1296,50 +1439,116 @@
       });
 
       if (m === 0) {
+        resetAllQty();
         nodes.forEach(n => { n.classList.remove('got', 'picked'); n.querySelector('.plus').textContent = '+'; });
+        if (isMobileStory() && storyPlaying) {
+          scheduleStage(() => browseBtn.classList.add('press-cue'), STAGE_DURS[0] - 380);
+        }
       }
       if (m === 1) {
         nodes.forEach(n => n.classList.remove('got'));
-        const alreadyPicked = nodes.some(n => n.classList.contains('picked'));
+        const alreadyPicked = !isMobileStory() && nodes.some(n => n.classList.contains('picked'));
+        if (isMobileStory()) {
+          nodes.forEach(n => { n.classList.remove('picked'); n.querySelector('.plus').textContent = '+'; });
+        }
         if (!alreadyPicked) {
           if (REDUCED_MOTION) {
             nodes.forEach(n => { n.classList.add('picked'); n.querySelector('.plus').textContent = '✓'; });
           } else {
             let idx = 0;
             autoPick = setInterval(() => {
+              if (isMobileStory() && !storyPlaying) return;
               if (idx < nodes.length) {
                 nodes[idx].classList.add('picked');
                 nodes[idx].querySelector('.plus').textContent = '✓';
                 idx++; refreshStats();
-              } else clearInterval(autoPick);
-            }, 210);
+              } else { clearInterval(autoPick); autoPick = null; }
+            }, isMobileStory() ? 230 : 210);
           }
         }
       }
       if (m === 2) {
+        resetAllQty();
         nodes.forEach(n => { n.classList.remove('got'); n.classList.add('picked'); n.querySelector('.plus').textContent = '✓'; });
+        if (!REDUCED_MOTION) {
+          // Micro-scene: adjust Carrot (500 g -> 750 g -> 1 kg) and Tomato (1 kg -> 1.5 kg)
+          scheduleStage(() => pulseQtyStep(0, 1), 650);
+          scheduleStage(() => pulseQtyStep(0, 1), 1300);
+          scheduleStage(() => pulseQtyStep(7, 1), 2000);
+        }
       }
       if (m === 3) {
+        if (isMobileStory()) {
+          nodes.forEach(n => { n.classList.remove('got'); n.classList.add('picked'); n.querySelector('.plus').textContent = '✓'; });
+        }
         let count = nodes.filter(n => n.classList.contains('got')).length;
+        const targetGot = isMobileStory() ? 2 : 3;
         if (REDUCED_MOTION) {
-          while (count < 3) {
+          while (count < targetGot) {
             const next = nodes.find(n => !n.classList.contains('got'));
             if (!next) break;
             next.classList.add('got'); count++;
           }
         } else {
           autoGrab = setInterval(() => {
-            if (count < 3) {
+            if (isMobileStory() && !storyPlaying) return;
+            if (count < targetGot) {
               const next = nodes.find(n => !n.classList.contains('got'));
               if (next) { next.classList.add('got'); count++; refreshStats(); }
-            } else clearInterval(autoGrab);
-          }, 850);
+            } else { clearInterval(autoGrab); autoGrab = null; }
+          }, isMobileStory() ? 780 : 850);
+        }
+      }
+      if (m === 4 && isMobileStory()) {
+        // Keep Focus cleanly centered on Carrot (1 of 8) during story playback
+        nodes.forEach(n => { n.classList.remove('got'); n.classList.add('picked'); });
+        if (storyPlaying) {
+          scheduleStage(() => ph.querySelector('.it.cur .act')?.classList.add('celebrate'), 1450);
         }
       }
       refreshStats();
+      if (snap) { void ph.offsetWidth; ph.classList.remove('snap'); }
+    }
+
+    function storyTick(now) {
+      if (!isMobileStory() || !storyPlaying) { storyRaf = null; return; }
+      const dur = STAGE_DURS[mode];
+      const elapsed = elapsedBeforePause + (now - stageStart);
+      updateDotsProgress((elapsed / dur) * 100);
+      if (elapsed >= dur) {
+        setMode((mode + 1) % 5);
+      }
+      storyRaf = requestAnimationFrame(storyTick);
+    }
+
+    function playStory() {
+      if (!isMobileStory() || REDUCED_MOTION) return;
+      clearTimeout(resumeTimer);
+      storyPlaying = true;
+      stageStart = performance.now();
+      if (mode === 0) {
+        const rem = Math.max(80, STAGE_DURS[0] - elapsedBeforePause - 380);
+        scheduleStage(() => browseBtn.classList.add('press-cue'), rem);
+      }
+      if (!storyRaf) storyRaf = requestAnimationFrame(storyTick);
+    }
+
+    function pauseStory() {
+      if (!storyPlaying) return;
+      storyPlaying = false;
+      elapsedBeforePause += (performance.now() - stageStart);
+      stageTimers.forEach(clearTimeout);
+      stageTimers = [];
+      browseBtn.classList.remove('press-cue');
+      if (storyRaf) { cancelAnimationFrame(storyRaf); storyRaf = null; }
+      updateDotsProgress(100);
     }
 
     function applyPhoneTransform(p) {
+      if (isMobileStory()) {
+        ph.style.transform = `scale(${phoneScale})`;
+        return;
+      }
       const tilt = REDUCED_MOTION ? 0 : Math.sin(p * Math.PI * 2) * 2.2;
       const bobY = REDUCED_MOTION ? 0 : Math.sin(p * Math.PI * 4) * -6;
       ph.style.transform = `translateY(${bobY}px) rotate(${tilt}deg) scale(${phoneScale})`;
@@ -1349,13 +1558,18 @@
       const sy = scrollY;
       const maxDoc = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       $('top-progress').style.width = Math.min(100, (sy / maxDoc) * 100) + '%';
+      if (isMobileStory()) return;
 
+      const now = performance.now();
       const tour = $('tour'), rect = tour.getBoundingClientRect();
       const pinEl = document.querySelector('.pin');
       const pinH = pinEl.clientHeight || innerHeight;
       const span = Math.max(1, tour.offsetHeight - pinH);
       const p = Math.max(0, Math.min(0.9999, -rect.top / span));
+      const dt = Math.max(8, now - lastScrollTs);
+      const fastScroll = Math.abs(p - lastTourP) / dt > 0.0022;
       lastTourP = p;
+      lastScrollTs = now;
 
       $('stage-fill').style.width = (p * 100) + '%';
       const rp = $('rail-progress');
@@ -1363,25 +1577,21 @@
       $('ring1').style.transform = `translate3d(${-p * 60}px, ${p * 36}px, 0) scale(${1 + p * 0.08})`;
       $('ring2').style.transform = `translate3d(${p * 48}px, ${-p * 28}px, 0) scale(${1 - p * 0.05})`;
 
-      // Continuous thumb-linked preview response during stage 0 (Empty)
+      // Subtle thumb-linked response during stage 0 (Empty) on desktop
       const emptyHint = $('empty-scroll-hint');
       if (emptyHint) emptyHint.style.opacity = String(Math.max(0, 1 - p * 18));
       const emptyCard = ph.querySelector('.empty-state');
       if (emptyCard && p > 0 && p < 0.20 && !REDUCED_MOTION) {
         const ep = p / 0.20;
-        emptyCard.style.transition = 'opacity .3s ease';
-        emptyCard.style.transform = `translateY(${(-ep * 28).toFixed(1)}px) scale(${(1 - ep * 0.06).toFixed(3)})`;
+        emptyCard.style.transition = 'opacity .14s ease';
+        emptyCard.style.transform = `translateY(${(-ep * 24).toFixed(1)}px) scale(${(1 - ep * 0.05).toFixed(3)})`;
       } else if (emptyCard) {
         emptyCard.style.transition = '';
         emptyCard.style.transform = '';
       }
 
       const nextMode = Math.min(4, Math.floor(p * 5));
-      setMode(nextMode);
-      // On mobile, slide away top app bar during Catalog/List/Shop/Focus to give more space to the mockup
-      const shouldHideNav = innerWidth <= 900 && nextMode >= 1;
-      pinEl.classList.toggle('nav-away', shouldHideNav);
-      fitPhone();
+      setMode(nextMode, { instant: fastScroll });
       applyPhoneTransform(p);
       syncCelebrate(p);
     }
@@ -1389,12 +1599,11 @@
     function fitPhone() {
       const slot = document.querySelector('.phone-slot');
       const sr = slot ? slot.getBoundingClientRect() : null;
-      const small = innerWidth <= 900;
+      const small = isMobileStory();
       if (sr && sr.height > 80 && sr.width > 80) {
-        // Measure the real rendered .phone-slot cell (works accurately whether Chrome URL bar is shown or collapsed)
-        const availH = Math.max(160, sr.height - (small ? 22 : 20));
-        const availW = Math.max(160, sr.width - (small ? 30 : 28));
-        const maxScale = small ? 1.06 : 1;
+        const availH = Math.max(160, sr.height - (small ? 18 : 20));
+        const availW = Math.max(160, sr.width - (small ? 24 : 28));
+        const maxScale = small ? 1.04 : 1;
         phoneScale = Math.min(maxScale, Math.max(0.36, Math.min(availH / 682, availW / 332)));
       } else {
         const pinH = document.querySelector('.pin')?.clientHeight || innerHeight;
@@ -1405,21 +1614,80 @@
     }
 
     function jumpToStage(idx) {
+      if (isMobileStory()) {
+        clearTimeout(resumeTimer);
+        setMode(idx, { force: true });
+        playStory();
+        return;
+      }
       const tour = $('tour');
       const pinH = document.querySelector('.pin')?.clientHeight || innerHeight;
       const span = Math.max(1, tour.offsetHeight - pinH);
       scrollTo({ top: tour.offsetTop + ((idx + 0.15) / 5) * span, behavior: 'smooth' });
     }
     dots.forEach(btn => btn.onclick = () => jumpToStage(Number(btn.dataset.jump)));
-    $('btn-browse-cat').onclick = () => jumpToStage(1);
+    browseBtn.onclick = () => jumpToStage(1);
 
-    setMode(0);
-    fitPhone();
-    onScroll();
+    // Horizontal swipe on mobile phone mockup jumps cleanly between stages
+    (function () {
+      const slot = document.querySelector('.phone-slot');
+      if (!slot) return;
+      let sx = 0, sy = 0, active = false;
+      slot.addEventListener('touchstart', (e) => {
+        if (!isMobileStory() || e.changedTouches.length !== 1) return;
+        active = true; sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY;
+      }, { passive: true });
+      slot.addEventListener('touchend', (e) => {
+        if (!active || !isMobileStory()) return;
+        active = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          jumpToStage((mode + (dx < 0 ? 1 : -1) + 5) % 5);
+        }
+      }, { passive: true });
+    })();
+
+    // Pause mobile autoplay when hero leaves viewport or tab hides
+    const tourIO = new IntersectionObserver((entries) => {
+      if (!isMobileStory()) return;
+      if (!entries[0].isIntersecting) {
+        if (storyRaf) { cancelAnimationFrame(storyRaf); storyRaf = null; }
+      } else if (storyPlaying && !document.hidden && !storyRaf) {
+        stageStart = performance.now();
+        storyRaf = requestAnimationFrame(storyTick);
+      }
+    }, { threshold: 0.15 });
+    tourIO.observe($('tour'));
+    document.addEventListener('visibilitychange', () => {
+      if (!isMobileStory()) return;
+      if (document.hidden && storyRaf) { cancelAnimationFrame(storyRaf); storyRaf = null; }
+      else if (!document.hidden && storyPlaying && !storyRaf) {
+        stageStart = performance.now();
+        storyRaf = requestAnimationFrame(storyTick);
+      }
+    });
+
+    function initHeroMode() {
+      clearStageTimers();
+      clearTimeout(resumeTimer);
+      if (storyRaf) { cancelAnimationFrame(storyRaf); storyRaf = null; }
+      if (isMobileStory()) {
+        setMode(0, { instant: true, force: true });
+        fitPhone();
+        if (!REDUCED_MOTION) { storyPlaying = true; storyRaf = requestAnimationFrame(storyTick); }
+      } else {
+        setMode(0, { instant: true, force: true });
+        fitPhone();
+        onScroll();
+      }
+    }
+    mobileMQ.addEventListener('change', initHeroMode);
+    initHeroMode();
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', () => { fitPhone(); onScroll(); });
+    addEventListener('resize', () => { fitPhone(); if (!isMobileStory()) onScroll(); });
     if (window.visualViewport) {
-      visualViewport.addEventListener('resize', () => { fitPhone(); onScroll(); });
+      visualViewport.addEventListener('resize', fitPhone);
     }
 
     // 3. Auto-animating Voice Playback (English -> Tamil -> Hindi on scroll into view!)
