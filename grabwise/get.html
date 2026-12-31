@@ -41,14 +41,35 @@
       text-align: center;
       box-shadow: 0 12px 32px rgba(18, 48, 31, 0.08);
     }
-    .logo {
+    .logo-wrap {
+      position: relative;
       width: 68px;
       height: 68px;
       border-radius: 18px;
       margin: 0 auto 14px;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0D8C56 0%, #06573A 100%);
       box-shadow: 0 6px 18px rgba(7, 102, 69, 0.22);
     }
+    .logo {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      display: block;
+      object-fit: cover;
+    }
+    .logo-fallback {
+      position: absolute;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+    .logo-wrap.fallback .logo { display: none; }
     h1 {
       font-size: 24px;
       font-weight: 800;
@@ -122,7 +143,10 @@
     }
     .status-note.visible { display: block; }
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
       padding: 13px 18px;
       border-radius: 14px;
@@ -131,6 +155,19 @@
       font-weight: 700;
       margin-bottom: 10px;
       transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -151,21 +188,48 @@
       line-height: 1.4;
     }
     .note {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #8F9E94;
       margin-top: 14px;
       line-height: 1.4;
     }
     .note a {
+      display: inline-block;
+      padding: 6px 4px;
       color: #1E7B4F;
-      text-decoration: none;
-      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(30, 123, 79, 0.45);
+      text-underline-offset: 2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .note a:hover, .note a:active {
+      color: #16633F;
+      text-decoration-color: #16633F;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="logo" src="/grabwise/assets/icons/app_icon.png" alt="GrabWise" />
+    <div class="logo-wrap" id="logo-wrap">
+      <img
+        class="logo"
+        id="brand-logo"
+        src="/grabwise/assets/icons/app_icon.png"
+        width="68"
+        height="68"
+        alt="GrabWise"
+        decoding="async"
+        onerror="document.getElementById('logo-wrap').classList.add('fallback');"
+      />
+      <svg class="logo-fallback" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M23 22V17C23 12.03 27.03 8 32 8C36.97 8 41 12.03 41 17V22" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M16 22H48L52 50C52.3 52.4 50.4 54.5 48 54.5H16C13.6 54.5 11.7 52.4 12 50L16 22Z" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M21 34L25 38L32 30" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36 34H44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22 44H42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h1 id="page-title">GrabWise</h1>
     <p class="tagline" id="page-tagline">Smarter Groceries. Zero Forgotten Items.</p>
 
@@ -177,11 +241,17 @@
       <button type="button" class="copy-btn" id="copy-btn">Copy code</button>
     </section>
 
-    <a class="btn btn-primary" id="primary-btn" href="https://play.google.com/store/apps/details?id=com.grabwise.app">Download on Google Play</a>
-    <a class="btn btn-secondary" id="secondary-btn" href="https://grabwise.web.app/">Open Web App</a>
+    <a class="btn btn-primary" id="primary-btn" href="https://play.google.com/store/apps/details?id=com.grabwise.app">
+      <span class="btn-icon" aria-hidden="true"></span>
+      <span class="btn-label">Download on Google Play</span>
+    </a>
+    <a class="btn btn-secondary" id="secondary-btn" href="https://grabwise.web.app/">
+      <span class="btn-icon" aria-hidden="true"></span>
+      <span class="btn-label">Open Web App</span>
+    </a>
 
     <p class="helper-note" id="helper-note">iOS App Store — coming soon</p>
-    <p class="note">By <a href="https://wiselyrise.in">WiselyRise Solutions</a></p>
+    <p class="note">By <a id="company-link" href="https://wiselyrise.in/grabwise/">WiselyRise Solutions</a></p>
   </main>
 
   <script>
@@ -312,9 +382,48 @@
       var inviteBoxEl = document.getElementById('invite-box');
       var inviteCodeEl = document.getElementById('invite-code');
       var copyBtnEl = document.getElementById('copy-btn');
+      var PLAY_ICON_SVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92z" fill="#00D2FF"/>' +
+        '<path d="M17.227 8.566L13.793 12l3.434 3.434 3.88-2.212a1 1 0 0 0 0-1.744l-3.88-2.912z" fill="#FFCE00"/>' +
+        '<path d="M3.61 22.186L13.793 12l3.434 3.434-12.567 7.163a1.003 1.003 0 0 1-1.05-.411z" fill="#F14336"/>' +
+        '<path d="M17.227 8.566L4.66 1.403a1.003 1.003 0 0 0-1.05.411L13.793 12l3.434-3.434z" fill="#00F076"/>' +
+        '</svg>';
+      var WEB_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="12" cy="12" r="9.5"/>' +
+        '<path d="M2.5 12h19"/>' +
+        '<path d="M12 2.5a14.5 14.5 0 0 1 0 19"/>' +
+        '<path d="M12 2.5a14.5 14.5 0 0 0 0 19"/>' +
+        '</svg>';
+      var APPLE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>' +
+        '</svg>';
+
+      function setButton(el, href, label, iconSvg) {
+        el.href = href;
+        var iconEl = el.querySelector('.btn-icon');
+        var labelEl = el.querySelector('.btn-label');
+        if (iconEl) iconEl.innerHTML = iconSvg;
+        if (labelEl) {
+          labelEl.textContent = label;
+        } else {
+          el.textContent = label;
+        }
+      }
+
       var primaryBtnEl = document.getElementById('primary-btn');
       var secondaryBtnEl = document.getElementById('secondary-btn');
       var helperNoteEl = document.getElementById('helper-note');
+
+      // Ensure logo fallback activates even if image fails before inline handler fires
+      var logoWrapEl = document.getElementById('logo-wrap');
+      var brandLogoEl = document.getElementById('brand-logo');
+      if (brandLogoEl && brandLogoEl.complete && brandLogoEl.naturalWidth === 0 && logoWrapEl) {
+        logoWrapEl.classList.add('fallback');
+      }
+
+      // Default button icons
+      setButton(primaryBtnEl, playUrl, 'Download on Google Play', PLAY_ICON_SVG);
+      setButton(secondaryBtnEl, webUrl, 'Open Web App', WEB_ICON_SVG);
 
       if (hasValidCode) {
         // Invite flow: always populate the smart invite card (safe fallback + no lost code)
@@ -346,23 +455,17 @@
           // Do not auto-redirect Android users on invite links: users who already have
           // GrabWise installed would land on Google Play and lose the Share Code until
           // App Links / Play Install Referrer are configured.
-          primaryBtnEl.href = playUrl;
-          primaryBtnEl.textContent = 'Get GrabWise on Google Play';
-          secondaryBtnEl.href = webUrl;
-          secondaryBtnEl.textContent = 'Continue on Web';
+          setButton(primaryBtnEl, playUrl, 'Get GrabWise on Google Play', PLAY_ICON_SVG);
+          setButton(secondaryBtnEl, webUrl, 'Continue on Web', WEB_ICON_SVG);
           helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
         } else if (isIOS && IOS_LIVE) {
-          primaryBtnEl.href = APP_STORE_URL;
-          primaryBtnEl.textContent = 'Get GrabWise on App Store';
-          secondaryBtnEl.href = webUrl;
-          secondaryBtnEl.textContent = 'Continue on Web';
+          setButton(primaryBtnEl, APP_STORE_URL, 'Get GrabWise on App Store', APPLE_ICON_SVG);
+          setButton(secondaryBtnEl, webUrl, 'Continue on Web', WEB_ICON_SVG);
           helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
         } else {
           // iOS (pre-App Store launch) and Desktop: open Web join flow directly.
-          primaryBtnEl.href = webUrl;
-          primaryBtnEl.textContent = 'Join on Web App';
-          secondaryBtnEl.href = playUrl;
-          secondaryBtnEl.textContent = 'Download on Google Play';
+          setButton(primaryBtnEl, webUrl, 'Join on Web App', WEB_ICON_SVG);
+          setButton(secondaryBtnEl, playUrl, 'Download on Google Play', PLAY_ICON_SVG);
           helperNoteEl.textContent = 'Opening GrabWise in your browser…';
           window.location.replace(webUrl);
         }
@@ -373,20 +476,14 @@
           statusNoteEl.className = 'status-note visible';
         }
 
-        primaryBtnEl.href = playUrl;
-        secondaryBtnEl.href = webUrl;
-
         if (isIOS && IOS_LIVE) {
-          primaryBtnEl.href = APP_STORE_URL;
-          primaryBtnEl.textContent = 'Download on App Store';
+          setButton(primaryBtnEl, APP_STORE_URL, 'Download on App Store', APPLE_ICON_SVG);
           window.location.replace(APP_STORE_URL);
         } else if (isAndroid && !rawParam.present) {
           window.location.replace(PLAY_BASE);
         } else if (isIOS) {
-          primaryBtnEl.href = webUrl;
-          primaryBtnEl.textContent = 'Open Web App';
-          secondaryBtnEl.href = playUrl;
-          secondaryBtnEl.textContent = 'Download on Google Play';
+          setButton(primaryBtnEl, webUrl, 'Open Web App', WEB_ICON_SVG);
+          setButton(secondaryBtnEl, playUrl, 'Download on Google Play', PLAY_ICON_SVG);
           helperNoteEl.textContent = 'iOS App Store — coming soon';
         }
       }
