@@ -259,6 +259,7 @@
       var PLAY_BASE = 'https://play.google.com/store/apps/details?id=com.grabwise.app';
       var APP_STORE_URL = 'https://apps.apple.com/app/grabwise/id6400000000';
       var WEB_BASE = 'https://grabwise.web.app/';
+      var STATUS_CHECK_BASE = 'https://asia-south1-grabwise-app.cloudfunctions.net/checkInviteCodeStatus';
       var IOS_LIVE = false; // Flip to true and update APP_STORE_URL once iOS launches
 
       var BLOCKED_CODES = {
@@ -372,8 +373,10 @@
       var playUrl = hasValidCode
         ? PLAY_BASE + '&referrer=' + encodeURIComponent('code=' + code)
         : PLAY_BASE;
+      // Use query parameter (?code=) instead of hash fragment (#/join?code=) so
+      // Flutter Web's default HashUrlStrategy route rewrite never strips the code.
       var webUrl = hasValidCode
-        ? WEB_BASE + '#/join?code=' + code
+        ? WEB_BASE + '?code=' + code
         : WEB_BASE;
 
       var titleEl = document.getElementById('page-title');
@@ -425,6 +428,75 @@
       setButton(primaryBtnEl, playUrl, 'Download on Google Play', PLAY_ICON_SVG);
       setButton(secondaryBtnEl, webUrl, 'Open Web App', WEB_ICON_SVG);
 
+      function showDeadInviteState(status) {
+        var msg = 'This invite link isn\'t active or couldn\'t be found. Ask the organizer for a fresh link.';
+        if (status === 'disbanded') {
+          msg = 'This shared space has been deleted by the organizer. Ask them for a new invite link if they create a new space.';
+        } else if (status === 'inactive') {
+          msg = 'This invite link has expired or was replaced. Ask the organizer for the latest share link.';
+        }
+        document.title = 'Invite Link Unavailable — GrabWise';
+        titleEl.textContent = 'Invite Link Unavailable';
+        taglineEl.textContent = 'Smarter Groceries. Zero Forgotten Items.';
+        inviteBoxEl.className = 'invite-box';
+        statusNoteEl.textContent = msg;
+        statusNoteEl.className = 'status-note visible';
+        if (isAndroid) {
+          setButton(primaryBtnEl, PLAY_BASE, 'Download on Google Play', PLAY_ICON_SVG);
+          setButton(secondaryBtnEl, WEB_BASE, 'Open Web App', WEB_ICON_SVG);
+          helperNoteEl.textContent = 'Already have the app? Ask the organizer for a new Share Code.';
+        } else if (isIOS && IOS_LIVE) {
+          setButton(primaryBtnEl, APP_STORE_URL, 'Download on App Store', APPLE_ICON_SVG);
+          setButton(secondaryBtnEl, WEB_BASE, 'Open Web App', WEB_ICON_SVG);
+          helperNoteEl.textContent = 'Already have the app? Ask the organizer for a new Share Code.';
+        } else {
+          setButton(primaryBtnEl, WEB_BASE, 'Open Web App', WEB_ICON_SVG);
+          setButton(secondaryBtnEl, PLAY_BASE, 'Download on Google Play', PLAY_ICON_SVG);
+          helperNoteEl.textContent = isIOS ? 'iOS App Store — coming soon' : 'You can still use GrabWise on web or Android.';
+        }
+      }
+
+      // Fail-open pre-check: returns 'active' | 'inactive' | 'disbanded' | 'not_found' | 'invalid' | 'unknown'.
+      // Any timeout, network, CORS, 429, or 5xx error resolves to 'unknown' so valid links are never blocked.
+      function checkInviteStatus(cleanCode, onDone) {
+        if (typeof fetch !== 'function') {
+          onDone('unknown');
+          return;
+        }
+        var settled = false;
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          if (controller) {
+            try { controller.abort(); } catch (_) {}
+          }
+          onDone('unknown');
+        }, 2500);
+
+        var opts = { method: 'GET' };
+        if (controller) opts.signal = controller.signal;
+
+        fetch(STATUS_CHECK_BASE + '?code=' + encodeURIComponent(cleanCode), opts)
+          .then(function (resp) {
+            if (!resp || !resp.ok) return null;
+            return resp.json();
+          })
+          .then(function (body) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            var st = body && typeof body.status === 'string' ? body.status : 'unknown';
+            onDone(st);
+          })
+          .catch(function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            onDone('unknown');
+          });
+      }
+
       if (hasValidCode) {
         // Invite flow: always populate the smart invite card (safe fallback + no lost code)
         document.title = 'Join Space on GrabWise';
@@ -451,23 +523,49 @@
           });
         });
 
+        function isDeadStatus(st) {
+          return st === 'disbanded' || st === 'inactive' || st === 'not_found' || st === 'invalid';
+        }
+
         if (isAndroid) {
           // Do not auto-redirect Android users on invite links: users who already have
           // GrabWise installed would land on Google Play and lose the Share Code until
           // App Links / Play Install Referrer are configured.
           setButton(primaryBtnEl, playUrl, 'Get GrabWise on Google Play', PLAY_ICON_SVG);
           setButton(secondaryBtnEl, webUrl, 'Continue on Web', WEB_ICON_SVG);
-          helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+          helperNoteEl.textContent = 'Checking invite link…';
+          checkInviteStatus(code, function (st) {
+            if (isDeadStatus(st)) {
+              showDeadInviteState(st);
+              return;
+            }
+            helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+          });
         } else if (isIOS && IOS_LIVE) {
           setButton(primaryBtnEl, APP_STORE_URL, 'Get GrabWise on App Store', APPLE_ICON_SVG);
           setButton(secondaryBtnEl, webUrl, 'Continue on Web', WEB_ICON_SVG);
-          helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+          helperNoteEl.textContent = 'Checking invite link…';
+          checkInviteStatus(code, function (st) {
+            if (isDeadStatus(st)) {
+              showDeadInviteState(st);
+              return;
+            }
+            helperNoteEl.textContent = 'Already have the app? Copy the code above and enter it in GrabWise.';
+          });
         } else {
-          // iOS (pre-App Store launch) and Desktop: open Web join flow directly.
+          // iOS (pre-App Store launch) and Desktop: pre-check before redirecting so dead links
+          // show an honest error right here instead of dumping the user on the app home screen.
           setButton(primaryBtnEl, webUrl, 'Join on Web App', WEB_ICON_SVG);
           setButton(secondaryBtnEl, playUrl, 'Download on Google Play', PLAY_ICON_SVG);
-          helperNoteEl.textContent = 'Opening GrabWise in your browser…';
-          window.location.replace(webUrl);
+          helperNoteEl.textContent = 'Checking invite link…';
+          checkInviteStatus(code, function (st) {
+            if (isDeadStatus(st)) {
+              showDeadInviteState(st);
+              return;
+            }
+            helperNoteEl.textContent = 'Opening GrabWise in your browser…';
+            window.location.replace(webUrl);
+          });
         }
       } else {
         // Plain download flow (no valid code)
